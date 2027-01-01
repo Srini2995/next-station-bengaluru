@@ -397,8 +397,10 @@ export function Explore() {
       .toSorted((a, b) => a.m - b.m);
     return list[0]!;
   }, [place]);
-  const shown =
-    ride && view !== 'beside'
+  const below = ride?.kind === 'metro' && ride.underground;
+  const shown = below
+    ? []
+    : ride && view !== 'beside'
       ? labels.filter((l) => l.kind === 'place').map((l) => ({ ...l, within: 1100 }))
       : ride
         ? labels.map((l) => ({ ...l, within: l.kind === 'place' ? 1500 : 700 }))

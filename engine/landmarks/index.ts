@@ -1,0 +1,76 @@
+import { Group, Mesh } from 'three';
+import places from '@/content/landmarks.json';
+import type { BufferGeometry } from 'three';
+import { solidMaterial, solidShadow } from '../solid';
+import type { Terrain } from '../terrain';
+import { basilica, bigBanyan, glassHouse, krMarket } from './gardens';
+import { airport, chinnaswamy, kanteerava, planetarium, ubCity, worldTradeCenter } from './modern';
+import { bangalorePalace, bangaloreFort, kempegowdaStatue, kempegowdaTower, tipuPalace } from './royal';
+import { centralLibrary, highCourt, iisc, townHall, vidhanaSoudha, vikasaSoudha } from './state';
+import { begurTemple, bhogaNandeeshwara, bullTemple, gaviGangadhareshwara, iskcon, someshwara, yogaNandeeshwara } from './temples';
+
+const models: Record<string, () => BufferGeometry> = {
+  'vidhana-soudha': vidhanaSoudha,
+  'vikasa-soudha': vikasaSoudha,
+  'high-court': highCourt,
+  'bangalore-palace': bangalorePalace,
+  'world-trade-center': worldTradeCenter,
+  'chinnaswamy-stadium': chinnaswamy,
+  'iskcon-temple': iskcon,
+  lalbagh: glassHouse,
+  'st-marys-basilica': basilica,
+  'tipu-palace': tipuPalace,
+  'bangalore-fort': bangaloreFort,
+  'central-library': centralLibrary,
+  planetarium,
+  'ub-city': ubCity,
+  'town-hall': townHall,
+  'bull-temple': bullTemple,
+  'someshwara-temple': someshwara,
+  'gavi-gangadhareshwara': gaviGangadhareshwara,
+  iisc,
+  'kr-market': krMarket,
+  'begur-temple': begurTemple,
+  'kempegowda-tower': kempegowdaTower,
+  'kempegowda-tower-halasuru': kempegowdaTower,
+  'kempegowda-tower-mekhri': kempegowdaTower,
+  'kempegowda-tower-gavipura': kempegowdaTower,
+  'statue-of-prosperity': kempegowdaStatue,
+  airport,
+  kanteerava,
+  'big-banyan': bigBanyan,
+  'nandi-hills': yogaNandeeshwara,
+  'bhoga-nandeeshwara': bhogaNandeeshwara,
+};
+
+/** Models drawn by hand in code, each on its real spot, at its real size and turned the right way. */
+export class Landmarks {
+  readonly group = new Group();
+  private readonly material = solidMaterial();
+  private readonly waiting = [...places];
+
+  constructor(private readonly terrain: Terrain) {}
+
+  /** Builds one model per call, so that the page never stops for long. Returns false when all are done. */
+  next(x: number, z: number) {
+    if (this.waiting.length === 0) return false;
+    let best = 0;
+    const far = (i: number) => Math.hypot(this.waiting[i]!.at[0]! - x, this.waiting[i]!.at[1]! - z);
+    for (let i = 1; i < this.waiting.length; i += 1) if (far(i) < far(best)) best = i;
+    const [place] = this.waiting.splice(best, 1);
+    const make = models[place!.id];
+    if (make) {
+      const mesh = new Mesh(make(), this.material);
+      const [px, pz] = place!.at as [number, number];
+      // Stand on the lowest corner, so that nothing floats on a slope.
+      const r = Math.min(40, Math.max(...place!.size) / 2);
+      const ground = Math.min(...[[0, 0], [r, r], [-r, r], [r, -r], [-r, -r]].map(([a, b]) => this.terrain.height(px + a!, pz + b!)));
+      mesh.position.set(px, ground - 0.1, pz);
+      mesh.rotation.y = (-place!.turn * Math.PI) / 180;
+      mesh.userData.shadow = solidShadow;
+      mesh.name = place!.id;
+      this.group.add(mesh);
+    }
+    return true;
+  }
+}

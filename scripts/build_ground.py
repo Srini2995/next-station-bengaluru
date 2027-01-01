@@ -2,7 +2,7 @@
 
 Sources: OpenStreetMap (ODbL) and the Terrain Tiles open dataset.
 """
-import collections, json
+import collections, json, math
 import numpy as np
 import mapbox_earcut as earcut
 from scipy.ndimage import gaussian_filter
@@ -70,7 +70,8 @@ def areas(layer, smallest):
                             break
                     if moved:
                         break
-            if len(r) > 3:
+            # A shore that still has a gap is left out: closing it would invent a lake.
+            if len(r) > 3 and math.dist(r[0], r[-1]) < 60:
                 rings.append(r if r[0] == r[-1] else r + [r[0]])
         for r in rings:
             g = Polygon(r)
@@ -94,8 +95,12 @@ def mesh(polys, cut):
         for a, b in zip(r, np.roll(r, -1, axis=0)):
             k = max(1, int(np.hypot(*(b - a)) // cut))
             pts += [a + (b - a) * i / k for i in range(k)]
+        ends = [len(pts)]
+        for hole in s.interiors:
+            pts += [np.array(c) for c in np.array(hole.coords)[:-1]]
+            ends.append(len(pts))
         r = np.array(pts)
-        tri = earcut.triangulate_float64(r, np.array([len(r)], dtype=np.uint32))
+        tri = earcut.triangulate_float64(r, np.array(ends, dtype=np.uint32))
         V.append(r)
         I.append(tri.astype(np.int64) + n)
         n += len(r)
@@ -105,6 +110,16 @@ def mesh(polys, cut):
 
 
 water = areas('water', 1200)
+# Islands are cut out of the lakes.
+islands = [Polygon([to_xz(a / 1e5, b / 1e5) for a, b in r]).buffer(0) for r in json.load(open(f'{RAW}/osm/islands.json')) if len(r) > 3]
+cut = []
+for tag, s, f in water:
+    inside = [i for i in islands if i.intersects(s)]
+    for i in inside:
+        s = s.difference(i)
+    cut += [(tag, g, f) for g in getattr(s, 'geoms', [s]) if g.geom_type == 'Polygon' and g.area > 1200]
+water = cut
+print(len(islands), 'islands')
 green = areas('green', 1500)
 green = [g for g in green if g[1].area < 4e7]
 wv, wi = mesh([s for _, s, _ in water], 400)

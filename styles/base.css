@@ -1,0 +1,339 @@
+@layer reset, base, parts, pages;
+
+@layer reset {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+  * {
+    margin: 0;
+  }
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+  img,
+  picture,
+  svg,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+  button,
+  input,
+  select {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+  button {
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+    text-align: inherit;
+    touch-action: manipulation;
+  }
+  table {
+    border-collapse: collapse;
+  }
+}
+
+@layer base {
+  :root {
+    /* Sign enamel, lime wash, and the colours the city itself wears. */
+    --enamel: #0c2f24;
+    --enamel-2: #15463a;
+    --lime: #f2f6ef;
+    --lime-2: #dfe8dc;
+    --ink: #10241d;
+    --ink-2: #41564d;
+    --tile: #a23d2a;
+    --marigold: #ffb41f;
+    --bloom: #f4a6c4;
+    --purple: #8f3a9c;
+    --green: #007f3e;
+    --yellow: #f2c500;
+    --pink: #ec4b93;
+    --edge: clamp(1rem, 3.4vw, 3rem);
+    --top: 4.5rem;
+    --sign: 5px;
+    font-family: var(--latin), var(--kannada), 'Nirmala UI', 'Noto Sans Kannada', system-ui, sans-serif;
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--lime);
+    -webkit-text-size-adjust: 100%;
+    font-synthesis: none;
+    scrollbar-color: #6d8379 transparent;
+  }
+  html {
+    scroll-padding-top: 6rem;
+  }
+  body {
+    min-height: 100svh;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 650;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(1.7rem, 1.3rem + 1.7vw, 2.7rem);
+    font-stretch: 112%;
+  }
+  h3 {
+    font-size: 1.25rem;
+    letter-spacing: -0.005em;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  [lang='kn'] {
+    letter-spacing: 0;
+    line-height: 1.25;
+  }
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--marigold);
+    outline-offset: 2px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 2px var(--enamel);
+  }
+  ::selection {
+    background: var(--marigold);
+    color: var(--ink);
+  }
+  .skip {
+    position: fixed;
+    inset: 0.5rem auto auto 0.5rem;
+    z-index: 90;
+    padding: 0.6rem 1rem;
+    background: var(--marigold);
+    color: var(--ink);
+    border-radius: var(--sign);
+    translate: 0 -5rem;
+  }
+  .skip:focus {
+    translate: none;
+  }
+  .hush {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@layer parts {
+  .top {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 1rem;
+    padding: max(0.9rem, env(safe-area-inset-top)) var(--edge) 0;
+    pointer-events: none;
+    color: #fff;
+  }
+  .top > * {
+    pointer-events: auto;
+    background: var(--enamel);
+    border-radius: var(--sign);
+  }
+  .top-name {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0 0.9rem 0 0.6rem;
+    text-decoration: none;
+    font-weight: 500;
+    font-stretch: 92%;
+    white-space: nowrap;
+  }
+  .top-name b {
+    font-weight: 700;
+  }
+  .top ul {
+    display: flex;
+  }
+  .top li a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.85rem;
+    text-decoration: none;
+    font-weight: 500;
+    font-stretch: 92%;
+    box-shadow: inset 0 0 0 var(--marigold);
+    transition: box-shadow 160ms;
+  }
+  .top li a:hover {
+    box-shadow: inset 0 -3px 0 rgb(255 255 255 / 0.55);
+  }
+  .top li a[aria-current] {
+    box-shadow: inset 0 -3px 0 var(--marigold);
+  }
+  .top-small {
+    display: none;
+    position: relative;
+  }
+  .top-small summary {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .top-small summary::-webkit-details-marker {
+    display: none;
+  }
+  .top-small ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    flex-direction: column;
+    min-width: 12rem;
+    padding: 0.4rem 0;
+    background: var(--enamel);
+    border-radius: var(--sign);
+    font-size: 1.15rem;
+  }
+  .top-small li a {
+    padding: 0 1.2rem;
+    min-height: 3rem;
+  }
+  .top-small li a[aria-current] {
+    box-shadow: inset 4px 0 0 var(--marigold);
+  }
+  @media (max-width: 46rem) {
+    .top-wide {
+      display: none;
+    }
+    .top-small {
+      display: block;
+    }
+  }
+
+  /* The name board: enamel, a thin white line inside the edge, and the colour of its line below. */
+  .board {
+    display: inline-grid;
+    gap: 0.08em;
+    padding: 0.62em 1em 0.7em 0.85em;
+    color: #fff;
+    background: var(--enamel);
+    border-radius: var(--sign);
+    box-shadow:
+      inset 0 0 0 3px var(--enamel),
+      inset 0 0 0 4px rgb(255 255 255 / 0.72);
+    font-weight: 650;
+    font-size: 1.35rem;
+    line-height: 1.12;
+    letter-spacing: -0.005em;
+    font-stretch: 105%;
+  }
+  .board[style*='--band'] {
+    border-bottom: 7px solid var(--band);
+    border-radius: var(--sign) var(--sign) 2px 2px;
+  }
+  .board > [lang='kn'] {
+    font-weight: 600;
+    line-height: 1.22;
+  }
+  .board[data-size='s'] {
+    font-size: 1.05rem;
+  }
+  .board[data-size='l'] {
+    font-size: clamp(1.9rem, 1.2rem + 3.4vw, 4rem);
+    letter-spacing: -0.02em;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.9rem;
+    padding: 0 1.15rem;
+    border-radius: var(--sign);
+    background: var(--marigold);
+    color: #1c1600;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background 140ms;
+  }
+  .button:hover {
+    background: #ffc64f;
+  }
+  .button[data-quiet] {
+    background: var(--enamel-2);
+    color: #fff;
+  }
+  .button[data-quiet]:hover {
+    background: #1f5c4c;
+  }
+  .button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .photo figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.84rem;
+    color: var(--ink-2);
+  }
+
+  .foot {
+    display: grid;
+    gap: 1.2rem;
+    padding: clamp(3rem, 8vw, 6rem) var(--edge) 2.5rem;
+    background: var(--enamel);
+    color: #dfeae4;
+  }
+  .foot p:not(.foot-name) {
+    max-width: 62ch;
+    font-size: 0.95rem;
+  }
+  .foot-name {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5em;
+    font-size: clamp(2rem, 7vw, 5rem);
+    font-weight: 650;
+    font-stretch: 118%;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .foot ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.6rem;
+  }
+  .foot li a {
+    display: inline-block;
+    padding: 0.35rem 0;
+  }
+}

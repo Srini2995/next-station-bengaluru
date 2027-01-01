@@ -41,21 +41,22 @@ const buildingFragment = /* glsl */ `
   // House paint, mixed from the colours you see from any flyover: lime wash, peach, mint, sky, butter, rose.
   vec3 paint(float k) {
     float i = floor(k * 12.);
-    if (i < 3.) return vec3(.80, .775, .72);
-    if (i < 4.) return vec3(.86, .66, .50);
-    if (i < 5.) return vec3(.62, .76, .66);
-    if (i < 6.) return vec3(.60, .71, .80);
-    if (i < 7.) return vec3(.88, .78, .52);
-    if (i < 8.) return vec3(.83, .60, .56);
-    if (i < 9.) return vec3(.72, .69, .65);
-    if (i < 10.) return vec3(.90, .87, .81);
-    if (i < 11.) return vec3(.73, .50, .38);
-    return vec3(.55, .58, .56);
+    if (i < 2.) return vec3(.74, .725, .68);
+    if (i < 3.) return vec3(.78, .70, .58);
+    if (i < 4.) return vec3(.80, .53, .36);
+    if (i < 5.) return vec3(.46, .66, .54);
+    if (i < 6.) return vec3(.44, .60, .73);
+    if (i < 7.) return vec3(.84, .68, .34);
+    if (i < 8.) return vec3(.76, .46, .43);
+    if (i < 9.) return vec3(.62, .60, .57);
+    if (i < 10.) return vec3(.84, .80, .72);
+    if (i < 11.) return vec3(.62, .36, .25);
+    return vec3(.42, .46, .44);
   }
   vec3 roof(float k, float tall, float wide) {
     if (wide > 34. && tall < 13.) return k < .45 ? vec3(.47, .55, .61) : k < .7 ? vec3(.66, .68, .68) : vec3(.52, .42, .36);
-    if (k < .46) return vec3(.53, .51, .485);
-    if (k < .66) return vec3(.74, .73, .70);
+    if (k < .46) return vec3(.46, .445, .425);
+    if (k < .66) return vec3(.64, .63, .605);
     if (k < .80) return vec3(.57, .31, .21);
     if (k < .90) return vec3(.60, .40, .33);
     return vec3(.42, .52, .58);

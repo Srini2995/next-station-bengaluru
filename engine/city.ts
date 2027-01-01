@@ -43,6 +43,18 @@ export type Puppet =
   | { kind: 'metro'; line: LineId; metre: number; dir: 1 | -1 }
   | { kind: Wheels; path: Path; metre: number };
 
+/** What a page that leads the camera itself (the scrolling journey) asks for in each frame. */
+export interface Led {
+  shot: Shot;
+  /** Seconds after midnight, today. More than a day's worth means tomorrow. */
+  seconds?: number;
+  puppet?: Puppet | null;
+  /** How strongly the bus network glows, 0 to 1. */
+  buses?: number;
+  /** See `City.shift`. */
+  shift?: { x: number; y: number };
+}
+
 interface Going {
   wheels: Exclude<Wheels, 'bus'>;
   path: Path;
@@ -90,6 +102,10 @@ export class City {
   onFrame: (s: FrameState) => void = () => {};
   onLost: () => void = () => {};
   paused = false;
+  /** Takes over the camera and the clock. */
+  director: ((dt: number) => Led | null) | null = null;
+  /** Moves the middle of the picture, as a share of its size, to leave room for text. */
+  readonly shift = { x: 0, y: 0 };
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     this.stage = new Stage(canvas);
@@ -189,6 +205,11 @@ export class City {
   setTime(seconds: number | null) {
     const now = Date.now();
     this.clock = { sim: seconds === null ? now : atSeconds(now, seconds), real: performance.now(), rate: seconds === null ? 1 : this.clock.rate };
+  }
+
+  /** Fetches the squares around a place before the camera gets there. */
+  expect(at: { x: number; z: number } | null) {
+    if (this.tiles) this.tiles.ahead = at;
   }
 
   setMoment(ms: number) {
@@ -338,6 +359,9 @@ export class City {
 
   private place(shot: Shot) {
     const { camera } = this.stage;
+    const { w, h } = this.size;
+    if (this.shift.x || this.shift.y) camera.setViewOffset(w, h, -this.shift.x * w, this.shift.y * h, w, h);
+    else if (camera.view?.enabled) camera.clearViewOffset();
     const ground = this.terrain.height(shot.x, shot.z);
     const [turn, tilt] = [(shot.turn * Math.PI) / 180, (Math.min(89.5, shot.tilt) * Math.PI) / 180];
     this.look.set(shot.x, ground + shot.up, shot.z);
@@ -364,6 +388,19 @@ export class City {
 
   /** Draws one picture. Called every frame, and by the tool that takes the still pictures. */
   draw(dt: number) {
+    const led = this.director?.(dt) ?? null;
+    if (led) {
+      if (led.seconds !== undefined) this.setTime(led.seconds);
+      this.puppet = led.puppet ?? null;
+      if (led.shift) Object.assign(this.shift, led.shift);
+      if (this.buses) {
+        this.buses.show = led.buses ?? 0;
+        this.buses.active = this.buses.show > 0.02;
+      }
+      this.flying = null;
+      this.target = { ...led.shot };
+      this.smoothShot = { ...led.shot };
+    }
     const ms = this.ms;
     const time = cityTime(ms);
     const hour = time.seconds / 3600;

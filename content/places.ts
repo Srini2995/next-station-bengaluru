@@ -905,7 +905,7 @@ export const places: readonly Place[] = [
     kind: 'work',
     at: [12.8469, 77.6613],
     since: '1978',
-    line: 'Where the city’s software story began, now at the end of a driverless metro line.',
+    line: 'Where the city’s software story began, now a stop on the Yellow Line.',
     story: [
       'R. K. Baliga, head of the state company Keonics, dreamed of an Indian Silicon Valley. In 1978 he set aside 332 acres of farmland for it.',
       'Infosys, Wipro and about 200 other companies have campuses here. The Yellow Line arrived in August 2025.',

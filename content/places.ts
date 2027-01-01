@@ -113,7 +113,7 @@ export const places: readonly Place[] = [
     official: tourism('tour-item/bangalore-palace/'),
     sources: [wiki('Bengaluru Palace'), tourism('tour-item/bangalore-palace/')],
     photo: true,
-    view: { distance: 190, turn: 322, tilt: 16, up: 10 },
+    view: { distance: 165, turn: 320, tilt: 19, up: 10 },
   },
   {
     id: 'tipu-palace',
@@ -265,7 +265,7 @@ export const places: readonly Place[] = [
     official: tourism('tour-item/lalbagh-botanical-garden/'),
     sources: [wiki('Peninsular Gneiss'), tourism('tour-item/lalbagh-botanical-garden/')],
     photo: true,
-    view: { distance: 260, turn: 285, tilt: 20 },
+    view: { distance: 230, turn: 330, tilt: 18 },
   },
   {
     id: 'bull-temple',
@@ -283,7 +283,7 @@ export const places: readonly Place[] = [
       'The groundnut fair has an offering at its heart: the first nuts of the season go to the bull.',
     sources: [wiki('Dodda Basavana Gudi')],
     photo: true,
-    view: { distance: 105, turn: 320, tilt: 20, up: 6 },
+    view: { distance: 105, turn: 30, tilt: 19, up: 6 },
   },
   {
     id: 'gavi-gangadhareshwara',
@@ -526,7 +526,7 @@ export const places: readonly Place[] = [
       },
     ],
     photo: true,
-    view: { distance: 150, turn: 300, tilt: 20 },
+    view: { distance: 260, turn: 200, tilt: 34 },
   },
   {
     id: 'ngma',
@@ -732,7 +732,7 @@ export const places: readonly Place[] = [
     secret: 'Jawaharlal Nehru, Nikita Khrushchev and Queen Elizabeth II have all eaten here.',
     sources: [wiki("Koshy's")],
     photo: true,
-    view: { distance: 150, turn: 290, tilt: 26 },
+    view: { distance: 240, turn: 20, tilt: 36 },
   },
   {
     id: 'vv-puram',
@@ -1014,7 +1014,7 @@ export const places: readonly Place[] = [
       tourism('en/attractions/bannerghatta-national-park'),
     ],
     photo: true,
-    view: { distance: 1900, turn: 190, tilt: 22 },
+    view: { distance: 2400, turn: 190, tilt: 22 },
   },
   {
     id: 'turahalli-forest',
@@ -1103,7 +1103,7 @@ export const places: readonly Place[] = [
       'Students come here to learn for years at a time, and live on the campus with their teachers.',
     sources: [wiki('Nrityagram')],
     photo: true,
-    view: { distance: 420, turn: 340, tilt: 28 },
+    view: { distance: 900, turn: 20, tilt: 28 },
   },
   {
     id: 'wonderla',
@@ -1120,7 +1120,7 @@ export const places: readonly Place[] = [
     official: { name: 'Wonderla', url: 'https://www.wonderla.com/' },
     sources: [{ name: 'Wonderla', url: 'https://www.wonderla.com/' }],
     photo: true,
-    view: { distance: 1100, turn: 340, tilt: 28 },
+    view: { distance: 900, turn: 320, tilt: 28 },
   },
   {
     id: 'airport',

@@ -10,7 +10,17 @@ export const metadata: Metadata = {
   description:
     'Where the map, the timetables and the photos come from, what is measured and what is drawn by hand, and how the 3D city runs in a browser.',
   alternates: { canonical: '/about' },
-  openGraph: { url: '/about' },
+  openGraph: {
+    url: '/about',
+    images: [
+      {
+        url: '/share/explore.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Bengaluru in 3D, seen from above Cubbon Park',
+      },
+    ],
+  },
 };
 
 const name = new Map(places.map((p) => [p.id, p.name]));
@@ -95,7 +105,7 @@ export default function About() {
           <h2>How it works</h2>
           <p>
             The site is made with Next.js, React and TypeScript, and the city with Three.js and its
-            own shaders. The whole map of 643 squares is packed into about 10 MB. Your browser loads
+            own shaders. The whole map of 645 squares is packed into about 10 MB. Your browser loads
             only the squares near the camera, and the picture lowers its own detail on a slower
             phone. Nothing here calls a paid map service, and there are no trackers and no cookies.
             The code is <a href={site.repo}>on GitHub</a>, with the scripts that turn the open data

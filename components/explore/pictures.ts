@@ -67,6 +67,7 @@ const views: View[] = [
 ];
 
 export function expose(city: City) {
+  city.instant = true;
   Object.assign(globalThis, {
     city,
     cityViews: () => views,

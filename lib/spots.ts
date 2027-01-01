@@ -2,6 +2,7 @@ import { places, type Place } from '@/content/places';
 import { toXZ } from './geo';
 import { lineById, stations, type LineId, type Station } from './metro';
 import type { Spot } from './trip';
+import { middleOf } from './view';
 
 /** Everything you can search for: places, then metro stations. Ids of stations start with "m:". */
 export interface Target extends Spot {
@@ -21,7 +22,7 @@ const ofPlace = (p: Place): Target => ({
   kind: 'place',
   note: p.since ?? '',
   at: p.at,
-  ...toXZ(p.at[0], p.at[1]),
+  ...middleOf(p),
 });
 const ofStation = (s: Station): Target => ({
   id: `m:${s.id}`,

@@ -25,31 +25,17 @@ import type { Leg } from '@/lib/route';
 import { placeById, targetById, targets, type Target } from '@/lib/spots';
 import { sunTimes } from '@/lib/sun';
 import { kmText, nextTrain, planTrip, type Trip } from '@/lib/trip';
-import { placeShot, stationShot } from '@/lib/view';
+import { placePin, placeShot, stationPin, stationShot } from '@/lib/view';
 import { attachControls } from './controls';
 import { Finder } from './finder';
 import { Planner, type Way } from './planner';
 import { RidePanel } from './ride';
 
 const labels: Label[] = targets.map((t) => {
-  const place = placeById.get(t.id);
-  const station = t.station ? stationById.get(t.station) : undefined;
-  return {
-    id: t.id,
-    x: t.x,
-    z: t.z,
-    up: station
-      ? station.level === 'elevated'
-        ? 22
-        : 5
-      : Math.max(14, Math.min(60, (place?.view?.up ?? 5) * 2.6)),
-    name: station ? station.name : t.name,
-    kn: t.kn,
-    kind: t.kind,
-    weight: station ? (station.lines.length > 1 ? 1.5 : 1) : 2,
-    within: station ? 5200 : 26_000,
-    ...(station ? { colour: lineById.get(station.lines[0]!)!.color } : {}),
-  };
+  const station = t.station ? stationById.get(t.station)! : null;
+  return station
+    ? { ...stationPin(station), weight: station.lines.length > 1 ? 1.5 : 1, within: 5200 }
+    : { ...placePin(placeById.get(t.id)!), weight: 2, within: 26_000 };
 });
 
 const favourites = [

@@ -78,7 +78,7 @@ np.add.at(built, (np.clip(((z - fz0) / CELL).astype(int), 0, FH - 1), np.clip(((
 built = np.clip(built / CELL ** 2 * 1.6, 0, 1)
 im = Image.new('L', (FW * 4, FH * 4))
 dr = ImageDraw.Draw(im)
-for _, p in lands['green']:
+for _, p in lands['forest'] + lands['green']:
     dr.polygon([((a - fx0) / CELL * 4, (b - fz0) / CELL * 4) for a, b in p.exterior.coords], fill=255)
 for _, p in lands['water']:
     dr.polygon([((a - fx0) / CELL * 4, (b - fz0) / CELL * 4) for a, b in p.exterior.coords], fill=0)
@@ -128,6 +128,12 @@ for tag, p in lands['green']:
             break
         plant(q[:, 0], q[:, 1], WILD if wood else PARK, (.8, 1.5) if not wood else (.6, 1.1))
         got += len(q)
+# Big forests are painted on the far map. Real trees stand only around the zoo, where people come to look.
+for _, p in lands['forest']:
+    cx, cz = to_xz(12.8003, 77.5775)
+    q = rng.uniform(-2300, 2300, (36000, 2)) + (cx, cz)
+    q = q[(np.hypot(q[:, 0] - cx, q[:, 1] - cz) < 2300) & contains_xy(p, q[:, 0], q[:, 1])]
+    plant(q[:, 0], q[:, 1], WILD, (.6, 1.1))
 LEAFY = [(-2100, -2700, 1500), (-2300, 4300, 1500), (-700, 5900, 1700), (5600, 700, 1500), (200, -2600, 1500), (-300, 600, 1400), (1400, 2000, 1100)]
 
 

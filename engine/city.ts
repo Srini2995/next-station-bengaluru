@@ -254,6 +254,11 @@ export class City {
     };
   }
 
+  /** For still pictures: no houses that are still rising. */
+  set instant(on: boolean) {
+    this.tiles.instant = on;
+  }
+
   /** Fetches the squares around a place before the camera gets there. */
   expect(at: { x: number; z: number } | null) {
     if (this.tiles) this.tiles.ahead = at;

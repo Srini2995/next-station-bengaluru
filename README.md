@@ -42,7 +42,7 @@ The first browser test run needs `npx playwright install chromium`. GitHub Actio
 
 - **Next.js 16, React 19, TypeScript.** About 150 pages, all static. There is no server code, no database and no paid service.
 - **Three.js with its own shaders.** One canvas lives behind every page, so the city stays loaded while you read. It starts after the page itself, and never on a page that doesn't show it.
-- **The map is packed small.** 643 squares of 2 km, about 10 MB in all. The browser fetches only the squares near the camera.
+- **The map is packed small.** 645 squares of 2 km, about 10 MB in all. The browser fetches only the squares near the camera.
 - **It adjusts itself.** The engine times its own frames and moves between five levels of detail. Without WebGL the site shows still pictures, and everything except the rides still works.
 
 More about why: [docs/DECISIONS.md](docs/DECISIONS.md). More about the data and how to rebuild it: [docs/DATA.md](docs/DATA.md). The brief it was built from: [docs/PROMPT.md](docs/PROMPT.md).

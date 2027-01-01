@@ -24,7 +24,7 @@ import {
 } from '@/lib/metro';
 import { absolute } from '@/lib/site';
 import { kmText } from '@/lib/trip';
-import { stationShot } from '@/lib/view';
+import { stationPin, stationShot } from '@/lib/view';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => stations.map((s) => ({ slug: slugOf(s) }));
@@ -107,7 +107,7 @@ export default async function StationPage({ params }: PageProps<'/metro/[slug]'>
       <main id="main" className="about-place">
         <div className="look-wrap">
           <Still id={`line-${line.id}`} eager />
-          <PlaceView shot={stationShot(s)} />
+          <PlaceView shot={stationShot(s)} pin={stationPin(s)} />
           <Board as="h1" size="l" kn={s.kn} name={s.name} colour={line.color}>
             <span className="hush"> metro station</span>
           </Board>

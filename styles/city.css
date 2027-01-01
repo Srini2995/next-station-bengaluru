@@ -19,7 +19,7 @@
     inset: 0;
     z-index: -2;
     overflow: hidden;
-    background: #7d9186;
+    background: #4b675b;
   }
   .still img {
     width: 100%;
@@ -117,6 +117,14 @@
     min-height: 36rem;
     padding: calc(var(--top) + 1.5rem) var(--edge) 6.5rem;
     color: #fff;
+  }
+  /* A little evening in the sky, so that white letters stay readable at noon. */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(rgb(7 38 56 / 0.62), rgb(7 38 56 / 0.34) 45%, transparent 72%);
   }
   .hero h1 {
     display: grid;
@@ -363,23 +371,15 @@
       min-width: 5.4rem;
       font-size: 1.1rem;
     }
-    .strip a span {
-      position: absolute;
-      opacity: 0;
+    .strip li:not([data-state='here'], [data-state='next']) {
+      display: none;
     }
-    .strip li[data-state='here'],
-    .strip[data-at='0'] li[data-state='next'] {
-      flex: 3.4;
+    .strip li[data-state='here']::before {
+      display: none;
     }
-    .strip li[data-state='here'] a span,
-    .strip[data-at='0'] li[data-state='next'] a span {
-      position: static;
-      opacity: 1;
-    }
-    .strip li:not([data-state='here']) a::before {
-      width: 11px;
-      height: 11px;
-      margin-top: 2px;
+    .strip a {
+      font-size: 0.95rem;
+      min-height: 2.75rem;
     }
     .stop {
       bottom: 5.2rem;

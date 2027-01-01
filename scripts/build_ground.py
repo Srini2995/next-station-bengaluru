@@ -122,7 +122,9 @@ for tag, s, f in water:
 water = cut
 print(len(islands), 'islands')
 green = areas('green', 1500)
+forest = [g for g in green if g[1].area >= 4e7]
 green = [g for g in green if g[1].area < 4e7]
+print('forests:', [(g[0].get('name') if isinstance(g[0], dict) else g[0], round(g[1].area / 1e6)) for g in forest])
 wv, wi = mesh([s for _, s, _ in water], 400)
 gv, gi = mesh([s for _, s, _ in green], 250)
 print(len(water), 'lakes', len(wv), 'points;', len(green), 'parks', len(gv), 'points')
@@ -150,7 +152,7 @@ print('apron', len(av), 'points')
 ax, az = split(av)
 pack('land.bin', {'ax': ax, 'az': az, 'ai': np.diff(np.r_[0, ai.astype(np.int64)]).astype('<i4'), 'wx': wx, 'wz': wz, 'wi': np.diff(np.r_[0, wi.astype(np.int64)]).astype('<i4'), 'gx': gx_, 'gz': gz_, 'gi': np.diff(np.r_[0, gi.astype(np.int64)]).astype('<i4')})
 import pickle
-pickle.dump({'water': [(n, s) for n, s, _ in water], 'green': [(n, s) for n, s, _ in green]}, open(f'{RAW}/areas.pkl', 'wb'))
+pickle.dump({'water': [(n, s) for n, s, _ in water], 'green': [(n, s) for n, s, _ in green], 'forest': [(n, s) for n, s, _ in forest]}, open(f'{RAW}/areas.pkl', 'wb'))
 
 # --- railway ------------------------------------------------------------------
 RX, RZ, RN = [], [], []

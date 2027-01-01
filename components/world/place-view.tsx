@@ -4,6 +4,7 @@ import type { Shot } from '@/engine/shot';
 import { clockText } from '@/lib/clock';
 import { sunAt } from '@/lib/sun';
 import { lightHour } from '@/lib/view';
+import { Labels, type Label } from './labels';
 import { calm, useFrame, useStatus, world } from './store';
 
 type When = 'now' | 'day' | 'night';
@@ -11,7 +12,7 @@ type When = 'now' | 'day' | 'night';
 const EVENING = 19.75 * 3600;
 
 /** The top of a page about one place: the 3D city, looking at it, by day or by night. */
-export function PlaceView({ shot }: { shot: Shot }) {
+export function PlaceView({ shot, pin }: { shot: Shot; pin?: Label }) {
   const box = useRef<HTMLDivElement>(null);
   const status = useStatus();
   const [seen, setSeen] = useState<{ text: string; when: When } | null>(null);
@@ -72,6 +73,7 @@ export function PlaceView({ shot }: { shot: Shot }) {
   };
   return (
     <div ref={box} className="look">
+      {status === 'ready' && pin ? <Labels items={[pin]} /> : null}
       {status === 'ready' && seen ? (
         <div className="look-time">
           <span>{seen.text}</span>

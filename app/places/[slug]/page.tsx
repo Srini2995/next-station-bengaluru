@@ -13,7 +13,7 @@ import { metresBetween, walkMetres, walkMinutes } from '@/lib/geo';
 import { lineById, slugOf, stationById, stations } from '@/lib/metro';
 import { absolute } from '@/lib/site';
 import { kmText, minutesText, planTrip } from '@/lib/trip';
-import { placeShot } from '@/lib/view';
+import { placePin, placeShot } from '@/lib/view';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => places.map((p) => ({ slug: p.id }));
@@ -104,7 +104,7 @@ export default async function PlacePage({ params }: PageProps<'/places/[slug]'>)
       <main id="main" className="about-place">
         <div className="look-wrap">
           <Still id={place.id} eager />
-          <PlaceView shot={placeShot(place)} />
+          <PlaceView shot={placeShot(place)} pin={placePin(place)} />
           <Board as="h1" size="l" kn={place.kn} name={place.name} />
         </div>
         <div className="sheet">

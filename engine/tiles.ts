@@ -339,6 +339,8 @@ export interface Detail {
   trees: number;
 }
 
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /** Streams the city in squares around the camera. Every box stands where a real building stands. */
 export class Tiles {
   readonly group = new Group();
@@ -356,6 +358,8 @@ export class Tiles {
   private readonly house: ShaderMaterial;
   private readonly tree = treeMaterial();
   private readonly thing: ShaderMaterial;
+  /** Shows squares complete at once, instead of letting the houses rise. */
+  instant = false;
   detail: Detail = { reach: 5200, density: 1, trees: 1 };
   /** A place the camera will soon reach: its squares are fetched ahead of time. */
   ahead: { x: number; z: number } | null = null;
@@ -503,7 +507,7 @@ export class Tiles {
         houses: [],
         trees: [],
       };
-      const born = { value: env.uTime.value };
+      const born = { value: this.instant || calm() ? -10 : env.uTime.value };
       const own = (m: ShaderMaterial, defines?: Record<string, string>) => {
         const c = m.clone();
         c.uniforms = { ...m.uniforms, uBorn: born };

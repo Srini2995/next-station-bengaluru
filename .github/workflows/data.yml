@@ -18,16 +18,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
-      - run: sudo apt-get update -q && sudo apt-get install -yq osmium-tool && pip install -q numpy requests pillow
-      - name: Buildings from OpenStreetMap
-        run: |
-          mkdir -p raw
-          curl -fsSL --retry 5 -o zone.osm.pbf https://download.geofabrik.de/asia/india/southern-zone-latest.osm.pbf
-          osmium extract -b 77.42,12.76,77.82,13.42 zone.osm.pbf -o city.osm.pbf
-          osmium tags-filter city.osm.pbf wr/building -o buildings.osm.pbf
-          osmium export buildings.osm.pbf -f geojsonseq -x print_record_separator=false --geometry-types=polygon -o buildings.jsonl
-          python scripts/fetch_buildings.py buildings.jsonl raw/buildings.bin.gz
-          osmium fileinfo -e -g data.timestamp.last city.osm.pbf > raw/osm-date.txt
+      - run: pip install -q numpy requests pillow
       - name: Photos from Wikimedia Commons
         run: python scripts/fetch_photos.py raw/photos
       - name: Save them on their own branch
@@ -38,4 +29,4 @@ jobs:
           git rm -rfq --cached .
           git add -f raw
           git commit -qm "Raw data"
-          git push -f origin raw-data
+          git push -f origin HEAD:refs/heads/raw-photos

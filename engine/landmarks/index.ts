@@ -3,6 +3,7 @@ import places from '@/content/landmarks.json';
 import type { BufferGeometry } from 'three';
 import { Solid, solidMaterial, solidShadow } from '../solid';
 import type { Terrain } from '../terrain';
+import { nrityagram, wonderla } from './away';
 import { holyTrinity, infantJesus, stAndrews, stMarks } from './churches';
 import { basilica, bigBanyan, glassHouse, krMarket } from './gardens';
 import { airport, chinnaswamy, kanteerava, planetarium, ubCity, worldTradeCenter } from './modern';
@@ -98,6 +99,8 @@ const models: Record<string, () => BufferGeometry> = {
   'devanahalli-fort': devanahalliFort,
   'military-memorial': militaryMemorial,
   'yelahanka-air-base': airBase,
+  nrityagram,
+  wonderla,
 };
 
 /** These have a level floor, so they stand on the highest corner, on a base that hides the slope. */
@@ -110,6 +113,9 @@ const LEVEL = new Set([
   'begur-temple',
   'bull-temple',
 ]);
+
+/** Spread out on sloping land, with deep foundations. They stand near the top of the slope. */
+const SLOPE = new Set(['wonderla', 'nrityagram']);
 
 /** Models drawn by hand in code, each on its real spot, at its real size and turned the right way. */
 export class Landmarks {
@@ -141,7 +147,8 @@ export class Landmarks {
       ].map(([a, b]) => this.terrain.height(px + a!, pz + b!));
       const low = Math.min(...heights);
       const level = LEVEL.has(place!.id);
-      const ground = level ? Math.max(...heights) : low;
+      const high = Math.max(...heights);
+      const ground = level ? high : SLOPE.has(place!.id) ? low + (high - low) * 0.7 : low;
       mesh.position.set(px, ground - 0.1, pz);
       if (level && !place!.id.endsWith('stadium')) {
         const drop = ground - low + 3;

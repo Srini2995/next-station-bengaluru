@@ -1,4 +1,5 @@
 import type { Shot } from '@/engine/shot';
+import { Held } from '@/lib/held';
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
@@ -29,7 +30,7 @@ export function steer(
 ) {
   const want: Look = { turn: 0, tilt: 0, zoom: 1 };
   const look: Look = { ...want };
-  const held = new Set<string>();
+  const held = new Held();
   let speed = 0;
   let raf = 0;
   let last = 0;
@@ -54,12 +55,13 @@ export function steer(
       top = clamp(top + speed * dt, 0, document.documentElement.scrollHeight - innerHeight);
       scrollTo({ top, behavior: 'instant' });
     }
+    held.settle(now);
     if (held.size > 0 || Math.abs(speed) > 4) raf = requestAnimationFrame(step);
     else raf = 0;
   };
   const onKey = (e: KeyboardEvent) => {
     if (e.type === 'keyup') {
-      held.delete(e.key);
+      held.lift(e.key);
       return;
     }
     if (e.key === 'Escape') return on.close();
@@ -67,7 +69,7 @@ export function steer(
     if (busy(e.target) && !(on.visiting() && !(e.target as Element).closest('input'))) return;
     if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       e.preventDefault();
-      held.add(e.key);
+      held.press(e.key);
       if (!raf) {
         top = scrollY;
         last = performance.now();

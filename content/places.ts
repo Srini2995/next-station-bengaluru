@@ -1103,7 +1103,7 @@ export const places: readonly Place[] = [
       'Students come here to learn for years at a time, and live on the campus with their teachers.',
     sources: [wiki('Nrityagram')],
     photo: true,
-    view: { distance: 900, turn: 20, tilt: 28 },
+    view: { distance: 150, turn: 352, tilt: 27, up: 2 },
   },
   {
     id: 'wonderla',
@@ -1120,7 +1120,7 @@ export const places: readonly Place[] = [
     official: { name: 'Wonderla', url: 'https://www.wonderla.com/' },
     sources: [{ name: 'Wonderla', url: 'https://www.wonderla.com/' }],
     photo: true,
-    view: { distance: 900, turn: 320, tilt: 28 },
+    view: { distance: 235, turn: 12, tilt: 20, up: 12 },
   },
   {
     id: 'airport',

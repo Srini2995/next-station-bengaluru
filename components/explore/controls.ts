@@ -1,5 +1,6 @@
 import type { City } from '@/engine/city';
 import type { Shot } from '@/engine/shot';
+import { Held } from '@/lib/held';
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
@@ -33,7 +34,7 @@ export function attachControls(
   let moved = 0;
   let down = 0;
   let turning = false;
-  const held = new Set<string>();
+  const held = new Held();
   let raf = 0;
   let last = 0;
 
@@ -163,8 +164,12 @@ export function attachControls(
     if (t) turn(0, t * v * 0.35);
     const z = Number(has('-', '_')) - Number(has('=', '+'));
     if (z) zoom(Math.exp(z * dt * 1.5));
+    held.settle(now);
     if (held.size > 0) raf = requestAnimationFrame(step);
-    else raf = 0;
+    else {
+      raf = 0;
+      if (city.drives) city.press(0, 0);
+    }
   };
   const KEYS = new Set([
     'ArrowRight',
@@ -189,15 +194,11 @@ export function attachControls(
     t instanceof Element && t.closest('input, textarea, select, [contenteditable]') !== null;
   const onKey = (e: KeyboardEvent) => {
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    if (e.type === 'keyup') {
-      held.delete(key);
-      if (held.size === 0 && city.drives) city.press(0, 0);
-      return;
-    }
+    if (e.type === 'keyup') return held.lift(key);
     if (typing(e.target)) return;
     if (e.ctrlKey || e.metaKey || e.altKey || !KEYS.has(key)) return;
     e.preventDefault();
-    held.add(key);
+    held.press(key);
     if (!raf) {
       last = performance.now();
       raf = requestAnimationFrame(step);

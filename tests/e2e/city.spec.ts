@@ -47,6 +47,11 @@ test('the up key goes forward on the journey, and a car obeys the arrow keys', a
   await hold('ArrowUp', async () => (await y()) > 120);
   const far = await y();
   await hold('ArrowDown', async () => (await y()) < far - 40);
+  // A quick tap counts too.
+  const near = await y();
+  await page.keyboard.press('ArrowUp');
+  await expect.poll(y, { timeout: 20_000 }).toBeGreaterThan(near);
+  await page.waitForTimeout(1500);
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('.strip [aria-current=step]')).toHaveText('Nandi Hills');
 

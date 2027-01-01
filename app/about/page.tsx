@@ -86,8 +86,8 @@ export default function About() {
             <li>
               About fifty landmarks are modelled by hand, in code, from photos and plans. They have
               the right size and place, but not every detail. Which way some of the smaller temples
-              face is a guess. So are the houses inside Devanahalli Fort and the planes at
-              Yelahanka: the real ones are not on the map.
+              face is a guess. So are the houses inside Devanahalli Fort, the planes at Yelahanka,
+              and everything you see at Wonderla and Nrityagram: the real ones are not on the map.
             </li>
             <li>
               Street trees are planted by a rule along real streets, because nobody has mapped them

@@ -206,8 +206,9 @@ export function Journey({ count }: { count: number }) {
           : tour.at(spot, live);
         // Room for the big name at the top of the first screen, and for the cards after it.
         const first = !guest && spot.i === 0 ? 1 - spot.way : 0;
+        // On a small screen a place sits above its card, in the part you can see.
         led.shift = small
-          ? { x: 0, y: 0.13 - first * 0.2 }
+          ? { x: 0, y: guest ? 0.2 : 0.13 - first * 0.2 }
           : { x: 0.13 * (1 - first), y: -0.2 * first };
         if (jump && !still) {
           const k = clamp((performance.now() - jump.at) / jump.for);

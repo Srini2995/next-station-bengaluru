@@ -96,8 +96,8 @@ function lamp(s: Solid, x: number, y: number, z: number, r: number) {
     const [a, b] = [(i / 6) * Math.PI, ((i + 1) / 6) * Math.PI];
     s.tri(
       [x, y, z - 0.02],
-      [x - Math.cos(b) * r, y + Math.sin(b) * r, z],
       [x - Math.cos(a) * r, y + Math.sin(a) * r, z],
+      [x - Math.cos(b) * r, y + Math.sin(b) * r, z],
     );
   }
 }

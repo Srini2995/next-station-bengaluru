@@ -277,7 +277,11 @@ function treeMaterial() {
         // Flowers come in clusters, and cover the crown when the month is right.
         vec3 c = mix(vC, vPetal, smoothstep(.1, -.06, FLOWER * .6 + clump * .4 - vBloom * 1.02) * .92 * step(.01, vBloom));
         vec3 own = c;
-        c *= .74 + leafy * .55;
+        #ifdef LEAFY
+          c *= mix(.74 + leafy * .55, .36 + leafy * 1.28, smoothstep(140., 40., far));
+        #else
+          c *= .74 + leafy * .55;
+        #endif
         // Light through the leaves.
         float through = pow(max(dot(normalize(vW - cameraPosition), uSun), 0.), 3.) * .35;
         vec3 o = lit(c, n, vW, mix(.5, 1.1, vUp * .5 + .5)) + own * uSunCol * through * (1. - uNight);

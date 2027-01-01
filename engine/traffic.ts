@@ -50,6 +50,8 @@ export interface Own {
   z: number;
   dx: number;
   dz: number;
+  /** Metres a second. */
+  speed: number;
 }
 
 const COLOURS = [
@@ -346,7 +348,12 @@ export class Traffic {
         const [ex, ez] = [a.x - own.x, a.z - own.z];
         const along = Math.abs(ex * own.dx + ez * own.dz);
         const off = ez * own.dx - ex * own.dz;
-        if (along < 16 && Math.abs(off) < 2.7)
+        const ahead = ex * hx + ez * hz > 0;
+        const same = hx * own.dx + hz * own.dz > 0.4;
+        if (same && !ahead && along < 24 && Math.abs(off) < 2.7)
+          // Coming up from behind: slow down and stay there.
+          m.now = Math.min(m.now, own.speed * Math.max(0, (along - HALF[m.kind] - 7) / 8));
+        else if (along < 16 && Math.abs(off) < 2.7)
           over = ((off < 0 ? -2.7 : 2.7) - off) * Math.min(1, (16 - along) / 9);
       }
       m.aside += (over - m.aside) * (1 - Math.exp(-dt * 5));

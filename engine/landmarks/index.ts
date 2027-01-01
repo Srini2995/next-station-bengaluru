@@ -7,6 +7,7 @@ import { holyTrinity, infantJesus, stAndrews, stMarks } from './churches';
 import { basilica, bigBanyan, glassHouse, krMarket } from './gardens';
 import { airport, chinnaswamy, kanteerava, planetarium, ubCity, worldTradeCenter } from './modern';
 import {
+  airBase,
   chowdiahHall,
   devanahalliFort,
   dharmaraya,
@@ -19,6 +20,7 @@ import {
   lotusHall,
   mahaBodhi,
   mayoHall,
+  militaryMemorial,
   ragigudda,
   ranganathaswamy,
   shivoham,
@@ -94,6 +96,8 @@ const models: Record<string, () => BufferGeometry> = {
   smvt: terminal,
   'ravindra-kalakshetra': kalakshetra,
   'devanahalli-fort': devanahalliFort,
+  'military-memorial': militaryMemorial,
+  'yelahanka-air-base': airBase,
 };
 
 /** These have a level floor, so they stand on the highest corner, on a base that hides the slope. */

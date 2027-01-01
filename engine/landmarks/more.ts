@@ -707,6 +707,49 @@ export function devanahalliFort() {
         .panes('back', 2.6, 0, 0, 1, 0, 4.3, 3.4, true);
       s.ink('#e9dcc0').box(0, 9, 0, 16, 0.5, 7.6, true);
     });
+  // The village inside. People live here, but nobody has put their houses on the map yet, so these are an example.
+  const inside = (x: number, z: number) => {
+    let hit = false;
+    for (let i = 0, j = bastions.length - 1; i < bastions.length; j = i, i += 1) {
+      const [[ax, az], [bx, bz]] = [bastions[i]!, bastions[j]!];
+      if (az > z !== bz > z && x < ((bx - ax) * (z - az)) / (bz - az) + ax) hit = !hit;
+    }
+    return hit;
+  };
+  const paints = ['#e6d3b0', '#d9c6a6', '#c9d3cf', '#e0b99a', '#dcd8cc', '#b9c9c2'];
+  for (let i = -11; i <= 11; i += 1)
+    for (let j = -7; j <= 7; j += 1) {
+      const pick = (n: number) => {
+        const v = Math.sin(i * 127.1 + j * 311.7 + n * 74.7) * 43758.5453;
+        return v - Math.floor(v);
+      };
+      const [x, z] = [i * 15 + pick(1) * 3, j * 14.5 + (i % 3) * 1.5 + pick(2) * 3];
+      // Keep the street between the gates, a square, and the space along the wall free.
+      const street = Math.abs(z + 14 - ((x + 160) / 342) * 14) < 9;
+      const edge = [-1, 1].some((a) => [-1, 1].some((b) => !inside(x + a * 20, z + b * 20)));
+      if (street || edge || i % 4 === 2 || pick(3) < 0.2 || Math.hypot(x - 20, z - 34) < 24)
+        continue;
+      const [w, d, h] = [8 + pick(4) * 4, 8 + pick(5) * 3.5, pick(6) < 0.35 ? 6.4 : 3.5];
+      s.ink(paints[Math.floor(pick(7) * paints.length)]!).box(x, -4, z, w, h + 4, d);
+      if (pick(8) < 0.45)
+        s.ink('#a5573b')
+          .quad(
+            [x - w / 2 - 0.5, h, z + d / 2 + 0.6],
+            [x + w / 2 + 0.5, h, z + d / 2 + 0.6],
+            [x + w / 2 + 0.5, h + 2, z],
+            [x - w / 2 - 0.5, h + 2, z],
+          )
+          .quad(
+            [x + w / 2 + 0.5, h, z - d / 2 - 0.6],
+            [x - w / 2 - 0.5, h, z - d / 2 - 0.6],
+            [x - w / 2 - 0.5, h + 2, z],
+            [x + w / 2 + 0.5, h + 2, z],
+          );
+      else s.ink('#b8ada0').box(x, h, z, w + 0.5, 0.5, d + 0.5, true);
+      s.ink('#4a3a30', 0.4)
+        .panes('front', z + d / 2 + 0.05, x - w / 2 + 1, x + w / 2 - 1, 2, 0.6, 1.1, 1.9)
+        .panes('back', z - d / 2 - 0.05, x - w / 2 + 1, x + w / 2 - 1, 2, 0.6, 1.1, 1.9);
+    }
   wall(175, -73, 182, -12);
   wall(184, 67, 182, 12);
   gate(182, 0, 90);
@@ -874,5 +917,118 @@ export function terminal() {
     s.ink('#dfe4e4').row(40, [-290, 1, z], [290, 1, z], (x, a, b) => s.box(x, a, b, 0.5, 4.6, 0.5));
     s.ink('#8fa3ab').box(0, 5.6, z, 600, 0.35, 11, true);
   }
+  return s.geometry();
+}
+
+/** National Military Memorial: the tall flagpole, and next to it the veeragallu, the hero stone. The rest is under the ground. */
+export function militaryMemorial() {
+  const s = new Solid();
+  s.ink('#b9b2a4').cylinder(0, -1, 0, 11, 1.5, 28).ink('#a29b8e').cylinder(0, 0.5, 0, 4, 1, 20);
+  s.ink('#dfe2e0')
+    .cylinder(0, 1.5, 0, 0.55, 63, 12, 0.22)
+    .ink('#c9a24a')
+    .dome(0, 64.5, 0, 0.5, 0.5);
+  // The flag, moving a little in the wind from the west.
+  const bands = ['#138808', '#f7f6f2', '#ff9933'];
+  const wave = (i: number) => Math.sin(i * 1.15) * 0.16 * i;
+  for (const [k, colour] of bands.entries())
+    for (let i = 0; i < 6; i += 1) {
+      const [x0, x1, y0, y1] = [
+        0.3 + i * 2.2,
+        0.3 + (i + 1) * 2.2,
+        54.6 + k * 2.95,
+        57.55 + k * 2.95,
+      ];
+      const [z0, z1] = [wave(i), wave(i + 1)];
+      s.ink(colour)
+        .quad([x0, y0, z0], [x1, y0, z1], [x1, y1, z1], [x0, y1, z0])
+        .quad([x1, y0, z1], [x0, y0, z0], [x0, y1, z0], [x1, y1, z1]);
+    }
+  // The wheel in the middle of it.
+  s.ink('#1a2f6b');
+  for (const face of [1, -1])
+    for (let i = 0; i < 20; i += 1) {
+      const at = (a: number, r: number): V3 => [
+        6.9 + Math.cos(a) * r * face,
+        59.02 + Math.sin(a) * r,
+        wave(3) + face * 0.12,
+      ];
+      const [a, b] = [(i / 20) * Math.PI * 2, ((i + 1) / 20) * Math.PI * 2];
+      s.quad(at(a, 1.02), at(a, 1.26), at(b, 1.26), at(b, 1.02));
+      s.quad(at(a + 0.1, 0), at(a + 0.1, 1.05), at(a + 0.17, 1.05), at(a + 0.17, 0));
+    }
+  // The hero stone: a slab with three carved panels, cut to a round top.
+  s.at(-1.5, 0, -16.8, 0, () => {
+    s.ink('#8f8a80').box(0, -1, 0, 9, 2, 6).box(0, 1, 0, 7, 0.9, 4.4);
+    s.ink('#77736b').box(0, 1.9, 0, 4.6, 12, 1.5);
+    s.ink('#837e75').box(0, 13.9, 0, 3.8, 1.1, 1.4).box(0, 15, 0, 2.4, 0.8, 1.3, true);
+    for (const z of [0.78, -0.78])
+      for (let i = 0; i < 3; i += 1)
+        s.ink('#97928a')
+          .box(0, 3 + i * 3.6, z, 3.7, 2.9, 0.12, true)
+          .ink('#6d6961')
+          .box(-0.9, 3.3 + i * 3.6, z * 1.06, 0.6, 1.9, 0.16, true)
+          .box(0.2, 3.3 + i * 3.6, z * 1.06, 0.7, 2.2, 0.16, true)
+          .box(1.2, 3.3 + i * 3.6, z * 1.06, 0.5, 1.6, 0.16, true);
+  });
+  return s.geometry();
+}
+
+/** A transport plane with its wing on top and two propellers, 24 m long, nose to -z. */
+function transport(s: Solid) {
+  const body: readonly V3[] = [
+    // along, radius, height of the middle
+    [-12, 0.2, 2.5],
+    [-11.2, 0.9, 2.6],
+    [-9.4, 1.45, 2.9],
+    [-7, 1.6, 3],
+    [3, 1.6, 3],
+    [8, 1.05, 3.5],
+    [12, 0.3, 4.1],
+  ];
+  s.ink('#8d969b');
+  for (let i = 0; i + 1 < body.length; i += 1)
+    for (let k = 0; k < 12; k += 1) {
+      const [a, b] = [(k / 12) * Math.PI * 2, ((k + 1) / 12) * Math.PI * 2];
+      const [[z0, r0, y0], [z1, r1, y1]] = [body[i]!, body[i + 1]!];
+      s.quad(
+        [Math.cos(a) * r0, y0 + Math.sin(a) * r0, z0],
+        [Math.cos(b) * r0, y0 + Math.sin(b) * r0, z0],
+        [Math.cos(b) * r1, y1 + Math.sin(b) * r1, z1],
+        [Math.cos(a) * r1, y1 + Math.sin(a) * r1, z1],
+      );
+    }
+  s.ink('#39444a', 0.8).box(0, 3.5, -10.1, 1.7, 0.6, 0.9);
+  s.ink('#7f888d').box(0, 4.55, -2, 29, 0.3, 2.8).box(0, 4.4, 10.6, 10, 0.2, 1.7);
+  s.ink('#858e93').taper(0, 4.2, 10.4, 0.3, 4.6, 3, 0.25, 1.7);
+  for (const k of [-1, 1]) {
+    s.ink('#6f787d').box(k * 4.4, 4.5, -2.6, 1.3, 1.5, 6);
+    s.ink('#30363a')
+      .box(k * 4.4, 5.15, -5.75, 3.6, 0.16, 0.1)
+      .box(k * 4.4, 3.4, -5.75, 0.16, 3.6, 0.1);
+    s.ink('#2c3033').box(k * 1.9, 0, 0, 0.5, 1.5, 1.4);
+  }
+  s.ink('#2c3033').box(0, 0, -8.6, 0.4, 1.3, 0.8);
+}
+
+/** Yelahanka Air Base: the two big hangars and the long apron, with a row of transport planes. Front is +z. */
+export function airBase() {
+  const s = new Solid();
+  s.ink('#a29d92').box(0, -1.4, 0, 728, 1.6, 74);
+  for (const x of [36, 107]) {
+    s.ink('#c3c8c4').box(x, 0, -71, 51, 12, 65);
+    for (let i = 0; i < 10; i += 1) {
+      const [a, b] = [(i / 10) * Math.PI, ((i + 1) / 10) * Math.PI];
+      const [x0, x1] = [x - Math.cos(a) * 26.5, x - Math.cos(b) * 26.5];
+      const [y0, y1] = [12 + Math.sin(a) * 7, 12 + Math.sin(b) * 7];
+      s.ink('#9fb0b2')
+        .quad([x0, y0, -38], [x1, y1, -38], [x1, y1, -104], [x0, y0, -104])
+        .ink('#b6bdb9')
+        .quad([x0, 12, -38.2], [x1, 12, -38.2], [x1, y1, -38.2], [x0, y0, -38.2])
+        .quad([x1, 12, -103.8], [x0, 12, -103.8], [x0, y0, -103.8], [x1, y1, -103.8]);
+    }
+    s.ink('#4a555a', 0.5).panes('front', -38, x - 24, x + 24, 6, 0, 7.4, 10.6, true);
+  }
+  for (let i = 0; i < 9; i += 1) s.at(-190 + i * 40, 0.2, 4, 180, () => transport(s));
   return s.geometry();
 }

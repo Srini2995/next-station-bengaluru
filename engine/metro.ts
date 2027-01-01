@@ -114,6 +114,31 @@ export class Metro {
     return this.tracks.get(line)!.stops[at]!;
   }
 
+  private decks: Map<string, Point[]> | null = null;
+
+  /** Metres to the closest raised track, seen from above. More than 60 is given as 60. */
+  overhead(x: number, z: number) {
+    const size = 60;
+    if (!this.decks) {
+      this.decks = new Map();
+      for (const { path, file } of this.tracks.values())
+        for (const [i, p] of path.points.entries()) {
+          if ((file.h[i] ?? 0) < 4) continue;
+          const key = `${Math.floor(p.x / size)},${Math.floor(p.z / size)}`;
+          const cell = this.decks.get(key);
+          if (cell) cell.push(p);
+          else this.decks.set(key, [p]);
+        }
+    }
+    let best = size;
+    const [cx, cz] = [Math.floor(x / size), Math.floor(z / size)];
+    for (let i = cx - 1; i <= cx + 1; i += 1)
+      for (let j = cz - 1; j <= cz + 1; j += 1)
+        for (const p of this.decks.get(`${i},${j}`) ?? [])
+          best = Math.min(best, Math.hypot(p.x - x, p.z - z));
+    return best;
+  }
+
   private metresBetween = (p: number, at: number) => {
     const pattern = patterns[p]!;
     return Math.abs(

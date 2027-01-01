@@ -46,6 +46,8 @@ export interface BusRide {
   to: string;
   metre: number;
   length: number;
+  /** How long the whole trip takes. */
+  seconds: number;
 }
 
 const NEAR = 260;
@@ -380,6 +382,7 @@ export class Buses {
         to: this.heads[this.headOf[r.route]!]!,
         metre,
         length: r.path.length,
+        seconds: r.seconds,
       },
     };
   }

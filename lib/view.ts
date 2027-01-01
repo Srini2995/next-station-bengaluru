@@ -46,7 +46,7 @@ export const placePin = (p: Pick<Place, 'id' | 'at' | 'name' | 'kn' | 'view'>) =
   name: p.name,
   kn: p.kn,
   kind: 'place' as const,
-  up: Math.max(14, Math.min(60, (p.view?.up ?? 5) * 2.6)),
+  up: Math.max(14, Math.min(70, (p.view?.up ?? 5) * 2.6)),
   ...middleOf(p),
 });
 

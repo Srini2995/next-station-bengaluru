@@ -77,7 +77,7 @@ export function RidePanel({
                 {ride.kind === 'walk' ? 'Walk by yourself' : 'Drive it yourself'}
               </button>
             )}{' '}
-            <span className="keys-only">with the arrow keys</span>
+            {ride.hand ? null : <span className="keys-only">with the arrow keys</span>}
           </p>
         </>
       ) : null}

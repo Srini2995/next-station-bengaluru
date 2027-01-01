@@ -123,6 +123,8 @@ export class City {
     null;
   private train: string | null = null;
   private below = false;
+  /** 1 while the camera stays low, under a metro line. */
+  private low = 0;
   private onBus: RunningBus | null = null;
   private going: Going | null = null;
   view: View = 'beside';
@@ -534,7 +536,7 @@ export class City {
     m.visible = true;
     const [x, z] = [p.x + p.dz * left, p.z - p.dx * left];
     if (this.own) this.roll.value += (x - this.own.x) * p.dx + (z - this.own.z) * p.dz;
-    this.own = { x, y: p.y, z, dx: p.dx, dz: p.dz };
+    this.own = { x, y: p.y, z, dx: p.dx, dz: p.dz, speed: this.going?.speed ?? 8 };
     m.position.set(x, p.y + 0.12, z);
     m.rotation.order = 'YXZ';
     m.rotation.y = Math.atan2(-p.dx, -p.dz);
@@ -543,21 +545,45 @@ export class City {
 
   private rideCamera(
     p: Pose,
-    size: { near: number; side: number; tilt: number; lift: number; front: number; eye: number },
+    size: {
+      near: number;
+      side: number;
+      tilt: number;
+      lift: number;
+      front: number;
+      eye: number;
+      /** How far back the camera stays when a metro line runs overhead. */
+      under?: number;
+    },
     dt: number,
   ): Shot | null {
     const heading = (Math.atan2(p.dx, -p.dz) * 180) / Math.PI;
     const g = this.glance;
     const { camera } = this.stage;
     if (this.view === 'beside') {
+      // Below a metro line the camera goes low, right behind, so that the deck doesn't come in between.
+      let low = 0;
+      if (size.under) {
+        const a = ((heading + size.side + g.turn) * Math.PI) / 180;
+        const back = size.near * g.zoom * 0.9;
+        const near = Math.min(
+          this.metro.overhead(p.x, p.z),
+          this.metro.overhead(p.x - Math.sin(a) * back, p.z + Math.cos(a) * back),
+        );
+        low = 1 - smoothstep(16, 30, near);
+      }
+      this.low += (low - this.low) * (1 - Math.exp(-dt * 1.8));
+      low = this.low;
+      const lift = p.underground ? 0 : lerp(size.lift * g.zoom, 0.6, low);
       const shot: Shot = {
         x: p.x,
         z: p.z,
-        up:
-          p.y - this.terrain.height(p.x, p.z) + size.eye + (p.underground ? 0 : size.lift * g.zoom),
-        distance: (p.underground ? 15 : size.near) * g.zoom,
-        turn: heading + (p.underground ? 8 : size.side) + g.turn,
-        tilt: (p.underground ? 4 : size.tilt) + g.tilt,
+        up: p.y - this.terrain.height(p.x, p.z) + size.eye + lift,
+        distance: p.underground
+          ? 15 * g.zoom
+          : lerp(size.near, size.under ?? size.near, low) * lerp(g.zoom, Math.min(1, g.zoom), low),
+        turn: heading + (p.underground ? 8 : lerp(size.side, 2, low)) + g.turn,
+        tilt: p.underground ? 4 + g.tilt : lerp(size.tilt + g.tilt, 7 + Math.min(4, g.tilt), low),
       };
       // Going into or out of a tunnel is a cut, or the camera would drift through the rock.
       const cut = p.underground !== this.below;
@@ -709,11 +735,11 @@ export class City {
     } else if (this.onBus && this.buses) {
       const { pose, info } = this.buses.ride(this.onBus, time);
       ride = { kind: 'bus', ...info, speed: 0 };
-      this.own = pose;
+      this.own = { ...pose, speed: info.length / Math.max(60, info.seconds) };
       env.uOpen.value.set(1e6, 7);
       shot = this.rideCamera(
         { ...pose, dy: 0, underground: false },
-        { near: 34, side: 20, tilt: 14, lift: 4, front: 6.3, eye: 2.4 },
+        { near: 34, side: 20, tilt: 14, lift: 4, front: 6.3, eye: 2.4, under: 21 },
         dt,
       );
       if (info.metre >= info.length - 5) this.leave();
@@ -746,6 +772,7 @@ export class City {
               side: 12,
               tilt: 13,
               lift: 2.2,
+              under: g.wheels === 'auto' ? 12 : 14,
               front: 0.6,
               eye: g.wheels === 'auto' ? 1.5 : 1.25,
             },

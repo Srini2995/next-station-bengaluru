@@ -327,12 +327,16 @@ export class Roads {
     };
     lines(small.sx!, small.sz!, small.sn!, 2.6, 10);
     lines(small.rx!, small.rz!, small.rn!, 1.9, 11);
-    for (const [x0, z0, x1, z1] of runways as [number, number, number, number][]) {
+    for (const [x0, z0, x1, z1, half] of runways as [number, number, number, number, number?][]) {
       const points = Array.from({ length: 21 }, (_, i) => {
         const [x, z] = [x0 + ((x1 - x0) * i) / 20, z0 + ((z1 - z0) * i) / 20];
         return { x, y: terrain.height(x, z) + 0.3, z };
       });
-      list.push({ points, half: Math.hypot(x1 - x0, z1 - z0) > 2500 ? 26 : 13, kind: 12 });
+      list.push({
+        points,
+        half: half ?? (Math.hypot(x1 - x0, z1 - z0) > 2500 ? 26 : 13),
+        kind: 12,
+      });
     }
     this.group.add(ribbons(list, material, 3));
   }

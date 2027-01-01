@@ -445,7 +445,7 @@ export function paintMaterial(roll: IUniform<number> = { value: 0 }) {
     vertexShader: /* glsl */ `
       uniform float uRoll;
       attribute vec4 aInk; attribute float aGloss; attribute vec2 aWheel;
-      varying vec3 vW, vN; varying vec4 vInk; varying float vY; flat varying float vGloss;
+      varying vec3 vW, vN, vL; varying vec4 vInk; varying float vY; flat varying float vGloss;
       void main() {
         ${place}
         vec3 p = position, q = normal;
@@ -455,7 +455,7 @@ export function paintMaterial(roll: IUniform<number> = { value: 0 }) {
           p.yz = t * (p.yz - aWheel.yx) + aWheel.yx; q.yz = t * q.yz;
         }
         vec4 w = M * vec4(p, 1.);
-        vW = w.xyz; vN = normalize(mat3(M) * q); vInk = aInk; vY = position.y; vGloss = aGloss;
+        vW = w.xyz; vN = normalize(mat3(M) * q); vInk = aInk; vY = position.y; vGloss = aGloss; vL = position;
         #ifdef USE_INSTANCING_COLOR
           if (aInk.r > .99 && aInk.g < .01 && aInk.b > .99) vInk.rgb = instanceColor;
         #endif
@@ -464,7 +464,23 @@ export function paintMaterial(roll: IUniform<number> = { value: 0 }) {
     fragmentShader: /* glsl */ `
       ${LIGHT}
       uniform float uDeep;
-      varying vec3 vW, vN; varying vec4 vInk; varying float vY; flat varying float vGloss;
+      varying vec3 vW, vN, vL; varying vec4 vInk; varying float vY; flat varying float vGloss;
+      // Behind a lit window: lamps along the ceiling, and people sitting and standing.
+      vec3 inside(float sill) {
+        float up = clamp((vY - sill) / 1.05, 0., 1.);
+        vec3 c = vec3(1., .93, .80) * mix(.30, .86, smoothstep(0., 1., up));
+        c += vec3(1., .97, .9) * .5 * smoothstep(.80, .9, up) * smoothstep(1., .94, up);
+        float a = vL.z / .56 + step(0., vL.x) * 37.;
+        float id = floor(a), here = hash1(id * 1.37 + floor(vW.x / 60.) * 7.);
+        float x = (fract(a) - .5) * .56 + (hash1(id + 5.) - .5) * .12;
+        float tall = sill + .34 + hash1(id + 9.) * .34;
+        float head = smoothstep(.125, .10, length(vec2(x, (vY - tall) * .86)));
+        float body = smoothstep(.235, .20, abs(x)) * smoothstep(tall - .12, tall - .17, vY);
+        vec3 cloth = .30 * vec3(hash1(id + 1.), hash1(id + 2.), hash1(id + 3.)) + .04;
+        float who = step(here, .62);
+        c = mix(c, cloth, body * who * .9);
+        return mix(c, vec3(.13, .075, .045), head * who * .95);
+      }
       vec3 around_(vec3 r) {
         // Sky above, road below, and the dark uneven edge of houses and trees in between.
         float edge = .05 + .13 * noise2(vec2(atan(r.x, r.z) * 4. + vW.x * .02, vW.z * .02));
@@ -490,10 +506,12 @@ export function paintMaterial(roll: IUniform<number> = { value: 0 }) {
         o += uSunCol * clear_ * (pow(h, 900.) * 9. * (glass + paint) + pow(h, 60.) * .22 * paint + pow(h, 24.) * .30 * steel) * (1. - uNight);
         float on = max(smoothstep(.2, .65, uNight), uDeep);
         // Lamps are as bright as their colour. Windows with a glow show a lit, pale inside.
-        vec3 lamp = glass > .5 ? vec3(1., .90, .72) * (.42 + .3 * smoothstep(1.2, 3., vY)) : c * 2.6 + .05 * vInk.rgb;
-        o = mix(o, lamp, vInk.a * on * (glass > .5 ? .8 : 1.));
+        vec3 lamp = glass > .5 ? inside(vInk.a > .95 ? 1.98 : 1.28) : c * 2.6 + .05 * vInk.rgb;
+        o = mix(o, lamp, vInk.a * on * (glass > .5 ? .86 : 1.));
+        // By day you can just make them out.
+        if (glass > .5 && vInk.a > .8) o = mix(o, inside(vInk.a > .95 ? 1.98 : 1.28) * .5, (1. - on) * .24 * (1. - f));
         o += c * vInk.a * (1. - glass) * .5 * (1. - on);
-        o += c * vec3(1., .76, .5) * on * (1. - vInk.a) * .10;
+        o += c * vec3(1., .78, .54) * on * (1. - vInk.a) * mix(.20, .62, uDeep);
         gl_FragColor = vec4(air(o, vW), 1.);
       }`,
   });

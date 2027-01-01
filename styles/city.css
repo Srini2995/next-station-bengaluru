@@ -170,6 +170,11 @@
     flex-wrap: wrap;
     gap: 0.6rem;
   }
+  @media (min-width: 82rem) {
+    .hero-do {
+      flex-wrap: nowrap;
+    }
+  }
   .live {
     display: grid;
     gap: 0.35rem;
@@ -307,6 +312,7 @@
     inset: calc(var(--top) + 0.6rem) auto 5.4rem var(--edge);
     z-index: 19;
     display: grid;
+    grid-auto-rows: max-content;
     align-content: start;
     gap: 0.8rem;
     width: min(27rem, 100vw - 2 * var(--edge));
@@ -419,20 +425,25 @@
     flex: none;
   }
   /* The cards of the trip make room. */
-  .journey[data-open] :is(.stop, .hero > *) {
+  .journey[data-open] :is(.stop, .hero > *),
+  .journey[data-open] .hero::before {
     visibility: hidden;
   }
   @media (max-width: 62rem) {
     .visit {
       inset: auto 0.5rem 4.5rem;
       width: auto;
-      max-height: 56svh;
+      max-height: 44svh;
+      padding: 0.9rem 1rem 1rem;
     }
     .visit:not([data-place]) {
       max-height: 78svh;
     }
     .visit[data-place] > picture img {
       height: 7.5rem;
+    }
+    .visit > .board :is([lang], b, span) {
+      font-size: 1.15rem;
     }
   }
 

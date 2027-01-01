@@ -1208,7 +1208,7 @@ export const places: readonly Place[] = [
       'The British built it for a viceroy. Since 2011 its upper floor has belonged to Kempe Gowda: the Kempegowda Museum is there.',
     sources: [wiki('Mayo Hall (Bengaluru)')],
     photo: true,
-    view: { distance: 190, turn: 200, tilt: 20, up: 7 },
+    view: { distance: 190, turn: 160, tilt: 26, up: 7 },
   },
   {
     id: 'kanteerava-stadium',
@@ -1250,7 +1250,7 @@ export const places: readonly Place[] = [
       'A real Mi-8 helicopter and a Prithvi missile stand among the trees. Many people drive past every day without knowing.',
     sources: [wiki('National Military Memorial')],
     photo: true,
-    view: { distance: 330, turn: 340, tilt: 26, up: 4 },
+    view: { distance: 190, turn: 340, tilt: 16, up: 27 },
   },
   {
     id: 'cantonment-station',
@@ -1275,7 +1275,7 @@ export const places: readonly Place[] = [
       },
     ],
     photo: true,
-    view: { distance: 300, turn: 20, tilt: 24, up: 4 },
+    view: { distance: 260, turn: 110, tilt: 26, up: 4 },
   },
   {
     id: 'smvt',
@@ -1365,7 +1365,7 @@ export const places: readonly Place[] = [
     ],
     secret: 'On one day a year only, Vaikuntha Ekadashi, people may walk around the inner shrine.',
     sources: [wiki('Ranganathaswamy Temple, Bengaluru')],
-    view: { distance: 130, turn: 200, tilt: 32, up: 6 },
+    view: { distance: 120, turn: 20, tilt: 30, up: 6 },
   },
   {
     id: 'dodda-ganesha',
@@ -1439,7 +1439,7 @@ export const places: readonly Place[] = [
       'On the wall is a plaque for Sir Walter Scott. Not the novelist, but his nephew, who was an officer here and died at sea in 1847.',
     sources: [wiki("St. Mark's Cathedral, Bengaluru")],
     photo: true,
-    view: { distance: 150, turn: 70, tilt: 20, up: 8 },
+    view: { distance: 150, turn: 250, tilt: 22, up: 8 },
   },
   {
     id: 'holy-trinity-church',
@@ -1837,7 +1837,7 @@ export const places: readonly Place[] = [
       { name: 'Aero India 2027', url: 'https://aeroindia.gov.in/visit' },
     ],
     photo: true,
-    view: { distance: 2600, turn: 20, tilt: 24, up: 0 },
+    view: { distance: 420, turn: 340, tilt: 14, up: 4 },
   },
   {
     id: 'devanahalli-fort',
@@ -1855,7 +1855,7 @@ export const places: readonly Place[] = [
       'Tipu tried to rename it Yousafabad. Nobody used the name. The spot where he was born is marked by a small pillared shelter 150 m away.',
     sources: [wiki('Devanahalli Fort')],
     photo: true,
-    view: { distance: 620, turn: 290, tilt: 26, up: 2 },
+    view: { distance: 520, turn: 290, tilt: 26, up: 2 },
   },
   {
     id: 'ghati-subramanya',

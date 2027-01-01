@@ -2,7 +2,7 @@
 
 ಮುಂದಿನ ನಿಲ್ದಾಣ, ಬೆಂಗಳೂರು
 
-**Live: LIVE_URL**
+**Live: https://next-station-bengaluru.vercel.app**
 
 Bengaluru in 3D, as it is this minute. Every metro train is where the timetable puts it, the sun is where it really is, and 845,000 buildings stand where they stand.
 

@@ -125,13 +125,13 @@ export function makeTour(city: City, tall: boolean) {
       shot: through(
         wide({ x: -434, z: 3308, up: 6, distance: 190, turn: 52, tilt: 17 }),
         wide({ x: -434, z: 3308, up: 6, distance: 230, turn: 78, tilt: 19 }),
-        wide({ x: -141, z: 3441, up: 7, distance: 105, turn: 300, tilt: 9 }),
-        wide({ x: 300, z: 0, up: 0, distance: 10_500, turn: 360, tilt: 46 }),
+        wide({ x: -141, z: 3441, up: 6, distance: 74, turn: 384, tilt: 12 }),
+        wide({ x: 300, z: 0, up: 0, distance: 10_500, turn: 360, tilt: 48 }),
       ),
     },
     {
       id: 'lakes',
-      time: [17.75, 18.1],
+      time: [17.3, 17.75],
       at: { x: 3102, z: -299 },
       shot: through(wide({ x: 3080, z: -260, up: 0, distance: 760, turn: 272, tilt: 11 }), wide({ x: 3080, z: -260, up: 0, distance: 1250, turn: 246, tilt: 16 })),
     },

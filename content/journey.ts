@@ -50,7 +50,7 @@ export const scenes: readonly Scene[] = [
         text: 'Down the airport road, and over the flyover that every north Bengalurean knows too well. The lake beside it was here first. People were already storing water in this valley about 1,300 years ago.',
         more: { href: '/places/hebbal-lake', text: 'About Hebbal Lake' },
         photo: 'hebbal-lake',
-        alt: 'Water birds on Hebbal Lake',
+        alt: 'Hebbal Lake, with water plants and trees along the shore',
       },
       {
         kn: 'ಬೆಂಗಳೂರು ಅರಮನೆ',
@@ -111,7 +111,7 @@ export const scenes: readonly Scene[] = [
         text: 'Come before sunrise for the flowers. All day there are vegetables below, dry goods above, and tools on the top floor. The ground was once a water tank, and then a battlefield.',
         more: { href: '/places/kr-market', text: 'About KR Market' },
         photo: 'kr-market',
-        alt: 'Flower sellers at KR Market, seen from above',
+        alt: 'Baskets of marigold and chrysanthemum at KR Market, seen from above',
       },
       {
         kn: 'ಹಸಿರು ಮಾರ್ಗ',
@@ -120,7 +120,7 @@ export const scenes: readonly Scene[] = [
         text: 'South on the Green Line, out of the tunnel at National College. Get off here for a dosa at Vidyarthi Bhavan and for the Bull Temple, which is as old as the city.',
         more: { href: '/places/vidyarthi-bhavan', text: 'About the dosa' },
         photo: 'vidyarthi-bhavan',
-        alt: 'A plate of masala dosa at Vidyarthi Bhavan',
+        alt: 'The door of Vidyarthi Bhavan under its Kannada sign',
       },
     ],
   },

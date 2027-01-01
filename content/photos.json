@@ -101,10 +101,10 @@
   "by": "Advay m",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:City_Flower_Market.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flower_Vendors_at_the_City_Market.jpg",
   "w": 1920,
-  "h": 1297,
-  "colour": "#6e4e3d",
+  "h": 1357,
+  "colour": "#634a26",
   "sizes": [
    480,
    960,
@@ -126,13 +126,13 @@
   ]
  },
  "bull-temple": {
-  "by": "Akshatha Inamdar",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Bull_temple_04.jpg",
+  "by": "Sankalp Varshney",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bull_Temple.JPG",
   "w": 1920,
-  "h": 1440,
-  "colour": "#69625a",
+  "h": 2560,
+  "colour": "#91827d",
   "sizes": [
    480,
    960,
@@ -140,13 +140,13 @@
   ]
  },
  "gavi-gangadhareshwara": {
-  "by": "Nvvchar",
+  "by": "Pavithrah",
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:A_trident_outside_Gavigangadareswara_temple_in_Bangalore.jpg",
-  "w": 1228,
-  "h": 1818,
-  "colour": "#8a8586",
+  "page": "https://commons.wikimedia.org/wiki/File:GGTemple1.jpg",
+  "w": 1024,
+  "h": 768,
+  "colour": "#858584",
   "sizes": [
    480,
    960
@@ -208,17 +208,15 @@
   ]
  },
  "cubbon-park": {
-  "by": "Augustus Binu/ facebook",
+  "by": "",
   "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Cubbon_Park_W.jpg",
-  "w": 1920,
-  "h": 1170,
-  "colour": "#252515",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Bandstand.jpg",
+  "w": 500,
+  "h": 666,
+  "colour": "#656349",
   "sizes": [
-   480,
-   960,
-   1600
+   480
   ]
  },
  "lalbagh": {
@@ -278,13 +276,13 @@
   ]
  },
  "hebbal-lake": {
-  "by": "Shruti.morabad",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Hebbal_lake_water.jpg",
+  "by": "कोल्हापुरी",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:HebbalLake1.jpg",
   "w": 1920,
-  "h": 1169,
-  "colour": "#aba49f",
+  "h": 1440,
+  "colour": "#62787b",
   "sizes": [
    480,
    960,

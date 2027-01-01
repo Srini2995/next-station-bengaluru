@@ -217,6 +217,10 @@
     justify-content: flex-end;
     min-height: 165svh;
   }
+  /* The strip map stays over the end of the page. */
+  .home + .foot {
+    padding-bottom: 7.5rem;
+  }
   .scene:last-of-type .leg {
     min-height: 190svh;
   }

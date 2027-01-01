@@ -1,12 +1,12 @@
 'use client';
 import type { Route } from 'next';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { fare, lineById, lines, stationById } from '@/lib/metro';
 import { metroRoute } from '@/lib/route';
 import { minutesText } from '@/lib/trip';
 
-const Select = ({
+function Select({
   label,
   value,
   onChange,
@@ -14,24 +14,27 @@ const Select = ({
   label: string;
   value: string;
   onChange: (v: string) => void;
-}) => (
-  <label>
-    {label}
-    <select value={value} onChange={(e) => onChange(e.target.value)}>
-      {lines.map((line) => (
-        <optgroup key={line.id} label={line.name}>
-          {line.stations
-            .filter((id) => stationById.get(id)!.lines[0] === line.id)
-            .map((id) => (
-              <option key={id} value={id}>
-                {stationById.get(id)!.name}
-              </option>
-            ))}
-        </optgroup>
-      ))}
-    </select>
-  </label>
-);
+}) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id}>{label}</label>
+      <select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
+        {lines.map((line) => (
+          <optgroup key={line.id} label={line.name}>
+            {line.stations
+              .filter((s) => stationById.get(s)!.lines[0] === line.id)
+              .map((s) => (
+                <option key={s} value={s}>
+                  {stationById.get(s)!.name}
+                </option>
+              ))}
+          </optgroup>
+        ))}
+      </select>
+    </div>
+  );
+}
 
 export function FareFinder({ start = 'KGWA' }: { start?: string }) {
   const [from, setFrom] = useState(start);

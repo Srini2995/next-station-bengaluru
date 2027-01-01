@@ -335,19 +335,18 @@ export class Buses {
     }
   }
 
-  /** A bus near a place that still has a good way to go. Longer trips and named routes come first. */
+  /** A bus near a place that still has a good way to go. With a wish, only buses of that number. */
   pick(x: number, z: number, t: CityTime, wish?: string) {
     let [best, score] = [null as Running | null, -Infinity];
+    const wanted = wish && bare(wish);
     for (const r of this.running) {
+      if (wanted && bare(this.labels[r.route]!.split(' ')[0]!) !== wanted) continue;
       const metre = (r.path.length * (t.seconds - r.start)) / r.seconds;
       const left = r.path.length - metre;
-      if (left < 2500) continue;
+      if (left < (wanted ? 600 : 2500)) continue;
       const p = this.spot(r.path, metre, r.hint);
       const d = Math.hypot(p.x - x, p.z - z);
-      const s =
-        -d +
-        Math.min(left, 9000) * 0.12 +
-        (wish && this.labels[r.route]!.startsWith(wish) ? 50_000 : 0);
+      const s = -d + Math.min(left, 9000) * 0.12;
       if (s > score) [best, score] = [r, s];
     }
     return best;
@@ -370,6 +369,9 @@ export class Buses {
     };
   }
 }
+
+/** "500-D", "500 d" and "500D" are the same bus. */
+const bare = (label: string) => label.toUpperCase().replaceAll(/[^A-Z0-9]/g, '');
 
 export type RunningBus = Running;
 

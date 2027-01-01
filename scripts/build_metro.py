@@ -42,6 +42,9 @@ for s in stops.values():
     if s['location_type'] == '2':
         exits[s['parent_station']].append([s['stop_name'], round(float(s['stop_lat']), 5), round(float(s['stop_lon']), 5)])
 
+# The dataset puts KR Market above the road. It is under the ground, as OpenStreetMap has it.
+level['KRMT'] = [-2]
+
 LINES = {'PURPLE': '#8f3a9c', 'GREEN': '#00944a', 'YELLOW': '#f2c500', 'PINK': '#ec4b93'}
 full = {}
 for r in LINES:

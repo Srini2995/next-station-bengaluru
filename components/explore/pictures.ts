@@ -13,7 +13,8 @@ interface View {
   name?: string;
   kn?: string;
   colour?: string;
-  photo?: boolean;
+  /** Share this photo instead of the picture of the city. */
+  photo?: string;
 }
 
 const line = (id: 'purple' | 'green' | 'yellow' | 'pink', station: string, kn: string): View => ({
@@ -51,6 +52,15 @@ const views: View[] = [
     name: 'Namma Metro',
     kn: 'ನಮ್ಮ ಮೆಟ್ರೋ',
   },
+  {
+    id: 'places',
+    shot: { x: 260, z: 760, up: 0, distance: 3400, turn: -24, tilt: 31 },
+    hour: 16.7,
+    lift: 0,
+    name: '60 places',
+    kn: 'ಊರು ಸುತ್ತೋಣ',
+    photo: 'kr-market',
+  },
   line('purple', 'HLRU', 'ನೇರಳೆ ಮಾರ್ಗ'),
   line('green', 'LBGH', 'ಹಸಿರು ಮಾರ್ಗ'),
   line('yellow', 'BTML', 'ಹಳದಿ ಮಾರ್ಗ'),
@@ -62,7 +72,7 @@ const views: View[] = [
     lift: 0.1,
     name: p.name,
     kn: p.kn,
-    photo: Boolean(p.photo),
+    ...(p.photo ? { photo: p.id } : {}),
   })),
 ];
 

@@ -3,31 +3,37 @@ import { withoutCity } from './helpers';
 
 test.beforeEach(async ({ page }) => withoutCity(page));
 
-test('the journey starts, and its strip map follows along', async ({ page }) => {
+test('the journey starts, and its strip map follows along', async ({ page, isMobile }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Bengaluru');
   await page.getByRole('link', { name: 'Start the day' }).click();
   await expect(page.getByRole('heading', { name: /Nandi Hills/ })).toBeInViewport();
   await expect(page.locator('.strip [aria-current=step]')).toHaveText('Nandi Hills');
-  await page.locator('.strip a', { hasText: 'Lalbagh' }).click();
-  await expect(page.locator('.strip [aria-current=step]')).toHaveText('Lalbagh');
+  // A phone shows only this stop and the next one.
+  const stop = isMobile ? 'Hebbal' : 'Lalbagh';
+  await page.locator('.strip a', { hasText: stop }).click();
+  await expect(page.locator('.strip [aria-current=step]')).toHaveText(stop);
 });
 
 test('search finds places by their other names, with the keyboard', async ({ page }) => {
   await page.goto('/explore');
-  const box = page.getByRole('combobox', { name: 'Find a place or a station' });
+  const box = page.getByRole('combobox', { name: 'Find a place, a station or a bus' });
   await box.fill('ulsoor');
   await expect(page.getByRole('option').first()).toContainText('Halasuru');
   await box.fill('glass house');
   await box.press('Enter');
   await expect(page.getByRole('heading', { name: /Lalbagh/ })).toBeVisible();
+  await box.fill('kia 9');
+  await expect(page.getByRole('option').first()).toContainText('Bus KIA 9');
   await box.fill('qqqq');
   await expect(page.getByText('Nothing by that name')).toBeVisible();
 });
 
 test('the planner compares metro, auto, car and walking', async ({ page }) => {
   await page.goto('/explore');
-  await page.getByRole('combobox', { name: 'Find a place or a station' }).fill('electronic city');
+  await page
+    .getByRole('combobox', { name: 'Find a place, a station or a bus' })
+    .fill('electronic city');
   await page.keyboard.press('Enter');
   await page.getByRole('button', { name: 'Get there' }).click();
   await expect(page.getByText(/Purple Line|Green Line/).first()).toBeVisible();

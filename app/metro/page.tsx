@@ -130,36 +130,35 @@ export default function MetroPage() {
                     );
                   })}
                 </ol>
-                <div className="scroll">
-                  <table className="times">
-                    <caption className="hush">First and last trains on the {line.name}</caption>
-                    <thead>
-                      <tr>
-                        <th scope="col">First and last trains</th>
-                        {days.map(([id, name]) => (
-                          <th key={id} scope="col">
-                            {name}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {[0, 1].map((side) => (
-                        <tr key={side}>
-                          <th scope="row">From {ends(line.id, 'weekday')[side]!.name}</th>
-                          {days.map(([id]) => {
-                            const e = ends(line.id, id)[side]!;
-                            return (
-                              <td key={id}>
-                                {clockText(e.first)}, {clockText(e.last)}
-                              </td>
-                            );
-                          })}
-                        </tr>
+
+                <table className="times">
+                  <caption className="hush">First and last trains on the {line.name}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">First and last trains</th>
+                      {days.map(([id, name]) => (
+                        <th key={id} scope="col">
+                          {name}
+                        </th>
                       ))}
-                    </tbody>
-                  </table>
-                </div>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[0, 1].map((side) => (
+                      <tr key={side}>
+                        <th scope="row">From {ends(line.id, 'weekday')[side]!.name}</th>
+                        {days.map(([id]) => {
+                          const e = ends(line.id, id)[side]!;
+                          return (
+                            <td key={id}>
+                              <span>{clockText(e.first)}</span> <span>{clockText(e.last)}</span>
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </section>
             );
           })}

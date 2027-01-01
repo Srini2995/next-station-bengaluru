@@ -4,3 +4,6 @@ package-lock.json
 next-env.d.ts
 playwright-report
 test-results
+
+content/*.json
+public

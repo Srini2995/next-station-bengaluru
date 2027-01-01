@@ -12,6 +12,7 @@ export function Finder({
   placeholder,
   onPick,
   suggestions = NONE,
+  extra,
   big = false,
 }: {
   label: string;
@@ -19,6 +20,8 @@ export function Finder({
   placeholder: string;
   onPick: (t: Target) => void;
   suggestions?: readonly Target[];
+  /** One more answer for what was typed, such as a bus number. */
+  extra?: (text: string) => Target | null;
   big?: boolean;
 }) {
   const id = useId();
@@ -26,7 +29,8 @@ export function Finder({
   const [text, setText] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState(0);
-  const found = text ? search(text) : suggestions.slice(0, 8);
+  const more = text ? extra?.(text) : null;
+  const found = text ? [...(more ? [more] : []), ...search(text)] : suggestions.slice(0, 8);
   const none = Boolean(text && text.trim().length > 1 && found.length === 0);
   const choose = (t: Target) => {
     onPick(t);

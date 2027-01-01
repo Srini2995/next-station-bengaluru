@@ -103,6 +103,7 @@ export class City {
   private flying: { from: Shot; to: Shot; at: number; for: number; done?: () => void } | null =
     null;
   private train: string | null = null;
+  private below = false;
   private onBus: RunningBus | null = null;
   private going: Going | null = null;
   view: View = 'beside';
@@ -428,7 +429,10 @@ export class City {
         turn: heading + (p.underground ? 8 : size.side) + g.turn,
         tilt: (p.underground ? 4 : 15) + g.tilt,
       };
-      const k = 1 - Math.exp(-dt * 2.6);
+      // Going into or out of a tunnel is a cut, or the camera would drift through the rock.
+      const cut = p.underground !== this.below;
+      this.below = p.underground;
+      const k = cut ? 1 : 1 - Math.exp(-dt * 2.6);
       const s = this.smoothShot;
       // Stay locked to the vehicle but let the camera swing round softly.
       const jump = Math.hypot(s.x - shot.x, s.z - shot.z) > 400;

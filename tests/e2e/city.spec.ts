@@ -20,5 +20,11 @@ test('the city loads and you can get on a train', async ({ page }) => {
   );
   await page.getByRole('button', { name: 'Get off' }).click();
   await expect(page.getByRole('region', { name: 'Your ride' })).toBeHidden({ timeout: 30_000 });
+  // The airport bus, by its number.
+  await page.getByRole('combobox', { name: /Find a place/ }).fill('kia9');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('region', { name: 'Your ride' })).toContainText('KIA-9', {
+    timeout: 30_000,
+  });
   expect(errors).toEqual([]);
 });

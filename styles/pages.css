@@ -325,19 +325,31 @@
     display: block;
     color: var(--ink-2);
   }
-  .scroll {
-    overflow-x: auto;
-  }
   .times {
     font-variant-numeric: tabular-nums;
   }
   .times th,
   .times td {
-    padding: 0.5rem 1.6rem 0.5rem 0;
+    padding: 0.5rem 1.4rem 0.5rem 0;
     border-bottom: 1px solid #c3d0c6;
     text-align: left;
+    vertical-align: top;
     font-weight: 400;
+  }
+  .times td span {
+    display: inline-block;
+    min-width: 4.9rem;
     white-space: nowrap;
+  }
+  @media (max-width: 46rem) {
+    .times th,
+    .times td {
+      padding-right: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .times td span {
+      min-width: 0;
+    }
   }
   .times thead th {
     font-weight: 600;
@@ -354,8 +366,8 @@
     gap: 0.9rem;
   }
   .fare label {
-    display: grid;
-    gap: 0.2rem;
+    display: block;
+    margin-bottom: 0.2rem;
     font-weight: 600;
   }
   .fare select {

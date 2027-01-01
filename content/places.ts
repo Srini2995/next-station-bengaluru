@@ -202,7 +202,7 @@ export const places: readonly Place[] = [
     official: tourism('tour-item/cubbon-park/'),
     sources: [wiki('Cubbon Park'), tourism('tour-item/cubbon-park/')],
     photo: true,
-    view: { distance: 105, turn: 285, tilt: 16, up: 6 },
+    view: { distance: 105, turn: 285, tilt: 30, up: 5 },
   },
   {
     id: 'cubbon-park',
@@ -283,7 +283,7 @@ export const places: readonly Place[] = [
       'The groundnut fair has an offering at its heart: the first nuts of the season go to the bull.',
     sources: [wiki('Dodda Basavana Gudi')],
     photo: true,
-    view: { distance: 105, turn: 30, tilt: 19, up: 6 },
+    view: { distance: 110, turn: 318, tilt: 24, up: 6 },
   },
   {
     id: 'gavi-gangadhareshwara',
@@ -371,7 +371,7 @@ export const places: readonly Place[] = [
     secret: 'Everyone who visits during darshan is offered food, free.',
     sources: [wiki('ISKCON Temple, Bengaluru')],
     photo: true,
-    view: { distance: 250, turn: 250, tilt: 18, up: 14 },
+    view: { distance: 230, turn: 62, tilt: 30, up: 10 },
   },
   {
     id: 'st-marys-basilica',

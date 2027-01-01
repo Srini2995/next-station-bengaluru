@@ -65,8 +65,8 @@ for (const [i, v] of views.entries()) {
       .toFile(`public/stills/${v.id}-${w}.avif`);
   await sharp(shot).resize(800).webp({ quality: 68 }).toFile(`public/stills/${v.id}-800.webp`);
   const photo = v.photo
-    ? await readFile(`public/photos/${v.id}-960.webp`).catch(() =>
-        readFile(`public/photos/${v.id}-480.webp`),
+    ? await readFile(`public/photos/${v.photo}-960.webp`).catch(() =>
+        readFile(`public/photos/${v.photo}-480.webp`),
       )
     : shot;
   if (v.name)

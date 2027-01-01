@@ -71,11 +71,30 @@ const shotOf = (t: Target, tall: boolean) =>
     ? stationShot(stationById.get(t.station)!, tall)
     : placeShot(placeById.get(t.id)!, tall);
 
+/** What someone types for a bus: "500D", "kia 9", "v-335e". */
+const busNumber = (text: string): Target | null => {
+  const t = text.trim().toUpperCase();
+  return /^[A-Z]{0,4}[ -]?\d{1,4}[ -]?[A-Z]{0,3}$/.test(t)
+    ? {
+        id: `bus:${t}`,
+        name: `Bus ${t}`,
+        kn: 'ಬಸ್',
+        kind: 'place',
+        note: '',
+        at: [0, 0],
+        x: 0,
+        z: 0,
+      }
+    : null;
+};
+
 /** A metro trip that is being ridden, change by change. */
 interface Trail {
   legs: Leg[];
   i: number;
   to: Target;
+  /** The train has called at a station of this part of the trip. */
+  on: boolean;
 }
 
 const trainFor = (line: LineId, from: string, to: string, ms: number) => {
@@ -117,7 +136,12 @@ export function Explore() {
     if (calm()) city.setShot(shot, true);
     else city.fly(shot);
   };
-  const say = (text: string) => setSaid(text);
+  const quiet = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const say = (text: string) => {
+    setSaid(text);
+    clearTimeout(quiet.current);
+    quiet.current = setTimeout(() => setSaid(''), 7000);
+  };
   const aim = (t: Target | null) => {
     goal.current = t;
     setHeading(t?.name);
@@ -175,7 +199,7 @@ export function Explore() {
     const train =
       trainFor(leg.line, a, b, moment + 1000) ?? trainFor(leg.line, a, b, moment + 9500);
     if (!train) return say('That train is not on the timetable any more. Try again in a minute.');
-    trail.current = { legs, i, to: dest };
+    trail.current = { legs, i, to: dest, on: false };
     aim(dest);
     city.setMoment(moment + 1000);
     setClock({ seconds: cityTime(moment).seconds, live: Math.abs(moment - Date.now()) < 90_000 });
@@ -206,7 +230,11 @@ export function Explore() {
     );
   };
 
-  const hop = async (mode: 'metro' | 'bus' | 'car' | 'auto' | 'walk', line?: LineId) => {
+  const hop = async (
+    mode: 'metro' | 'bus' | 'car' | 'auto' | 'walk',
+    line?: LineId,
+    number?: string,
+  ) => {
     const city = world.city;
     if (!city) return;
     const s = city.shot;
@@ -219,9 +247,13 @@ export function Explore() {
         return say('No trains are running now. Move the clock to a time between 5 am and 11 pm.');
       city.board(train.key);
     } else if (mode === 'bus') {
-      say('Looking for a bus nearby.');
-      if (!(await city.boardBus(s.x, s.z)))
-        return say('No buses are out at this hour. Move the clock.');
+      say(number ? `Looking for bus ${number}.` : 'Looking for a bus nearby.');
+      if (!(await city.boardBus(s.x, s.z, number)))
+        return say(
+          number
+            ? `No bus ${number} is on the road right now. Try another time of day.`
+            : 'No buses are out at this hour. Move the clock.',
+        );
     } else {
       const start = here();
       const options = surprises
@@ -326,18 +358,31 @@ export function Explore() {
     if (city.view !== view && s.ride) setView(city.view);
     const r = s.ride;
     const way = trail.current;
-    if (r?.kind === 'metro' && way && r.stopped && r.station.id === way.legs[way.i]!.stops.at(-1)) {
+    const leg = way?.legs[way.i];
+    const inLeg = leg !== undefined && r?.kind === 'metro' && leg.stops.includes(r.station.id);
+    if (way && inLeg) way.on = true;
+    const end = leg?.stops.at(-1);
+    // At 30 times the speed a stop can pass between two looks, so being past it counts as well.
+    const there =
+      way?.on &&
+      end !== undefined &&
+      (!r || (r.kind === 'metro' && (inLeg ? r.stopped && r.station.id === end : true)));
+    if (way && there) {
       if (way.i + 1 < way.legs.length) boardLeg(way.legs, way.i + 1, way.to);
       else {
         trail.current = null;
         showPlace(way.to);
-        say(`You’re at ${stationById.get(r.station.id)!.name}. ${way.to.name} is close by.`);
+        say(
+          way.to.station === end
+            ? `You’ve arrived at ${stationById.get(end)!.name}.`
+            : `You’re at ${stationById.get(end)!.name}. ${way.to.name} is close by.`,
+        );
       }
     } else if (r && r.kind !== 'metro' && r.kind !== 'bus' && r.done && goal.current) {
-      const end = goal.current;
+      const arrived = goal.current;
       aim(null);
-      showPlace(end);
-      say(`You’ve arrived at ${end.name}.`);
+      showPlace(arrived);
+      say(`You’ve arrived at ${arrived.name}.`);
     }
   });
 
@@ -382,10 +427,13 @@ export function Explore() {
       <div className="ex-side">
         <Finder
           big
-          label="Find a place or a station"
-          placeholder="Find a place or a station"
-          onPick={showPlace}
+          label="Find a place, a station or a bus"
+          placeholder="Find a place, a station or a bus"
+          onPick={(t) =>
+            t.id.startsWith('bus:') ? void hop('bus', undefined, t.id.slice(4)) : showPlace(t)
+          }
           suggestions={favourites}
+          extra={busNumber}
         />
 
         {ride ? (
@@ -597,13 +645,13 @@ export function Explore() {
         </div>
       </div>
 
-      {hint && status === 'ready' && !picked && !ride && !planning ? (
+      {hint && !said && status === 'ready' && !picked && !ride && !planning ? (
         <p className="ex-hint">
           Drag to move, scroll or pinch to come closer, right-drag or two fingers to turn. Tap a
           train to get on.
         </p>
       ) : null}
-      <p className="hush" role="status">
+      <p className={said ? 'ex-hint' : 'hush'} role="status">
         {said}
       </p>
     </div>

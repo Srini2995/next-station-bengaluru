@@ -6,7 +6,21 @@ import { search, type Target } from '@/lib/spots';
 const NONE: readonly Target[] = [];
 
 /** A search box with a list of matches. Works with the keyboard: arrows, Enter and Escape. */
-export function Finder({ label, value, placeholder, onPick, suggestions = NONE, big = false }: { label: string; value?: string; placeholder: string; onPick: (t: Target) => void; suggestions?: readonly Target[]; big?: boolean }) {
+export function Finder({
+  label,
+  value,
+  placeholder,
+  onPick,
+  suggestions = NONE,
+  big = false,
+}: {
+  label: string;
+  value?: string;
+  placeholder: string;
+  onPick: (t: Target) => void;
+  suggestions?: readonly Target[];
+  big?: boolean;
+}) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [text, setText] = useState<string | null>(null);
@@ -59,7 +73,11 @@ export function Finder({ label, value, placeholder, onPick, suggestions = NONE, 
           if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
             e.preventDefault();
             setOpen(true);
-            setAt((n) => (found.length === 0 ? 0 : (n + (e.key === 'ArrowDown' ? 1 : -1) + found.length) % found.length));
+            setAt((n) =>
+              found.length === 0
+                ? 0
+                : (n + (e.key === 'ArrowDown' ? 1 : -1) + found.length) % found.length,
+            );
           } else if (e.key === 'Enter' && found[at]) {
             e.preventDefault();
             choose(found[at]);
@@ -70,7 +88,13 @@ export function Finder({ label, value, placeholder, onPick, suggestions = NONE, 
           }
         }}
       />
-      <div className="finder-list" id={`${id}-list`} role="listbox" aria-label={label} hidden={!open || found.length === 0}>
+      <div
+        className="finder-list"
+        id={`${id}-list`}
+        role="listbox"
+        aria-label={label}
+        hidden={!open || found.length === 0}
+      >
         {found.map((t, i) => (
           <div
             className="finder-item"

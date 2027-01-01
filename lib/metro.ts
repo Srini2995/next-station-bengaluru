@@ -112,7 +112,8 @@ export function ease(time: number, total: number, metres: number) {
   const t = Math.min(Math.max(time, 0), total);
   // The steady speed that covers the distance in exactly this time.
   const disc = total * total - (4 * metres) / PULL;
-  const v = disc > 0 ? Math.min(TOP_SPEED, (PULL * (total - Math.sqrt(disc))) / 2) : (2 * metres) / total;
+  const v =
+    disc > 0 ? Math.min(TOP_SPEED, (PULL * (total - Math.sqrt(disc))) / 2) : (2 * metres) / total;
   const ramp = disc > 0 ? v / PULL : total / 2;
   const a = v / ramp;
   const cruise = total - 2 * ramp;
@@ -125,7 +126,10 @@ export function ease(time: number, total: number, metres: number) {
 }
 
 /** Every train that is out at this moment. */
-export function trainsAt(t: CityTime, metresBetweenStops: (pattern: number, at: number) => number = () => 1200): Train[] {
+export function trainsAt(
+  t: CityTime,
+  metresBetweenStops: (pattern: number, at: number) => number = () => 1200,
+): Train[] {
   const service = serviceOn(t);
   const out: Train[] = [];
   // Trains that left before midnight are still running just after it.
@@ -133,7 +137,11 @@ export function trainsAt(t: CityTime, metresBetweenStops: (pattern: number, at: 
     for (const [p, pattern] of patterns.entries()) {
       const starts = startsOf(service, p);
       const length = pattern.arr.at(-1)!;
-      for (let i = after(starts, now - length - 20); i < starts.length && starts[i]! <= now; i += 1) {
+      for (
+        let i = after(starts, now - length - 20);
+        i < starts.length && starts[i]! <= now;
+        i += 1
+      ) {
         const elapsed = now - starts[i]!;
         if (elapsed > length) continue;
         const at = Math.max(0, after(pattern.arr, elapsed) - 1);
@@ -145,7 +153,9 @@ export function trainsAt(t: CityTime, metresBetweenStops: (pattern: number, at: 
           line: pattern.line,
           elapsed,
           at,
-          along: stopped ? 0 : ease(elapsed - leaves, pattern.arr[at + 1]! - leaves, metresBetweenStops(p, at)),
+          along: stopped
+            ? 0
+            : ease(elapsed - leaves, pattern.arr[at + 1]! - leaves, metresBetweenStops(p, at)),
           stopped,
         });
       }
@@ -170,7 +180,8 @@ export function departuresFrom(stationId: string, service: ServiceId): Departure
     const at = pattern.stops.indexOf(index ?? -1);
     if (at === -1 || at === pattern.stops.length - 1) continue;
     const to = stations[pattern.stops.at(-1)!]!.id;
-    for (const start of startsOf(service, p)) out.push({ line: pattern.line, to, time: start + pattern.dep[at]! });
+    for (const start of startsOf(service, p))
+      out.push({ line: pattern.line, to, time: start + pattern.dep[at]! });
   }
   return out.toSorted((a, b) => a.time - b.time);
 }

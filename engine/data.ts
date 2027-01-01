@@ -1,7 +1,14 @@
 /** Reads the packed files in public/data. scripts/common.py writes them. */
 
 type B = ArrayBuffer;
-type Arr = Int8Array<B> | Uint8Array<B> | Int16Array<B> | Uint16Array<B> | Int32Array<B> | Uint32Array<B> | Float32Array<B>;
+type Arr =
+  | Int8Array<B>
+  | Uint8Array<B>
+  | Int16Array<B>
+  | Uint16Array<B>
+  | Int32Array<B>
+  | Uint32Array<B>
+  | Float32Array<B>;
 
 const kinds = {
   i1: Int8Array,
@@ -18,7 +25,10 @@ export interface Packed<Meta> {
   meta: Meta;
 }
 
-export async function load<Meta = unknown>(name: string, signal?: AbortSignal): Promise<Packed<Meta>> {
+export async function load<Meta = unknown>(
+  name: string,
+  signal?: AbortSignal,
+): Promise<Packed<Meta>> {
   const response = await fetch(`/data/${name}`, signal ? { signal } : {});
   if (!response.ok || !response.body) throw new Error(`${name}: ${response.status}`);
   const buffer = await new Response(

@@ -20,7 +20,15 @@ export interface Label {
 }
 
 /** Name boards that stay on their places while the camera moves. They hide when they would overlap. */
-export function Labels({ items, onPick, picked }: { items: readonly Label[]; onPick?: (id: string) => void; picked?: string | null }) {
+export function Labels({
+  items,
+  onPick,
+  picked,
+}: {
+  items: readonly Label[];
+  onPick?: (id: string) => void;
+  picked?: string | null;
+}) {
   const box = useRef<HTMLDivElement>(null);
   const turn = useRef({ last: 0, shown: new Set<string>() });
   useFrame((_, city) => {
@@ -33,14 +41,33 @@ export function Labels({ items, onPick, picked }: { items: readonly Label[]; onP
     if (now - t.last > 220) {
       t.last = now;
       const [w, h] = [el.clientWidth, el.clientHeight];
+      // Near the ground only close names make sense. From high up you see further.
+      const sight = Math.max(2200, city.height * 9);
       const taken: [number, number, number][] = [];
       const next = new Set<string>();
       const ranked = at
-        .filter(({ item, p }) => p && p.x > -40 && p.x < w + 40 && p.y > 40 && p.y < h && (item.id === picked || p.far < (item.within ?? Infinity)))
-        .toSorted((a, b) => Number(b.item.id === picked) - Number(a.item.id === picked) || (b.item.weight ?? 0) - (a.item.weight ?? 0) + (Number(t.shown.has(b.item.id)) - Number(t.shown.has(a.item.id))) * 0.5 || a.p!.far - b.p!.far);
+        .filter(
+          ({ item, p }) =>
+            p &&
+            p.x > -40 &&
+            p.x < w + 40 &&
+            p.y > 40 &&
+            p.y < h &&
+            (item.id === picked ||
+              p.far < Math.min(item.within ?? Infinity, item.within ? sight : Infinity)),
+        )
+        .toSorted(
+          (a, b) =>
+            Number(b.item.id === picked) - Number(a.item.id === picked) ||
+            (b.item.weight ?? 0) -
+              (a.item.weight ?? 0) +
+              (Number(t.shown.has(b.item.id)) - Number(t.shown.has(a.item.id))) * 0.5 ||
+            a.p!.far - b.p!.far,
+        );
       for (const { item, p } of ranked) {
         const half = 20 + item.name.length * 4;
-        if (taken.some(([x, y, r]) => Math.abs(x - p!.x) < r + half && Math.abs(y - p!.y) < 42)) continue;
+        if (taken.some(([x, y, r]) => Math.abs(x - p!.x) < r + half && Math.abs(y - p!.y) < 42))
+          continue;
         taken.push([p!.x, p!.y, half]);
         next.add(item.id);
         if (next.size > 26) break;
@@ -67,11 +94,22 @@ export function Labels({ items, onPick, picked }: { items: readonly Label[]; onP
               {item.kn ? <span lang="kn">{item.kn}</span> : null}
               <span>{item.name}</span>
             </span>
-            <span className="label-pin" style={item.colour ? { background: item.colour } : undefined} />
+            <span
+              className="label-pin"
+              style={item.colour ? { background: item.colour } : undefined}
+            />
           </>
         );
         return onPick ? (
-          <button key={item.id} type="button" className="label" data-kind={item.kind ?? 'place'} data-picked={picked === item.id || undefined} inert onClick={() => onPick(item.id)}>
+          <button
+            key={item.id}
+            type="button"
+            className="label"
+            data-kind={item.kind ?? 'place'}
+            data-picked={picked === item.id || undefined}
+            inert
+            onClick={() => onPick(item.id)}
+          >
             {inside}
           </button>
         ) : (

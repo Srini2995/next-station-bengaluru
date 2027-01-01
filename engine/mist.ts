@@ -11,7 +11,8 @@ export function makeMist() {
       side: DoubleSide,
       transparent: true,
       depthWrite: false,
-      vertexShader: 'varying vec3 vW; void main() { vW = (modelMatrix * vec4(position, 1.)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vW, 1.); }',
+      vertexShader:
+        'varying vec3 vW; void main() { vW = (modelMatrix * vec4(position, 1.)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vW, 1.); }',
       fragmentShader: /* glsl */ `
         ${LIGHT}
         uniform float uCover; varying vec3 vW;

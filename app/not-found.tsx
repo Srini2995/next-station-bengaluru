@@ -10,7 +10,10 @@ export default function NotFound() {
     <>
       <main id="main" className="page lost">
         <Board as="h1" size="l" kn="ಈ ನಿಲ್ದಾಣ ಇಲ್ಲ" name="No such station" />
-        <p className="lead">The train doesn’t stop here, because there is no “here”. The address may be old or mistyped.</p>
+        <p className="lead">
+          The train doesn’t stop here, because there is no “here”. The address may be old or
+          mistyped.
+        </p>
         <p className="side-do">
           <Link className="button" href="/explore">
             Open the map

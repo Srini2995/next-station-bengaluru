@@ -14,7 +14,10 @@ test('the city loads and you can get on a train', async ({ page }) => {
   await page.getByRole('slider', { name: 'Time of day' }).fill('600');
   await page.waitForTimeout(3000);
   await page.getByRole('button', { name: 'Metro', exact: true }).click();
-  await expect(page.getByRole('region', { name: 'Your ride' })).toContainText(/Next station|This station is/, { timeout: 30_000 });
+  await expect(page.getByRole('region', { name: 'Your ride' })).toContainText(
+    /Next station|This station is/,
+    { timeout: 30_000 },
+  );
   await page.getByRole('button', { name: 'Get off' }).click();
   await expect(page.getByRole('region', { name: 'Your ride' })).toBeHidden({ timeout: 30_000 });
   expect(errors).toEqual([]);

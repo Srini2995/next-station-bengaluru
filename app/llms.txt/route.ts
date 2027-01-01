@@ -25,7 +25,15 @@ ${places.map((p) => `- [${p.name}](${absolute(`/places/${p.id}`)}): ${p.line}`).
 
 ## Metro stations
 
-${lines.map((l) => `- ${l.name}: ${l.stations.map((id) => stationById.get(id)!).map((s) => `[${s.name}](${absolute(`/metro/${slugOf(s)}`)})`).join(', ')}`).join('\n')}
+${lines
+  .map(
+    (l) =>
+      `- ${l.name}: ${l.stations
+        .map((id) => stationById.get(id)!)
+        .map((s) => `[${s.name}](${absolute(`/metro/${slugOf(s)}`)})`)
+        .join(', ')}`,
+  )
+  .join('\n')}
 
 ${stations.length} stations in all.
 `;

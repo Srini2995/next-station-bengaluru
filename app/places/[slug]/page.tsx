@@ -26,9 +26,17 @@ export async function generateMetadata({ params }: PageProps<'/places/[slug]'>):
   const path = `/places/${place.id}`;
   return {
     title: `${place.name} (${place.kn})`,
-    description: `${place.line} ${place.hours ? `Open ${place.hours}.` : ''} How to get there by metro, and its story.`.slice(0, 200),
+    description:
+      `${place.line} ${place.hours ? `Open ${place.hours}.` : ''} How to get there by metro, and its story.`.slice(
+        0,
+        200,
+      ),
     alternates: { canonical: path },
-    openGraph: { type: 'article', url: path, images: [{ url: `/share/${place.id}.jpg`, width: 1200, height: 630, alt: place.name }] },
+    openGraph: {
+      type: 'article',
+      url: path,
+      images: [{ url: `/share/${place.id}.jpg`, width: 1200, height: 630, alt: place.name }],
+    },
   };
 }
 
@@ -38,9 +46,15 @@ const USUAL = Date.UTC(2027, 0, 5, 5, 30);
 export default async function PlacePage({ params }: PageProps<'/places/[slug]'>) {
   const place = find((await params).slug);
   if (!place) notFound();
-  const near = stations.map((s) => ({ s, m: walkMetres(metresBetween(place.at, [s.lat, s.lon])) })).toSorted((a, b) => a.m - b.m)[0]!;
+  const near = stations
+    .map((s) => ({ s, m: walkMetres(metresBetween(place.at, [s.lat, s.lon])) }))
+    .toSorted((a, b) => a.m - b.m)[0]!;
   const hub = stationById.get('KGWA')!;
-  const trip = planTrip({ name: 'Majestic', at: [hub.lat, hub.lon], station: 'KGWA' }, { name: place.name, at: place.at }, USUAL);
+  const trip = planTrip(
+    { name: 'Majestic', at: [hub.lat, hub.lon], station: 'KGWA' },
+    { name: place.name, at: place.at },
+    USUAL,
+  );
   const around = places
     .filter((p) => p.id !== place.id)
     .map((p) => ({ p, m: metresBetween(place.at, p.at) }))
@@ -57,14 +71,31 @@ export default async function PlacePage({ params }: PageProps<'/places/[slug]'>)
       url: absolute(`/places/${place.id}`),
       geo: { '@type': 'GeoCoordinates', latitude: place.at[0], longitude: place.at[1] },
       containedInPlace: { '@type': 'City', name: 'Bengaluru' },
-      ...(photo ? { image: { '@type': 'ImageObject', contentUrl: absolute(`/photos/${place.id}-${photo.sizes.at(-1)}.webp`), creditText: photo.by, license: photo.licenceUrl, acquireLicensePage: photo.page, creator: { '@type': 'Person', name: photo.by }, copyrightNotice: `${photo.by}, ${photo.licence}` } } : {}),
+      ...(photo
+        ? {
+            image: {
+              '@type': 'ImageObject',
+              contentUrl: absolute(`/photos/${place.id}-${photo.sizes.at(-1)}.webp`),
+              creditText: photo.by,
+              license: photo.licenceUrl,
+              acquireLicensePage: photo.page,
+              creator: { '@type': 'Person', name: photo.by },
+              copyrightNotice: `${photo.by}, ${photo.licence}`,
+            },
+          }
+        : {}),
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Places', item: absolute('/places') },
-        { '@type': 'ListItem', position: 2, name: place.name, item: absolute(`/places/${place.id}`) },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: place.name,
+          item: absolute(`/places/${place.id}`),
+        },
       ],
     },
   ];
@@ -79,7 +110,9 @@ export default async function PlacePage({ params }: PageProps<'/places/[slug]'>)
         <div className="sheet">
           <div className="sheet-main">
             <p className="lead">{place.line}</p>
-            {place.photo ? <Photo id={place.id} alt={place.name} sizes="(max-width: 60rem) 92vw, 46rem" credit /> : null}
+            {place.photo ? (
+              <Photo id={place.id} alt={place.name} sizes="(max-width: 60rem) 92vw, 46rem" credit />
+            ) : null}
             <div className="story">
               {place.story.map((p) => (
                 <p key={p}>{p}</p>
@@ -116,21 +149,26 @@ export default async function PlacePage({ params }: PageProps<'/places/[slug]'>)
                 <div>
                   <dt>Check</dt>
                   <dd>
-                    <a href={place.official.url}>{place.official.name}</a>. Hours and prices change, so look before you go.
+                    <a href={place.official.url}>{place.official.name}</a>. Hours and prices change,
+                    so look before you go.
                   </dd>
                 </div>
               ) : null}
               <div>
                 <dt>Metro</dt>
                 <dd>
-                  <Link href={`/metro/${slugOf(near.s)}` as Route}>{near.s.name}</Link>, {near.m < 4000 ? `${kmText(near.m)} away, ${walkMinutes(near.m)} min on foot` : `${kmText(near.m)} away. You’ll need a car or a bus for the rest`}
+                  <Link href={`/metro/${slugOf(near.s)}` as Route}>{near.s.name}</Link>,{' '}
+                  {near.m < 4000
+                    ? `${kmText(near.m)} away, ${walkMinutes(near.m)} min on foot`
+                    : `${kmText(near.m)} away. You’ll need a car or a bus for the rest`}
                 </dd>
               </div>
               {trip.metro ? (
                 <div>
                   <dt>From Majestic</dt>
                   <dd>
-                    {minutesText(trip.metro.minutes)} for ₹{trip.metro.fare}, by {trip.metro.legs.map((l) => lineById.get(l.line)!.name).join(', then ')}
+                    {minutesText(trip.metro.minutes)} for ₹{trip.metro.fare}, by{' '}
+                    {trip.metro.legs.map((l) => lineById.get(l.line)!.name).join(', then ')}
                   </dd>
                 </div>
               ) : (
@@ -167,7 +205,12 @@ export default async function PlacePage({ params }: PageProps<'/places/[slug]'>)
             <h2>Close by</h2>
             <div className="tiles tiles-even">
               {around.map(({ p, m }) => (
-                <PlaceTile key={p.id} place={p} note={`${kmText(walkMetres(m))} away`} sizes="(max-width: 46rem) 45vw, 23vw" />
+                <PlaceTile
+                  key={p.id}
+                  place={p}
+                  note={`${kmText(walkMetres(m))} away`}
+                  sizes="(max-width: 46rem) 45vw, 23vw"
+                />
               ))}
             </div>
           </section>

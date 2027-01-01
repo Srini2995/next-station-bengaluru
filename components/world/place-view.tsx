@@ -60,7 +60,10 @@ export function PlaceView({ shot }: { shot: Shot }) {
     if (performance.now() - beat.current < 1000) return;
     beat.current = performance.now();
     const live = Math.abs(s.ms - Date.now()) < 90_000;
-    setSeen({ text: clockText(s.time.seconds), when: live ? 'now' : s.time.seconds > 18.5 * 3600 ? 'night' : 'day' });
+    setSeen({
+      text: clockText(s.time.seconds),
+      when: live ? 'now' : s.time.seconds > 18.5 * 3600 ? 'night' : 'day',
+    });
   });
 
   const choose = (w: When) => {
@@ -74,7 +77,12 @@ export function PlaceView({ shot }: { shot: Shot }) {
           <span>{seen.text}</span>
           <div role="group" aria-label="Time of day in the picture" className="seg">
             {(['now', 'day', 'night'] as const).map((w) => (
-              <button key={w} type="button" aria-pressed={seen.when === w} onClick={() => choose(w)}>
+              <button
+                key={w}
+                type="button"
+                aria-pressed={seen.when === w}
+                onClick={() => choose(w)}
+              >
                 {w === 'now' ? 'Now' : w === 'day' ? 'Day' : 'Night'}
               </button>
             ))}

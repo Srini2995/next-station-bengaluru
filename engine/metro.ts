@@ -1,6 +1,31 @@
-import { BufferAttribute, BufferGeometry, CanvasTexture, Color, DoubleSide, DynamicDrawUsage, Group, InstancedMesh, Matrix4, Mesh, PlaneGeometry, Quaternion, ShaderMaterial, SRGBColorSpace, Vector3 } from 'three';
+import {
+  BufferAttribute,
+  BufferGeometry,
+  CanvasTexture,
+  Color,
+  DoubleSide,
+  DynamicDrawUsage,
+  Group,
+  InstancedMesh,
+  Matrix4,
+  Mesh,
+  PlaneGeometry,
+  Quaternion,
+  ShaderMaterial,
+  SRGBColorSpace,
+  Vector3,
+} from 'three';
 import { toXZ } from '@/lib/geo';
-import { lines, patterns, stationById, stations, trainsAt, type LineId, type Station, type Train } from '@/lib/metro';
+import {
+  lines,
+  patterns,
+  stationById,
+  stations,
+  trainsAt,
+  type LineId,
+  type Station,
+  type Train,
+} from '@/lib/metro';
 import type { CityTime } from '@/lib/clock';
 import { env, LIGHT } from './env';
 import { ribbons, ribbonVertex, type Point } from './roads';
@@ -64,7 +89,14 @@ export class Metro {
     const metro = new Metro(terrain);
     for (const line of lines) {
       const file = files[line.id];
-      metro.tracks.set(line.id, { id: line.id, color: line.color, path: new Path(railPoints(file, terrain)), file, stops: file.at.map((i) => i * file.step) });
+      metro.tracks.set(line.id, {
+        id: line.id,
+        // A little bluer than on paper, because warm light turns purple into pink.
+        color: line.id === 'purple' ? '#742f97' : line.color,
+        path: new Path(railPoints(file, terrain)),
+        file,
+        stops: file.at.map((i) => i * file.step),
+      });
     }
     metro.build();
     return metro;
@@ -78,7 +110,10 @@ export class Metro {
 
   private metresBetween = (p: number, at: number) => {
     const pattern = patterns[p]!;
-    return Math.abs(this.metreOf(pattern.line, stations[pattern.stops[at + 1]!]!.id) - this.metreOf(pattern.line, stations[pattern.stops[at]!]!.id));
+    return Math.abs(
+      this.metreOf(pattern.line, stations[pattern.stops[at + 1]!]!.id) -
+        this.metreOf(pattern.line, stations[pattern.stops[at]!]!.id),
+    );
   };
 
   private build() {
@@ -109,12 +144,26 @@ export class Metro {
         track.path.point(m + 2, ahead);
         q.setFromAxisAngle(up, Math.atan2(-(ahead.x - p.x), -(ahead.z - p.z)));
         const g = this.terrain.height(p.x, p.z) - 1;
-        pillars.push(new Matrix4().compose(new Vector3(p.x, g, p.z), q, new Vector3(1, p.y - 2.6 - g, 1)));
+        pillars.push(
+          new Matrix4().compose(new Vector3(p.x, g, p.z), q, new Vector3(1, p.y - 2.6 - g, 1)),
+        );
         caps.push(new Matrix4().compose(new Vector3(p.x, p.y, p.z), q, new Vector3(1, 1, 1)));
       }
     }
     const concrete = '#b9b4a9';
-    const pillar = new Solid().ink(concrete).lathe(0, 0, 0, [[1.05, 0], [1.05, 1]], 10).geometry();
+    const pillar = new Solid()
+      .ink(concrete)
+      .lathe(
+        0,
+        0,
+        0,
+        [
+          [1.05, 0],
+          [1.05, 1],
+        ],
+        10,
+      )
+      .geometry();
     const cap = new Solid().ink(concrete).taper(0, -2.9, 0, 2.2, 1, 2.1, 6.4, 2.1).geometry();
     this.add(pillar, pillars);
     this.add(cap, caps);
@@ -136,7 +185,11 @@ export class Metro {
         vertexShader: ribbonVertex,
         fragmentShader: `${LIGHT} uniform vec3 uInk; uniform float uShow; varying vec3 vW; varying vec2 vUv; varying float vHalf; void main() { float e = smoothstep(1., .55, abs(vUv.y) / vHalf); gl_FragColor = vec4(uInk * mix(1.15, 2.4, uNight), e * uShow); }`,
       });
-      const points = track.path.points.map((p) => ({ x: p.x, y: Math.max(p.y, this.terrain.height(p.x, p.z)) + 1, z: p.z }));
+      const points = track.path.points.map((p) => ({
+        x: p.x,
+        y: Math.max(p.y, this.terrain.height(p.x, p.z)) + 1,
+        z: p.z,
+      }));
       this.linesGroup.add(ribbons([{ points, half: 5, kind: 20 }], material, 6, 1e6));
     }
     this.group.add(this.linesGroup);
@@ -154,14 +207,23 @@ export class Metro {
   private add(geometry: BufferGeometry, list: Matrix4[], colours?: string[]) {
     const mesh = new InstancedMesh(geometry, this.solid, list.length);
     for (const [i, m] of list.entries()) mesh.setMatrixAt(i, m);
-    if (colours) for (const [i, c] of colours.entries()) mesh.setColorAt(i, new Color(c).convertLinearToSRGB());
+    if (colours)
+      for (const [i, c] of colours.entries())
+        mesh.setColorAt(i, new Color(c).convertLinearToSRGB());
     mesh.frustumCulled = false;
     mesh.userData.shadow = solidShadow;
     this.group.add(mesh);
     return mesh;
   }
 
-  private sweep(track: Track, from: number, to: number, ring: readonly (readonly [number, number])[], inside: boolean, shift = 0) {
+  private sweep(
+    track: Track,
+    from: number,
+    to: number,
+    ring: readonly (readonly [number, number])[],
+    inside: boolean,
+    shift = 0,
+  ) {
     const pts = track.path.points;
     const n = to - from + 1;
     const edges = ring.length - 1;
@@ -184,7 +246,10 @@ export class Metro {
         const k = Math.hypot(x1 - x0, y1 - y0) || 1;
         const s = inside ? -1 : 1;
         const [nx, ny] = [(s * (y1 - y0)) / k, (-s * (x1 - x0)) / k];
-        for (const [x, y] of [[x0, y0], [x1, y1]] as const) {
+        for (const [x, y] of [
+          [x0, y0],
+          [x1, y1],
+        ] as const) {
           const out = -(x + shift);
           position.set([p.x - ox + lx * out, p.y + y, p.z - oz + lz * out], v * 3);
           normal.set([-lx * nx, ny, -lz * nx], v * 3);
@@ -235,10 +300,28 @@ export class Metro {
         gl_FragColor = vec4(air(lit(c, n, vW, 1.), vW), 1.);
       }`,
   });
-  private readonly deckShadow = new ShaderMaterial({ side: DoubleSide, vertexShader: 'void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'void main() {}', colorWrite: false });
+  private readonly deckShadow = new ShaderMaterial({
+    side: DoubleSide,
+    vertexShader:
+      'void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: 'void main() {}',
+    colorWrite: false,
+  });
 
   private viaduct(track: Track, from: number, to: number) {
-    const ring = [[-4.55, 1.05], [-4.55, -0.5], [-2.3, -1.9], [2.3, -1.9], [4.55, -0.5], [4.55, 1.05], [4.3, 1.05], [4.3, -0.12], [-4.3, -0.12], [-4.3, 1.05], [-4.55, 1.05]] as const;
+    const ring = [
+      [-4.55, 1.05],
+      [-4.55, -0.5],
+      [-2.3, -1.9],
+      [2.3, -1.9],
+      [4.55, -0.5],
+      [4.55, 1.05],
+      [4.3, 1.05],
+      [4.3, -0.12],
+      [-4.3, -0.12],
+      [-4.3, 1.05],
+      [-4.55, 1.05],
+    ] as const;
     for (let a = from; a < to; a += 120) {
       const { g, ox, oz } = this.sweep(track, a, Math.min(to, a + 120), ring, false);
       const mesh = new Mesh(g, this.deck);
@@ -281,7 +364,14 @@ export class Metro {
     }
     ring.push(ring[0]!);
     for (const side of [-SIDE * 1.5, SIDE * 1.5]) {
-      const { g, ox, oz } = this.sweep(track, Math.max(0, from - 1), Math.min(track.path.points.length - 1, to + 1), ring, true, side);
+      const { g, ox, oz } = this.sweep(
+        track,
+        Math.max(0, from - 1),
+        Math.min(track.path.points.length - 1, to + 1),
+        ring,
+        true,
+        side,
+      );
       const mesh = new Mesh(g, this.lining);
       mesh.position.set(ox, 0, oz);
       this.under.add(mesh);
@@ -318,7 +408,13 @@ export class Metro {
       for (const [, lat, lon] of station.exits) {
         const e = toXZ(lat, lon);
         q.setFromAxisAngle(up, Math.atan2(e.x - c.x, e.z - c.z));
-        doors.push(new Matrix4().compose(new Vector3(e.x, this.terrain.height(e.x, e.z), e.z), q, new Vector3(1, 1, 1)));
+        doors.push(
+          new Matrix4().compose(
+            new Vector3(e.x, this.terrain.height(e.x, e.z), e.z),
+            q,
+            new Vector3(1, 1, 1),
+          ),
+        );
       }
     }
     this.add(raisedStation(), raised, colours);
@@ -339,25 +435,57 @@ export class Metro {
     const b = path.point(metre + 5, { x: 0, y: 0, z: 0 }, dir * SIDE);
     const l = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z) || 1;
     const h = file.h[Math.min(file.h.length - 1, Math.max(0, Math.round(metre / file.step)))]!;
-    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2, dx: (dir * (b.x - a.x)) / l, dy: (dir * (b.y - a.y)) / l, dz: (dir * (b.z - a.z)) / l, underground: h < -5 };
+    return {
+      x: (a.x + b.x) / 2,
+      y: (a.y + b.y) / 2,
+      z: (a.z + b.z) / 2,
+      dx: (dir * (b.x - a.x)) / l,
+      dy: (dir * (b.y - a.y)) / l,
+      dz: (dir * (b.z - a.z)) / l,
+      underground: h < -5,
+    };
   }
 
   /** How far along its line a train is, and which way it goes. */
-  where(train: Train): { metre: number; dir: 1 | -1; next: Station | null; from: Station; to: Station } {
+  where(train: Train): {
+    metre: number;
+    dir: 1 | -1;
+    next: Station | null;
+    from: Station;
+    to: Station;
+  } {
     const pattern = patterns[train.pattern]!;
     const from = stations[pattern.stops[train.at]!]!;
     const nextIndex = pattern.stops[train.at + 1];
     const a = this.metreOf(train.line, from.id);
     const next = nextIndex === undefined ? null : stations[nextIndex]!;
     const b = next ? this.metreOf(train.line, next.id) : a;
-    const dir = this.metreOf(train.line, stations[pattern.stops.at(-1)!]!.id) >= this.metreOf(train.line, stations[pattern.stops[0]!]!.id) ? 1 : -1;
-    return { metre: a + (b - a) * train.along, dir, next, from, to: stations[pattern.stops.at(-1)!]! };
+    const dir =
+      this.metreOf(train.line, stations[pattern.stops.at(-1)!]!.id) >=
+      this.metreOf(train.line, stations[pattern.stops[0]!]!.id)
+        ? 1
+        : -1;
+    return {
+      metre: a + (b - a) * train.along,
+      dir,
+      next,
+      from,
+      to: stations[pattern.stops.at(-1)!]!,
+    };
   }
 
   /** Puts every train where the timetable says it is. `extra` adds the train the visitor rides on the home page. */
-  update(t: CityTime, extra: { line: LineId; metre: number; dir: 1 | -1 } | null = null, hide = false) {
+  update(
+    t: CityTime,
+    extra: { line: LineId; metre: number; dir: 1 | -1 } | null = null,
+    hide = false,
+  ) {
     this.trains = trainsAt(t, this.metresBetween);
-    const all = hide ? [] : this.trains.slice(0, MAX_TRAINS - 1).map((train) => ({ line: train.line, ...this.where(train) }));
+    const all = hide
+      ? []
+      : this.trains
+          .slice(0, MAX_TRAINS - 1)
+          .map((train) => ({ line: train.line, ...this.where(train) }));
     const list: { line: LineId; metre: number; dir: 1 | -1 }[] = extra ? [...all, extra] : all;
     const m = new Matrix4();
     const q = new Quaternion();
@@ -376,7 +504,10 @@ export class Metro {
         const a = track.path.point(mid - 7.5, { x: 0, y: 0, z: 0 }, dir * SIDE);
         const b = track.path.point(mid + 7.5, { x: 0, y: 0, z: 0 }, dir * SIDE);
         pos.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2);
-        dirV.set(b.x - a.x, b.y - a.y, b.z - a.z).multiplyScalar(dir).normalize();
+        dirV
+          .set(b.x - a.x, b.y - a.y, b.z - a.z)
+          .multiplyScalar(dir)
+          .normalize();
         turn.setFromUnitVectors(from, dirV);
         // setFromUnitVectors may roll the coach over. Build it from heading and slope instead.
         q.setFromAxisAngle(up, Math.atan2(-dirV.x, -dirV.z));
@@ -420,7 +551,8 @@ export class Metro {
     canvas.width = 1024;
     canvas.height = 256;
     const c = canvas.getContext('2d')!;
-    const family = getComputedStyle(document.documentElement).getPropertyValue('--anek').trim() || 'sans-serif';
+    const family =
+      getComputedStyle(document.documentElement).getPropertyValue('--anek').trim() || 'sans-serif';
     c.fillStyle = '#16302a';
     c.fillRect(0, 0, 1024, 256);
     c.fillStyle = this.tracks.get(line)!.color;
@@ -442,28 +574,39 @@ export class Metro {
     const board = new PlaneGeometry(7.2, 1.8);
     const [position, uv, index]: [number[], number[], number[]] = [[], [], []];
     const deep = station.level === 'underground';
-    for (const side of [-1, 1]) for (const along of [-42, 0, 42]) {
-      const base = position.length / 3;
-      const source = board.getAttribute('position');
-      for (let i = 0; i < 4; i += 1) {
-        // The boards face the train.
-        position.push(side * (deep ? 11.55 : 9.35), source.getY(i) + (deep ? 3.3 : 3.7), along + side * source.getX(i));
-        uv.push(board.getAttribute('uv').getX(i), board.getAttribute('uv').getY(i));
+    for (const side of [-1, 1])
+      for (const along of [-42, 0, 42]) {
+        const base = position.length / 3;
+        const source = board.getAttribute('position');
+        for (let i = 0; i < 4; i += 1) {
+          // The boards face the train.
+          position.push(
+            side * (deep ? 11.55 : 9.35),
+            source.getY(i) + (deep ? 3.3 : 3.7),
+            along + side * source.getX(i),
+          );
+          uv.push(board.getAttribute('uv').getX(i), board.getAttribute('uv').getY(i));
+        }
+        const turn = [0, 2, 1, 2, 3, 1].map((v) => v + base);
+        index.push(...turn);
       }
-      const turn = [0, 2, 1, 2, 3, 1].map((v) => v + base);
-      index.push(...turn);
-    }
     g.setAttribute('position', new BufferAttribute(new Float32Array(position), 3));
     g.setAttribute('uv', new BufferAttribute(new Float32Array(uv), 2));
     g.setIndex(index);
-    const mesh = new Mesh(g, new ShaderMaterial({
-      uniforms: { ...env, uText: { value: map } },
-      side: DoubleSide,
-      vertexShader: 'varying vec2 vT; varying vec3 vW; void main() { vT = uv; vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-      fragmentShader: `${LIGHT} uniform sampler2D uText; varying vec2 vT; varying vec3 vW; void main() { vec2 t = gl_FrontFacing ? vec2(1. - vT.x, vT.y) : vT; vec3 c = texture2D(uText, t).rgb; gl_FragColor = vec4(c * ${deep ? '1.1' : 'mix(uSky * 1.1 + uSunCol * .12, vec3(1.), uNight)'}, 1.); }`,
-    }));
+    const mesh = new Mesh(
+      g,
+      new ShaderMaterial({
+        uniforms: { ...env, uText: { value: map } },
+        side: DoubleSide,
+        vertexShader:
+          'varying vec2 vT; varying vec3 vW; void main() { vT = uv; vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+        fragmentShader: `${LIGHT} uniform sampler2D uText; varying vec2 vT; varying vec3 vW; void main() { vec2 t = gl_FrontFacing ? vec2(1. - vT.x, vT.y) : vT; vec3 c = texture2D(uText, t).rgb; gl_FragColor = vec4(c * ${deep ? '1.1' : 'mix(uSky * 1.1 + uSunCol * .12, vec3(1.), uNight)'}, 1.); }`,
+      }),
+    );
     const pose = this.pose(line, this.metreOf(line, station.id), 1);
-    const centre = this.tracks.get(line)!.path.point(this.metreOf(line, station.id), { x: 0, y: 0, z: 0 });
+    const centre = this.tracks
+      .get(line)!
+      .path.point(this.metreOf(line, station.id), { x: 0, y: 0, z: 0 });
     mesh.position.set(centre.x, centre.y, centre.z);
     mesh.rotation.y = Math.atan2(-pose.dx, -pose.dz);
     (deep ? this.under : this.group).add(mesh);
@@ -478,16 +621,27 @@ function raisedStation() {
   const concrete = '#c4bfb4';
   const steel = '#e9ebe8';
   // ticket hall under the track
-  s.ink('#aaa69c').box(0, -7.4, 0, 21, 0.5, PLATFORM * 0.72, true).box(0, -2.5, 0, 21.4, 0.7, PLATFORM, true);
+  s.ink('#aaa69c')
+    .box(0, -7.4, 0, 21, 0.5, PLATFORM * 0.72, true)
+    .box(0, -2.5, 0, 21.4, 0.7, PLATFORM, true);
   s.ink('#8fa3a3', 0.55);
   for (const k of [-1, 1]) s.box(k * 10.3, -6.9, 0, 0.16, 4.4, PLATFORM * 0.7);
   s.ink(LINE, 0.25);
   for (const k of [-1, 1]) s.box(k * 10.6, -3.2, 0, 0.3, 0.75, PLATFORM * 0.72);
   s.ink(concrete);
-  for (const z of [-46, -15.5, 15.5, 46]) for (const x of [-8.6, 8.6]) s.box(x, -15, z, 1.3, 12.6, 1.3);
+  for (const z of [-46, -15.5, 15.5, 46])
+    for (const x of [-8.6, 8.6]) s.box(x, -15, z, 1.3, 12.6, 1.3);
   // stairs down to the street
-  for (const [x, z] of [[-13.4, 30], [13.4, -30]] as const) {
-    s.ink('#b5b0a5').box(x, -15, z, 4.6, 7.6, 11).ink('#7d8d8d', 0.4).box(x, -7.4, z, 4.6, 3, 11).ink(steel).box(x, -4.4, z, 5.6, 0.35, 12);
+  for (const [x, z] of [
+    [-13.4, 30],
+    [13.4, -30],
+  ] as const) {
+    s.ink('#b5b0a5')
+      .box(x, -15, z, 4.6, 7.6, 11)
+      .ink('#7d8d8d', 0.4)
+      .box(x, -7.4, z, 4.6, 3, 11)
+      .ink(steel)
+      .box(x, -4.4, z, 5.6, 0.35, 12);
   }
   for (const k of [-1, 1]) {
     // platform, its yellow safety line and its back wall
@@ -512,14 +666,29 @@ function raisedStation() {
       const [o, q] = k > 0 ? [a, b] : [b, a];
       s.ink(i > 5 ? '#dfe3e1' : steel);
       s.quad([o[0], o[1], L], [q[0], q[1], L], [q[0], q[1], -L], [o[0], o[1], -L]);
-      s.ink('#9aa09d', 0.12).quad([o[0], o[1] - 0.18, -L], [q[0], q[1] - 0.18, -L], [q[0], q[1] - 0.18, L], [o[0], o[1] - 0.18, L]);
+      s.ink('#9aa09d', 0.12).quad(
+        [o[0], o[1] - 0.18, -L],
+        [q[0], q[1] - 0.18, -L],
+        [q[0], q[1] - 0.18, L],
+        [o[0], o[1] - 0.18, L],
+      );
     }
   }
   for (let z = -L; z <= L + 0.1; z += PLATFORM / 12) {
     for (let i = -steps; i < steps; i += 1) {
       const [a, b] = [arc(i / steps), arc((i + 1) / steps)];
-      s.ink('#8d9592').quad([a[0], a[1] + 0.22, z + 0.14], [b[0], b[1] + 0.22, z + 0.14], [b[0], b[1] + 0.22, z - 0.14], [a[0], a[1] + 0.22, z - 0.14]);
-      s.quad([a[0], a[1] - 0.25, z + 0.14], [b[0], b[1] - 0.25, z + 0.14], [b[0], b[1] + 0.22, z + 0.14], [a[0], a[1] + 0.22, z + 0.14]);
+      s.ink('#8d9592').quad(
+        [a[0], a[1] + 0.22, z + 0.14],
+        [b[0], b[1] + 0.22, z + 0.14],
+        [b[0], b[1] + 0.22, z - 0.14],
+        [a[0], a[1] + 0.22, z - 0.14],
+      );
+      s.quad(
+        [a[0], a[1] - 0.25, z + 0.14],
+        [b[0], b[1] - 0.25, z + 0.14],
+        [b[0], b[1] + 0.22, z + 0.14],
+        [a[0], a[1] + 0.22, z + 0.14],
+      );
     }
   }
   return s.geometry();
@@ -532,7 +701,10 @@ function exitPavilion() {
   s.ink('#9fb4b3', 0.55).box(0, 0.9, 0, 4.9, 2.2, 8.6);
   s.ink('#8f3a9c', 0.5).box(0, 3.1, 0, 5.8, 0.55, 9.8, true);
   s.ink('#ece9e0', 0.9).panes('front', 4.92, 0, 0, 1, 3.18, 2.2, 0.4);
-  s.ink('#5d6664').box(3.4, 0, 3.6, 0.2, 5.4, 0.2).ink('#8f3a9c', 0.9).box(3.4, 4.6, 3.6, 1.5, 1.5, 0.22);
+  s.ink('#5d6664')
+    .box(3.4, 0, 3.6, 0.2, 5.4, 0.2)
+    .ink('#8f3a9c', 0.9)
+    .box(3.4, 4.6, 3.6, 1.5, 1.5, 0.22);
   return s.geometry();
 }
 
@@ -541,7 +713,12 @@ function deepStation() {
   const s = new Solid();
   const L = PLATFORM / 2;
   const wall = '#d9d6cc';
-  const q = (a: readonly [number, number, number], b: readonly [number, number, number], c: readonly [number, number, number], d: readonly [number, number, number]) => s.quad(a, b, c, d);
+  const q = (
+    a: readonly [number, number, number],
+    b: readonly [number, number, number],
+    c: readonly [number, number, number],
+    d: readonly [number, number, number],
+  ) => s.quad(a, b, c, d);
   s.ink('#5e6060');
   q([-5.6, -0.1, L], [5.6, -0.1, L], [5.6, -0.1, -L], [-5.6, -0.1, -L]);
   s.ink('#e8e5dc', 0.25);
@@ -555,11 +732,19 @@ function deepStation() {
     s.ink(LINE, 0.4).box(k * 11.9, 4.6, 0, 0.14, 0.5, PLATFORM);
     s.ink('#fff7e6', 1).box(k * 8.6, 6.35, 0, 0.5, 0.12, PLATFORM * 0.96, true);
     s.ink('#fff7e6', 1).box(k * 5.9, 6.4, 0, 0.18, 0.1, PLATFORM * 0.96, true);
-    for (let z = -L + 8; z < L; z += 12.2) s.ink('#eceae2').cylinder(k * 8.6, 1, z, 0.45, 5.4, 14).ink(LINE, 0.2).cylinder(k * 8.6, 2.1, z, 0.47, 0.3, 14);
+    for (let z = -L + 8; z < L; z += 12.2)
+      s.ink('#eceae2')
+        .cylinder(k * 8.6, 1, z, 0.45, 5.4, 14)
+        .ink(LINE, 0.2)
+        .cylinder(k * 8.6, 2.1, z, 0.47, 0.3, 14);
     for (let z = -L + 14; z < L; z += 24.4) s.ink('#4b6a63').box(k * 10.6, 1.02, z, 0.6, 0.45, 2.6);
   }
   for (const z of [-L, L]) {
-    s.ink('#3b3e3f').box(-9.5, -0.2, z, 6, 7, 0.4).box(9.5, -0.2, z, 6, 7, 0.4).box(0, 4.9, z, 13, 2, 0.4).box(0, -0.2, z, 1, 6, 0.4);
+    s.ink('#3b3e3f')
+      .box(-9.5, -0.2, z, 6, 7, 0.4)
+      .box(9.5, -0.2, z, 6, 7, 0.4)
+      .box(0, 4.9, z, 13, 2, 0.4)
+      .box(0, -0.2, z, 1, 6, 0.4);
   }
   return s.geometry();
 }

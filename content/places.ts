@@ -4,7 +4,8 @@
  * Hours and prices are only given when an official page states them.
  */
 
-export type Kind = 'royal' | 'state' | 'faith' | 'green' | 'museum' | 'food' | 'street' | 'work' | 'beyond';
+export type Kind =
+  'royal' | 'state' | 'faith' | 'green' | 'museum' | 'food' | 'street' | 'work' | 'beyond';
 
 export const kinds: Record<Kind, { name: string; kn: string }> = {
   royal: { name: 'Kings and forts', kn: 'ಅರಮನೆ, ಕೋಟೆ' },
@@ -51,7 +52,10 @@ const wiki = (title: string): Source => ({
   name: 'Wikipedia',
   url: `https://en.wikipedia.org/wiki/${title.replaceAll(' ', '_')}`,
 });
-const tourism = (path: string): Source => ({ name: 'Karnataka Tourism', url: `https://karnatakatourism.org/${path}` });
+const tourism = (path: string): Source => ({
+  name: 'Karnataka Tourism',
+  url: `https://karnatakatourism.org/${path}`,
+});
 
 export const places: readonly Place[] = [
   {
@@ -66,7 +70,8 @@ export const places: readonly Place[] = [
       'When Mysore State needed a home for its two houses, chief minister Kengal Hanumanthaiah wanted a building that owed nothing to the British offices across the road. The answer was Neo-Dravidian: temple columns, carved brackets and a central dome with the four lions of Ashoka.',
       'The stone is local. Pink granite came from Magadi, black from Turuvekere, and more from Mallasandra and Hesaraghatta. The great doors are teak and sandalwood.',
     ],
-    secret: 'The front says “Government work is God’s work”. In 1957 there was a plan to swap the line for “Satyameva Jayate”, for ₹7,500. It never happened.',
+    secret:
+      'The front says “Government work is God’s work”. In 1957 there was a plan to swap the line for “Satyameva Jayate”, for ₹7,500. It never happened.',
     sources: [wiki('Vidhana Soudha')],
     photo: true,
     view: { distance: 330, turn: 318, tilt: 17, up: 16 },
@@ -83,7 +88,8 @@ export const places: readonly Place[] = [
       'It went up as public offices, because the old secretariat in Tipu’s palace was falling apart with the treasury inside. It opened in April 1868 and cost ₹4,27,980.',
       'The name means “eighteen offices”. A king of Mysore had seen the Mughal court split its work into eighteen departments and copied the idea.',
     ],
-    secret: 'In March 1982 the state approved its demolition. A public interest case was filed to stop it, in the very court that sits here.',
+    secret:
+      'In March 1982 the state approved its demolition. A public interest case was filed to stop it, in the very court that sits here.',
     sources: [wiki('Attara Kacheri')],
     photo: true,
     view: { distance: 300, turn: 150, tilt: 18, up: 8 },
@@ -100,7 +106,8 @@ export const places: readonly Place[] = [
       'The land belonged to John Garrett, head of the Central High School. It was bought for the young Chamarajendra Wadiyar X, and the palace grew on it through the 1870s. Accounts differ on the year it was finished: 1874 or 1878.',
       'Inside are carved wood, old paintings and 34 rooms. The grounds outside are where the city holds its biggest concerts and fairs.',
     ],
-    secret: 'The castle look is copied from Windsor, 8,000 km away. The creepers that cover its walls are very much from here.',
+    secret:
+      'The castle look is copied from Windsor, 8,000 km away. The creepers that cover its walls are very much from here.',
     hours: '10:00 am to 5:30 pm',
     cost: '₹240 for Indian adults, ₹120 for children, ₹460 for visitors from abroad',
     official: tourism('tour-item/bangalore-palace/'),
@@ -120,7 +127,8 @@ export const places: readonly Place[] = [
       'Hyder Ali began it in 1781 and his son Tipu finished it ten years later. He is said to have held court from the balconies upstairs.',
       'After Tipu died in 1799 the British ran their secretariat from here until 1868, when the offices moved to Attara Kacheri. The Archaeological Survey of India looks after it now.',
     ],
-    secret: 'A painting inside shows a gold throne Tipu swore not to sit on until he had beaten the British. He never used it. They took it apart and sold the pieces.',
+    secret:
+      'A painting inside shows a gold throne Tipu swore not to sit on until he had beaten the British. He never used it. They took it apart and sold the pieces.',
     sources: [wiki("Tipu Sultan's Summer Palace")],
     photo: true,
     view: { distance: 92, turn: 352, tilt: 18, up: 5 },
@@ -137,7 +145,8 @@ export const places: readonly Place[] = [
       'Kempe Gowda I built a mud fort here in 1537. Hyder Ali rebuilt it in stone in 1761, and Tipu made it stronger.',
       'On 21 March 1791 Lord Cornwallis, who had lost America ten years before, broke through the wall and took it. A marble plaque marks the spot.',
     ],
-    secret: 'On the chosen day in 1537, four pairs of white bulls ploughed four lines from one crossing. Those lines became the first streets, and the crossing is still there, where Avenue Road meets Chickpete.',
+    secret:
+      'On the chosen day in 1537, four pairs of white bulls ploughed four lines from one crossing. Those lines became the first streets, and the crossing is still there, where Avenue Road meets Chickpete.',
     sources: [wiki('Bangalore Fort')],
     photo: true,
     view: { distance: 190, turn: 358, tilt: 24, up: 5 },
@@ -154,7 +163,8 @@ export const places: readonly Place[] = [
       'Kempe Gowda II put up four towers: on this rock, beside Halasuru Lake, by the Kempambudhi tank, and near today’s Mekhri Circle. They marked Bengaluru’s boundary.',
       'The city passed them long ago. From this rock you can now see it run to the horizon in every direction.',
     ],
-    secret: 'All four still stand. From the one at Mekhri Circle to the one by Kempambudhi is only 7.4 km. The metro’s Purple Line alone is almost six times as long.',
+    secret:
+      'All four still stand. From the one at Mekhri Circle to the one by Kempambudhi is only 7.4 km. The metro’s Purple Line alone is almost six times as long.',
     sources: [wiki('History of Bengaluru')],
     photo: true,
     view: { distance: 62, turn: 20, tilt: 12, up: 6 },
@@ -170,7 +180,8 @@ export const places: readonly Place[] = [
       'The hall is used for plays, concerts and public meetings. It is named after Sir K. P. Puttanna Chetty.',
       'Before Vidhana Soudha was built, the two houses of the Mysore legislature held joint sessions in this hall.',
     ],
-    secret: 'It briefly did the job of a parliament, years before the state had a building for one.',
+    secret:
+      'It briefly did the job of a parliament, years before the state had a building for one.',
     sources: [wiki('Bengaluru Town Hall'), wiki('Vidhana Soudha')],
     photo: true,
     view: { distance: 110, turn: 345, tilt: 14, up: 8 },
@@ -205,8 +216,10 @@ export const places: readonly Place[] = [
       'Richard Sankey, chief engineer of Mysore, laid out the first 100 acres in 1870. It has had three names: Meade’s Park, Cubbon Park, and since 1927 officially Sri Chamarajendra Park. Everyone still says Cubbon.',
       'There are around 6,000 trees of 96 species here, from silver oaks to giant bamboo.',
     ],
-    secret: 'On Sundays and holidays several roads inside are closed to cars. Go at seven and it belongs to dogs, runners and people reading on the grass.',
-    hours: '6:00 am to 6:00 pm for visitors. Walkers come in from 5:00 am. Closed on Mondays and second Tuesdays',
+    secret:
+      'On Sundays and holidays several roads inside are closed to cars. Go at seven and it belongs to dogs, runners and people reading on the grass.',
+    hours:
+      '6:00 am to 6:00 pm for visitors. Walkers come in from 5:00 am. Closed on Mondays and second Tuesdays',
     cost: 'Free',
     official: tourism('tour-item/cubbon-park/'),
     sources: [wiki('Cubbon Park'), tourism('tour-item/cubbon-park/')],
@@ -225,7 +238,8 @@ export const places: readonly Place[] = [
       'Hyder Ali began the garden in 1760 and Tipu filled it with trees from abroad. The Glass House came later: Prince Albert Victor laid its first stone on 30 November 1889, and its iron was cast in Glasgow.',
       'Twice a year, around Republic Day and Independence Day, the hall fills with flowers and half the city queues to see them.',
     ],
-    secret: 'Many vegetables in a Bengaluru kitchen were first grown here as an experiment: cabbage, cauliflower, turnip and radish among them.',
+    secret:
+      'Many vegetables in a Bengaluru kitchen were first grown here as an experiment: cabbage, cauliflower, turnip and radish among them.',
     hours: '6:00 am to 7:00 pm, every day',
     cost: '₹30 for adults, free under 12. Free for everyone before 9 am and after 6 pm. Flower shows cost more',
     official: tourism('tour-item/lalbagh-botanical-garden/'),
@@ -245,7 +259,8 @@ export const places: readonly Place[] = [
       'This is Peninsular Gneiss, some of the oldest rock you can stand on in India. It was already ancient when the first animals appeared.',
       'The Geological Survey of India made it a National Geological Monument in 1975. Most evenings it is simply where people come to sit and watch the sun go down.',
     ],
-    secret: 'The word for this kind of rock in textbooks worldwide was coined in 1916 by W. F. Smeeth of the Mysore Geological Department.',
+    secret:
+      'The word for this kind of rock in textbooks worldwide was coined in 1916 by W. F. Smeeth of the Mysore Geological Department.',
     hours: '6:00 am to 7:00 pm, with the garden',
     official: tourism('tour-item/lalbagh-botanical-garden/'),
     sources: [wiki('Peninsular Gneiss'), tourism('tour-item/lalbagh-botanical-garden/')],
@@ -264,7 +279,8 @@ export const places: readonly Place[] = [
       'Kempe Gowda built the temple in the style of Vijayanagara. The bull is Nandi, who carries Shiva, and here he isn’t waiting outside a shrine: he is the shrine. The whole area, Basavanagudi, is named after him.',
       'On the last Monday and Tuesday of the month of Karthika, groundnut sellers from all over line the road for Kadalekai Parishe.',
     ],
-    secret: 'The groundnut fair has an offering at its heart: the first nuts of the season go to the bull.',
+    secret:
+      'The groundnut fair has an offering at its heart: the first nuts of the season go to the bull.',
     sources: [wiki('Dodda Basavana Gudi')],
     photo: true,
     view: { distance: 105, turn: 320, tilt: 20, up: 6 },
@@ -281,7 +297,8 @@ export const places: readonly Place[] = [
       'The shrine is cut into rock. Kempe Gowda I rebuilt it in the 16th century, the story goes in thanks for his release after five years in prison.',
       'Two great stone discs stand in the yard, one for the sun and one for the moon. Beside them are a stone trident and a drum.',
     ],
-    secret: 'On the evening of Makara Sankranti, in mid-January, sunlight passes between the horns of a stone bull and falls on the shrine for a short time. Crowds come to watch it happen.',
+    secret:
+      'On the evening of Makara Sankranti, in mid-January, sunlight passes between the horns of a stone bull and falls on the shrine for a short time. Crowds come to watch it happen.',
     sources: [wiki('Gavi Gangadhareshwara Temple')],
     photo: true,
     view: { distance: 70, turn: 335, tilt: 20, up: 4 },
@@ -298,7 +315,8 @@ export const places: readonly Place[] = [
       'It goes back to the Cholas. Much of what you see, the gate and the halls of pillars, was added under the Gowdas of Yelahanka in late Vijayanagara times.',
       'At Shivaratri more than a lakh people come through in one night.',
     ],
-    secret: 'The gods have a garage: bull, elephant, peacock, mouse, goat and snake carriages wait here for festival days.',
+    secret:
+      'The gods have a garage: bull, elephant, peacock, mouse, goat and snake carriages wait here for festival days.',
     sources: [wiki('Halasuru Someshwara Temple')],
     photo: true,
     view: { distance: 145, turn: 340, tilt: 20, up: 7 },
@@ -315,7 +333,8 @@ export const places: readonly Place[] = [
       '“Kadu” means forest. The temple was built up in 1669 by Venkoji, half-brother of the Maratha king Shivaji. Two centuries later a new town was laid out around it, and borrowed the name.',
       'Across the road is Nandi Teertha, where water runs from the mouth of a stone bull.',
     ],
-    secret: 'That spring is held to be the source of the Vrishabhavathi, one of the city’s few rivers.',
+    secret:
+      'That spring is held to be the source of the Vrishabhavathi, one of the city’s few rivers.',
     sources: [wiki('Kadu Malleshwara Temple'), wiki('Malleshwaram')],
     photo: true,
     view: { distance: 190, turn: 40, tilt: 26 },
@@ -398,7 +417,8 @@ export const places: readonly Place[] = [
       'After the great famine of 1876 to 1878, Colonel Richard Sankey built this tank so that Bengaluru would not run dry. It covers about 15 hectares.',
       'A shaded path runs all the way round, with the old trees of Sadashivanagar on one side and Malleshwaram on the other.',
     ],
-    secret: 'It was also called Gandhada Kotikere, “sandalwood store lake”, after the government depot next door.',
+    secret:
+      'It was also called Gandhada Kotikere, “sandalwood store lake”, after the government depot next door.',
     sources: [wiki('Sankey tank')],
     photo: true,
     view: { distance: 760, turn: 20, tilt: 24 },
@@ -414,7 +434,8 @@ export const places: readonly Place[] = [
       'Like most lakes here it was made by damming a shallow valley, so that each one overflows into the next.',
       'The islands and reeds draw water birds all year, most of all in winter.',
     ],
-    secret: 'An inscription from the 8th century found nearby shows that people were farming and managing water here about 1,300 years ago.',
+    secret:
+      'An inscription from the 8th century found nearby shows that people were farming and managing water here about 1,300 years ago.',
     sources: [wiki('Hebbal Lake, Bengaluru')],
     photo: true,
     view: { distance: 1100, turn: 330, tilt: 24 },
@@ -447,10 +468,14 @@ export const places: readonly Place[] = [
       'Jawaharlal Nehru opened it on 14 July 1962, in memory of Sir M. Visvesvaraya, the engineer who gave Mysore its dams.',
       'Nearly a million people come each year. Start in the Engine Hall, where you can see how things move.',
     ],
-    secret: 'In 1970 the museum put 24 exhibits on a bus and sent it round the villages of the south.',
+    secret:
+      'In 1970 the museum put 24 exhibits on a bus and sent it round the villages of the south.',
     hours: '9:30 am to 6:00 pm, every day except Deepavali and Ganesha Chaturthi',
     official: tourism('en/attractions/visvesvaraya-industrial-and-technological-museum'),
-    sources: [wiki('Visvesvaraya Industrial and Technological Museum'), tourism('en/attractions/visvesvaraya-industrial-and-technological-museum')],
+    sources: [
+      wiki('Visvesvaraya Industrial and Technological Museum'),
+      tourism('en/attractions/visvesvaraya-industrial-and-technological-museum'),
+    ],
     photo: true,
     view: { distance: 230, turn: 290, tilt: 24 },
   },
@@ -466,7 +491,8 @@ export const places: readonly Place[] = [
       'It was founded on 18 August 1865 on the advice of Edward Balfour, an army surgeon who had already started the museum in Madras.',
       'The red building holds carvings, coins and weapons, and a slab that matters more than all of them.',
     ],
-    secret: 'The Halmidi inscription, from about 450 CE, is the oldest Kannada writing known. The Begur stone that first names Bengaluru is here too.',
+    secret:
+      'The Halmidi inscription, from about 450 CE, is the oldest Kannada writing known. The Begur stone that first names Bengaluru is here too.',
     hours: '10:00 am to 5:00 pm. Closed on Mondays',
     official: tourism('tour-item/cubbon-park/'),
     sources: [wiki('Government Museum, Bengaluru'), tourism('tour-item/cubbon-park/')],
@@ -485,10 +511,20 @@ export const places: readonly Place[] = [
       'It opened online first, in 2020, and then in this building on 18 February 2023. The collection has more than 20,000 works, from the 12th century to now.',
       'Its founder Abhishek Poddar gave over 7,000 of them.',
     ],
-    secret: 'You can look through much of the collection online. That is how the museum began, three years before the doors opened.',
+    secret:
+      'You can look through much of the collection online. That is how the museum began, three years before the doors opened.',
     hours: 'Tuesday to Friday 10:00 am to 6:30 pm, weekends to 7:30 pm. Closed on Mondays',
-    official: { name: 'Incredible India', url: 'https://www.incredibleindia.gov.in/en/karnataka/bengaluru/museum-of-art-and-photography' },
-    sources: [wiki('Museum of Art & Photography'), { name: 'Incredible India', url: 'https://www.incredibleindia.gov.in/en/karnataka/bengaluru/museum-of-art-and-photography' }],
+    official: {
+      name: 'Incredible India',
+      url: 'https://www.incredibleindia.gov.in/en/karnataka/bengaluru/museum-of-art-and-photography',
+    },
+    sources: [
+      wiki('Museum of Art & Photography'),
+      {
+        name: 'Incredible India',
+        url: 'https://www.incredibleindia.gov.in/en/karnataka/bengaluru/museum-of-art-and-photography',
+      },
+    ],
     photo: true,
     view: { distance: 150, turn: 300, tilt: 20 },
   },
@@ -523,7 +559,8 @@ export const places: readonly Place[] = [
       'It began in an artist’s garage in 1960, after the man building Vidhana Soudha found that no local artist had answered his call for work. There are now 18 galleries.',
       'Look for the leather puppets and the Mysore paintings.',
     ],
-    secret: 'One Sunday each January the whole road outside becomes an open-air gallery: Chitra Santhe, with the motto “Art for all”.',
+    secret:
+      'One Sunday each January the whole road outside becomes an open-air gallery: Chitra Santhe, with the motto “Art for all”.',
     sources: [wiki('Karnataka Chitrakala Parishath')],
     photo: true,
     view: { distance: 240, turn: 330, tilt: 26 },
@@ -559,9 +596,13 @@ export const places: readonly Place[] = [
       'It opened to the public in 2024. Each season has one theme, explored through exhibits, talks and workshops.',
       'Its first director is Jahnavi Phalkey, a historian of science.',
     ],
-    secret: 'The building stands beside the veterinary college in Hebbal, a long way from the other museums. Few people stumble on it.',
+    secret:
+      'The building stands beside the veterinary college in Hebbal, a long way from the other museums. Few people stumble on it.',
     official: { name: 'Science Gallery Bengaluru', url: 'https://bengaluru.sciencegallery.com/' },
-    sources: [{ name: 'Science Gallery Bengaluru', url: 'https://bengaluru.sciencegallery.com/' }, wiki('Jahnavi Phalkey')],
+    sources: [
+      { name: 'Science Gallery Bengaluru', url: 'https://bengaluru.sciencegallery.com/' },
+      wiki('Jahnavi Phalkey'),
+    ],
     photo: true,
     view: { distance: 230, turn: 340, tilt: 24 },
   },
@@ -578,7 +619,10 @@ export const places: readonly Place[] = [
     ],
     secret: 'Some guides have reported that it was closed for renovation. Ring before you set out.',
     official: { name: 'OpenStreetMap', url: 'https://www.openstreetmap.org/way/144989738' },
-    sources: [wiki('Kempegowda International Airport'), { name: 'LBB', url: 'https://lbb.in/bangalore/museums-in-bangalore/' }],
+    sources: [
+      wiki('Kempegowda International Airport'),
+      { name: 'LBB', url: 'https://lbb.in/bangalore/museums-in-bangalore/' },
+    ],
     photo: true,
     view: { distance: 300, turn: 340, tilt: 26 },
   },
@@ -593,7 +637,8 @@ export const places: readonly Place[] = [
       'Galleries follow Indian music from old instruments to the songs of today, with recordings to listen to everywhere.',
       'The sound garden outside is full of things that ring when you touch them.',
     ],
-    secret: 'It is in JP Nagar 7th Phase, near the Yelachenahalli end of the Green Line. Most lists of museums stop at Cubbon Park and miss it.',
+    secret:
+      'It is in JP Nagar 7th Phase, near the Yelachenahalli end of the Green Line. Most lists of museums stop at Cubbon Park and miss it.',
     hours: 'Tuesday to Friday 10:00 am to 6:00 pm, weekends 11:00 am to 7:00 pm',
     official: { name: 'Indian Music Experience', url: 'https://indianmusicexperience.org/' },
     sources: [{ name: 'Indian Music Experience', url: 'https://indianmusicexperience.org/' }],
@@ -611,7 +656,8 @@ export const places: readonly Place[] = [
       'Actor Arundathi Nag built the theatre in memory of her husband Shankar Nag, the star of Kannada film. It rents the stage at a very low price so that small groups can afford it.',
       'More than 2,700 performances have been staged. Plays start on time, and latecomers are not let in.',
     ],
-    secret: 'Most of the plays are in Kannada, but there have been plays in 23 other languages too.',
+    secret:
+      'Most of the plays are in Kannada, but there have been plays in 23 other languages too.',
     hours: 'Closed on Mondays',
     official: { name: 'Ranga Shankara', url: 'https://rangashankara.org/' },
     sources: [wiki('Ranga Shankara')],
@@ -647,7 +693,8 @@ export const places: readonly Place[] = [
       'Parampalli Yagnanarayana Maiya and his brothers opened the Brahmin Coffee Club in 1924. It moved here in 1960 and took its present name.',
       'During the 1975 Emergency price controls made it impossible to serve food, so MTR shut. To keep its staff it sold spices and mixes instead. Those packets are now in shops everywhere.',
     ],
-    secret: 'The rava idli was a wartime fix. Rice ran short in the Second World War, so the kitchen tried semolina.',
+    secret:
+      'The rava idli was a wartime fix. Rice ran short in the Second World War, so the kitchen tried semolina.',
     sources: [wiki('Mavalli Tiffin Rooms')],
     photo: true,
     view: { distance: 150, turn: 320, tilt: 26 },
@@ -664,7 +711,8 @@ export const places: readonly Place[] = [
       'The name means “students’ house”. It opened in 1943 to feed boys from outside the city who studied at the schools nearby.',
       'The family that runs it has kept the room and the food as close to the original as it can.',
     ],
-    secret: 'The owner puts the taste down to the batter: its own mix of red rice, fenugreek and urad dal.',
+    secret:
+      'The owner puts the taste down to the batter: its own mix of red rice, fenugreek and urad dal.',
     sources: [wiki('Vidyarthi Bhavan')],
     photo: true,
     view: { distance: 150, turn: 20, tilt: 26 },
@@ -697,7 +745,8 @@ export const places: readonly Place[] = [
       'Stalls light up around sunset. Work your way down: dosa, paddu, holige, masala puri, and something sweet with ghee at the end.',
       'It is in Visveswarapuram, near Sajjan Rao Circle.',
     ],
-    secret: 'In winter it turns green. The avarekai season, around January, puts hyacinth beans into everything from dosa to jalebi.',
+    secret:
+      'In winter it turns green. The avarekai season, around January, puts hyacinth beans into everything from dosa to jalebi.',
     sources: [wiki('VV Puram Food Street')],
     photo: true,
     view: { distance: 150, turn: 10, tilt: 28 },
@@ -729,7 +778,8 @@ export const places: readonly Place[] = [
       'Soldiers once marched along it. It took Gandhi’s name on 26 February 1948, four weeks after he was killed.',
       'On 20 October 2011 the city’s first metro trains began running from here to Baiyappanahalli.',
     ],
-    secret: 'Two metro stations stand on this one road: MG Road itself, and Trinity at its eastern end.',
+    secret:
+      'Two metro stations stand on this one road: MG Road itself, and Trinity at its eastern end.',
     sources: [wiki('M G Road, Bengaluru')],
     photo: true,
     view: { distance: 340, turn: 75, tilt: 20 },
@@ -745,7 +795,8 @@ export const places: readonly Place[] = [
       'It is named after St. Mark’s Cathedral at its western end. In 2017 it became the first street in the city to be relaid in granite cobbles.',
       'In 2020 a trial called Clean Air Street kept cars out and gave the road to people on foot.',
     ],
-    secret: 'Look at the paving from above. The pattern comes from Kasuti, the embroidery of north Karnataka.',
+    secret:
+      'Look at the paving from above. The pattern comes from Kasuti, the embroidery of north Karnataka.',
     sources: [wiki('Church Street, Bengaluru')],
     photo: true,
     view: { distance: 240, turn: 85, tilt: 26 },
@@ -761,7 +812,8 @@ export const places: readonly Place[] = [
       'This is one of the oldest and busiest places to shop in the city. Much of it is in the side lanes, such as Dispensary Road and Ibrahim Sahib Street.',
       'Carry cash, a bottle of water and a friend who can bargain.',
     ],
-    secret: 'There are only about 75 parking spaces on the whole street. Take the metro to MG Road and walk.',
+    secret:
+      'There are only about 75 parking spaces on the whole street. Take the metro to MG Road and walk.',
     sources: [wiki('Commercial Street, Bengaluru')],
     photo: true,
     view: { distance: 240, turn: 70, tilt: 28 },
@@ -794,7 +846,8 @@ export const places: readonly Place[] = [
       'It was laid out in the late 1970s as a suburb of bungalows, many of them owned by people from the armed forces. Houses with gardens have slowly turned into restaurants with gardens.',
       'Get off at Indiranagar station and walk south.',
     ],
-    secret: 'The side streets, called mains and crosses, are numbered. Once you see the grid you can’t get lost.',
+    secret:
+      'The side streets, called mains and crosses, are numbered. Once you see the grid you can’t get lost.',
     sources: [wiki('Indiranagar, Bengaluru')],
     photo: true,
     view: { distance: 340, turn: 170, tilt: 24 },
@@ -810,7 +863,8 @@ export const places: readonly Place[] = [
       'The ground belongs to the state and has been leased to the cricket association for a hundred years. Its stands almost touch Cubbon Park.',
       'On a match night you can hear the crowd from MG Road.',
     ],
-    secret: 'It was the first cricket stadium in the world to get most of its power from solar panels. The idea came from a football club in Freiburg, Germany.',
+    secret:
+      'It was the first cricket stadium in the world to get most of its power from solar panels. The idea came from a football club in Freiburg, Germany.',
     sources: [wiki('M. Chinnaswamy Stadium')],
     photo: true,
     view: { distance: 400, turn: 330, tilt: 32 },
@@ -860,7 +914,8 @@ export const places: readonly Place[] = [
       'Parts of the old prison still stand among the lawns. It opened to the public in November 2008.',
       'One corner is set aside for protests, so there is often someone making a speech.',
     ],
-    secret: 'Atal Bihari Vajpayee and L. K. Advani were held here during the Emergency of 1975. Vajpayee later became prime minister.',
+    secret:
+      'Atal Bihari Vajpayee and L. K. Advani were held here during the Emergency of 1975. Vajpayee later became prime minister.',
     sources: [wiki('Freedom Park, Bengaluru')],
     photo: true,
     view: { distance: 420, turn: 340, tilt: 30 },
@@ -876,7 +931,8 @@ export const places: readonly Place[] = [
       'Its full name is Krantivira Sangolli Rayanna station, after a soldier from Belagavi who fought the East India Company and died in 1831. Its code is still SBC.',
       'It faces Majestic: the city’s main bus stand and the crossing of the Purple and Green metro lines.',
     ],
-    secret: 'The metro, the trains and the buses all meet here, but on different sides of the road. Leave ten minutes for the walk.',
+    secret:
+      'The metro, the trains and the buses all meet here, but on different sides of the road. Leave ten minutes for the walk.',
     sources: [wiki('Bengaluru City railway station'), wiki('Sangolli Rayanna')],
     photo: true,
     view: { distance: 520, turn: 300, tilt: 26 },
@@ -893,7 +949,8 @@ export const places: readonly Place[] = [
       'In 1893 the industrialist J. N. Tata met Swami Vivekananda on a ship from Japan. Five years later he wrote to him about a plan for an institute.',
       'The Maharaja of Mysore gave about 371 acres for it. The grey stone main building has looked down its avenue of trees ever since.',
     ],
-    secret: 'A stone from 1669 records the gift of a village here to the Malleshwara temple. The campus stands on that land.',
+    secret:
+      'A stone from 1669 records the gift of a village here to the Malleshwara temple. The campus stands on that land.',
     sources: [wiki('Indian Institute of Science')],
     photo: true,
     view: { distance: 165, turn: 352, tilt: 14, up: 14 },
@@ -910,7 +967,8 @@ export const places: readonly Place[] = [
       'R. K. Baliga, head of the state company Keonics, dreamed of an Indian Silicon Valley. In 1978 he set aside 332 acres of farmland for it.',
       'Infosys, Wipro and about 200 other companies have campuses here. The Yellow Line arrived in August 2025.',
     ],
-    secret: 'It was founded more than ten years before the economy opened up in the 1990s and the companies came.',
+    secret:
+      'It was founded more than ten years before the economy opened up in the 1990s and the companies came.',
     sources: [wiki('Electronic City')],
     photo: true,
     view: { distance: 900, turn: 10, tilt: 26 },
@@ -927,7 +985,8 @@ export const places: readonly Place[] = [
       'India and Singapore set it up together in January 1994. It is the oldest tech park in the city.',
       'Discoverer, Innovator, Creator and Explorer were followed by Inventor, Navigator, Voyager and more.',
     ],
-    secret: 'For years “ITPL” on the front of a bus was how the city said “far away”. The Purple Line has made it a single ride.',
+    secret:
+      'For years “ITPL” on the front of a bus was how the city said “far away”. The Purple Line has made it a single ride.',
     sources: [wiki('International Tech Park, Bengaluru')],
     photo: true,
     view: { distance: 620, turn: 30, tilt: 22 },
@@ -944,10 +1003,16 @@ export const places: readonly Place[] = [
       'The national park south of the city covers about 260 km² of dry forest and granite hills. The zoo and safari were split off from it in 2002.',
       'Take the bus safari first, then the butterfly park.',
     ],
-    secret: 'The forest is part of a path that wild elephants use to walk between hill ranges. They were here before the road was.',
-    hours: 'Zoo and butterfly park 9:30 am to 5:00 pm, safari 10:00 am to 4:30 pm. Closed on Tuesdays',
+    secret:
+      'The forest is part of a path that wild elephants use to walk between hill ranges. They were here before the road was.',
+    hours:
+      'Zoo and butterfly park 9:30 am to 5:00 pm, safari 10:00 am to 4:30 pm. Closed on Tuesdays',
     official: tourism('en/attractions/bannerghatta-national-park'),
-    sources: [wiki('Bannerghatta National Park'), wiki('Bannerghatta Biological Park'), tourism('en/attractions/bannerghatta-national-park')],
+    sources: [
+      wiki('Bannerghatta National Park'),
+      wiki('Bannerghatta Biological Park'),
+      tourism('en/attractions/bannerghatta-national-park'),
+    ],
     photo: true,
     view: { distance: 1900, turn: 190, tilt: 22 },
   },
@@ -978,7 +1043,8 @@ export const places: readonly Place[] = [
       'Kings of the Ganga line fortified it first. Tipu Sultan made it his summer retreat, and the British came up for the cool air.',
       'Leave Bengaluru by 4:30. The gate opens at six, and in the cold months the valley below is often full of mist.',
     ],
-    secret: 'Several rivers start on this one hill, among them the Arkavathy, the Palar and the Penna.',
+    secret:
+      'Several rivers start on this one hill, among them the Arkavathy, the Palar and the Penna.',
     hours: '6:00 am to 6:00 pm',
     cost: '₹10 to ₹20 a person. Parking and a road toll are extra',
     official: tourism('tour-item/nandi-hills/'),
@@ -998,7 +1064,8 @@ export const places: readonly Place[] = [
       'Inscriptions here date from about 806 and 810. Nolambas, Cholas, Hoysalas and Vijayanagara all added to it, and each left its own style.',
       'Most people drive past it on the way to the sunrise. Stop on the way back.',
     ],
-    secret: 'The small shrine between the two temples shows the wedding of Shiva and Parvati in stone. Newly married couples come here for a blessing.',
+    secret:
+      'The small shrine between the two temples shows the wedding of Shiva and Parvati in stone. Newly married couples come here for a blessing.',
     sources: [wiki('Bhoganandishwara Temple')],
     photo: true,
     view: { distance: 210, turn: 340, tilt: 24 },
@@ -1032,7 +1099,8 @@ export const places: readonly Place[] = [
       'The Odissi dancer Protima Gauri started it so that students could live with their teachers, as they once did. It opened on 11 May 1990.',
       'The mud, stone and thatch buildings were designed by Gerard da Cunha. The company that lives here has danced all over the world.',
     ],
-    secret: 'Students come here to learn for years at a time, and live on the campus with their teachers.',
+    secret:
+      'Students come here to learn for years at a time, and live on the campus with their teachers.',
     sources: [wiki('Nrityagram')],
     photo: true,
     view: { distance: 420, turn: 340, tilt: 28 },
@@ -1066,7 +1134,8 @@ export const places: readonly Place[] = [
       'It opened in May 2008. In the year to March 2026 more than 44 million people passed through.',
       'All international flights moved to Terminal 2 in September 2023.',
     ],
-    secret: 'There is no metro yet. The sky-blue KIA buses run through the night, and you can ride one on this site.',
+    secret:
+      'There is no metro yet. The sky-blue KIA buses run through the night, and you can ride one on this site.',
     sources: [wiki('Kempegowda International Airport')],
     photo: true,
     view: { distance: 1500, turn: 330, tilt: 22 },
@@ -1083,7 +1152,8 @@ export const places: readonly Place[] = [
       'The founder of the city stands by the airport road with a sword that alone weighs four tonnes. The statue used 98 tonnes of bronze and 120 of iron.',
       'It was listed as the tallest bronze statue of the founder of a city.',
     ],
-    secret: 'It isn’t the first statue of him. One in metal was set up at Shivagange in 1609, forty years after he died.',
+    secret:
+      'It isn’t the first statue of him. One in metal was set up at Shivagange in 1609, forty years after he died.',
     sources: [wiki('Statue of Prosperity'), wiki('Kempe Gowda I')],
     view: { distance: 110, turn: 345, tilt: 6, up: 16 },
   },

@@ -1,4 +1,13 @@
-import { BufferAttribute, BufferGeometry, DoubleSide, Group, Mesh, ShaderMaterial, Sphere, Vector3 } from 'three';
+import {
+  BufferAttribute,
+  BufferGeometry,
+  DoubleSide,
+  Group,
+  Mesh,
+  ShaderMaterial,
+  Sphere,
+  Vector3,
+} from 'three';
 import runways from '@/content/runways.json';
 import { load, undelta } from './data';
 import { env, LIGHT } from './env';
@@ -99,7 +108,10 @@ function ribbons(list: readonly Ribbon[], material: ShaderMaterial, order: numbe
     g.setAttribute('aInfo', new BufferAttribute(info, 2));
     g.setIndex(new BufferAttribute(index, 1));
     g.computeBoundingSphere();
-    g.boundingSphere = new Sphere(g.boundingSphere?.center ?? new Vector3(), (g.boundingSphere?.radius ?? 0) + 40);
+    g.boundingSphere = new Sphere(
+      g.boundingSphere?.center ?? new Vector3(),
+      (g.boundingSphere?.radius ?? 0) + 40,
+    );
     const mesh = new Mesh(g, material);
     mesh.position.set(ox, 0, oz);
     mesh.renderOrder = order;
@@ -146,7 +158,16 @@ export class Roads {
     const roads = new Roads(undelta(A.nx as Int32Array), undelta(A.nz as Int32Array));
     const count = roads.nx.length;
     const a = undelta(A.a as Int32Array);
-    const [b, kinds, flags, lanes, inner, names, px, pz] = [A.b!, A.c!, A.f!, A.l!, A.k!, A.n!, A.px!, A.pz!];
+    const [b, kinds, flags, lanes, inner, names, px, pz] = [
+      A.b!,
+      A.c!,
+      A.f!,
+      A.l!,
+      A.k!,
+      A.n!,
+      A.px!,
+      A.pz!,
+    ];
     // A junction is up in the air only when every road that meets there is a bridge.
     const lowest = new Uint8Array(count).fill(9);
     for (let i = 0; i < a.length; i += 1) {
@@ -174,10 +195,15 @@ export class Roads {
       for (let k = 1; k < flat.length; k += 1) {
         const [p, q] = [flat[k - 1]!, flat[k]!];
         const n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 90);
-        for (let s = 1; s <= n; s += 1) points.push([p[0] + ((q[0] - p[0]) * s) / n, p[1] + ((q[1] - p[1]) * s) / n]);
+        for (let s = 1; s <= n; s += 1)
+          points.push([p[0] + ((q[0] - p[0]) * s) / n, p[1] + ((q[1] - p[1]) * s) / n]);
       }
       const lengths = [0];
-      for (let k = 1; k < points.length; k += 1) lengths.push(lengths[k - 1]! + Math.hypot(points[k]![0] - points[k - 1]![0], points[k]![1] - points[k - 1]![1]));
+      for (let k = 1; k < points.length; k += 1)
+        lengths.push(
+          lengths[k - 1]! +
+            Math.hypot(points[k]![0] - points[k - 1]![0], points[k]![1] - points[k - 1]![1]),
+        );
       const metres = lengths.at(-1)!;
       const level = Math.max(1, flags[i]! >> 3) * BRIDGE;
       const [up, down] = [lowest[from]! * BRIDGE, lowest[to]! * BRIDGE];
@@ -263,7 +289,13 @@ export class Roads {
         }`,
     });
     const list: Ribbon[] = this.stretches.map(({ points, half, kind }) => ({ points, half, kind }));
-    const lines = (xs: ArrayLike<number>, zs: ArrayLike<number>, sizes: ArrayLike<number>, half: number, kind: number) => {
+    const lines = (
+      xs: ArrayLike<number>,
+      zs: ArrayLike<number>,
+      sizes: ArrayLike<number>,
+      half: number,
+      kind: number,
+    ) => {
       const [X, Z] = [undelta(Int32Array.from(xs)), undelta(Int32Array.from(zs))];
       let k = 0;
       for (let i = 0; i < sizes.length; i += 1) {
@@ -306,7 +338,8 @@ export class Roads {
     const cost = new Float32Array(n).fill(Infinity);
     const via = new Int32Array(n).fill(-1);
     const done = new Uint8Array(n);
-    const guess = (i: number) => Math.hypot(this.nx[i]! - this.nx[goal]!, this.nz[i]! - this.nz[goal]!) / 2 / (60 / 3.6);
+    const guess = (i: number) =>
+      Math.hypot(this.nx[i]! - this.nx[goal]!, this.nz[i]! - this.nz[goal]!) / 2 / (60 / 3.6);
     const heap: [number, number][] = [[guess(start), start]];
     cost[start] = 0;
     const push = (item: [number, number]) => {
@@ -355,7 +388,7 @@ export class Roads {
     }
     if (via[goal] === -1) return null;
     const path: { s: Stretch; back: boolean }[] = [];
-    for (let i = goal; i !== start; ) {
+    for (let i = goal; i !== start;) {
       const s = this.stretches[via[i]!]!;
       const back = s.b !== i;
       path.unshift({ s, back });

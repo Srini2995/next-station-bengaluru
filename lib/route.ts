@@ -24,10 +24,16 @@ interface Edge {
 
 const graph: Edge[][] = stations.map(() => []);
 for (const line of lines) {
-  const full = patterns.filter((p) => p.line === line.id && p.stops.length === line.stations.length);
+  const full = patterns.filter(
+    (p) => p.line === line.id && p.stops.length === line.stations.length,
+  );
   for (const p of full) {
     for (let i = 0; i + 1 < p.stops.length; i += 1) {
-      graph[p.stops[i]!]!.push({ to: p.stops[i + 1]!, line: line.id, seconds: p.arr[i + 1]! - p.dep[i]! + 25 });
+      graph[p.stops[i]!]!.push({
+        to: p.stops[i + 1]!,
+        line: line.id,
+        seconds: p.arr[i + 1]! - p.dep[i]! + 25,
+      });
     }
   }
 }
@@ -76,8 +82,10 @@ export function metroRoute(from: string, to: string): MetroRoute | null {
         open.push([total, next]);
       }
     };
-    for (const edge of graph[station]!) if (edge.line === line) visit(key(edge.to, line), edge.seconds);
-    for (const other of stations[station]!.lines) if (other !== line) visit(key(station, other), CHANGE);
+    for (const edge of graph[station]!)
+      if (edge.line === line) visit(key(edge.to, line), edge.seconds);
+    for (const other of stations[station]!.lines)
+      if (other !== line) visit(key(station, other), CHANGE);
   }
   return null;
 }
@@ -86,7 +94,9 @@ function rideSeconds(leg: Leg) {
   let sum = 0;
   for (let i = 0; i + 1 < leg.stops.length; i += 1) {
     const to = stationIndex.get(leg.stops[i + 1]!)!;
-    sum += graph[stationIndex.get(leg.stops[i]!)!]!.find((e) => e.to === to && e.line === leg.line)!.seconds;
+    sum += graph[stationIndex.get(leg.stops[i]!)!]!.find(
+      (e) => e.to === to && e.line === leg.line,
+    )!.seconds;
   }
   return sum;
 }

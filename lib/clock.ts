@@ -16,7 +16,11 @@ export interface CityTime {
 export function cityTime(ms: number): CityTime {
   const d = new Date(ms + INDIA);
   return {
-    seconds: d.getUTCHours() * 3600 + d.getUTCMinutes() * 60 + d.getUTCSeconds() + d.getUTCMilliseconds() / 1000,
+    seconds:
+      d.getUTCHours() * 3600 +
+      d.getUTCMinutes() * 60 +
+      d.getUTCSeconds() +
+      d.getUTCMilliseconds() / 1000,
     weekday: d.getUTCDay(),
     year: d.getUTCFullYear(),
     month: d.getUTCMonth() + 1,

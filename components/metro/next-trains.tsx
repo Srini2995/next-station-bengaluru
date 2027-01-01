@@ -1,9 +1,21 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { cityTime, clockText, DAY } from '@/lib/clock';
-import { departuresFrom, lineById, serviceOn, stationById, type Departure, type LineId } from '@/lib/metro';
+import {
+  departuresFrom,
+  lineById,
+  serviceOn,
+  stationById,
+  type Departure,
+  type LineId,
+} from '@/lib/metro';
 
-const dayNames = { weekday: 'the weekday timetable', monday: 'the Monday timetable', holiday: 'the holiday timetable', sunday: 'the Sunday timetable' } as const;
+const dayNames = {
+  weekday: 'the weekday timetable',
+  monday: 'the Monday timetable',
+  holiday: 'the holiday timetable',
+  sunday: 'the Sunday timetable',
+} as const;
 
 interface Side {
   line: LineId;
@@ -40,25 +52,40 @@ export function NextTrains({ station }: { station: string }) {
   const sides = platforms(list, station);
 
   if (!t || !service) return <div className="screen" data-empty aria-hidden="true" />;
-  const now = t.seconds < 2 * 3600 && list.some((d) => d.time >= t.seconds + DAY) ? t.seconds + DAY : t.seconds;
+  const now =
+    t.seconds < 2 * 3600 && list.some((d) => d.time >= t.seconds + DAY)
+      ? t.seconds + DAY
+      : t.seconds;
   return (
     <div className="screen">
       {sides.map((side) => {
         const next = side.trains.filter((x) => x.time > now).slice(0, 3);
         return (
-          <section key={side.line + side.name} style={{ '--c': lineById.get(side.line)!.color } as React.CSSProperties}>
+          <section
+            key={side.line + side.name}
+            style={{ '--c': lineById.get(side.line)!.color } as React.CSSProperties}
+          >
             <h3>Towards {side.name}</h3>
             {next.length > 0 ? (
               <ol>
                 {next.map((x) => (
                   <li key={x.time}>
                     <span>{x.to}</span>
-                    <b>{x.time - now < 45 ? 'now' : x.time - now < 3600 ? `${Math.round((x.time - now) / 60)} min` : clockText(x.time)}</b>
+                    <b>
+                      {x.time - now < 45
+                        ? 'now'
+                        : x.time - now < 3600
+                          ? `${Math.round((x.time - now) / 60)} min`
+                          : clockText(x.time)}
+                    </b>
                   </li>
                 ))}
               </ol>
             ) : (
-              <p>No more trains today. The first one tomorrow is at about {clockText(side.trains[0]?.time ?? 5 * 3600)}.</p>
+              <p>
+                No more trains today. The first one tomorrow is at about{' '}
+                {clockText(side.trains[0]?.time ?? 5 * 3600)}.
+              </p>
             )}
           </section>
         );

@@ -40,12 +40,18 @@ export class Path {
 export function smooth(points: readonly Point[], step: number, rounds = 2): Point[] {
   const raw = new Path(points);
   const n = Math.max(2, Math.round(raw.length / step));
-  let out = Array.from({ length: n + 1 }, (_, i) => raw.point((raw.length * i) / n, { x: 0, y: 0, z: 0 }));
+  let out = Array.from({ length: n + 1 }, (_, i) =>
+    raw.point((raw.length * i) / n, { x: 0, y: 0, z: 0 }),
+  );
   for (let r = 0; r < rounds; r += 1) {
     out = out.map((p, i) => {
       const [a, b] = [out[i - 1], out[i + 1]];
       if (!a || !b) return p;
-      return { x: (a.x + p.x * 2 + b.x) / 4, y: (a.y + p.y * 2 + b.y) / 4, z: (a.z + p.z * 2 + b.z) / 4 };
+      return {
+        x: (a.x + p.x * 2 + b.x) / 4,
+        y: (a.y + p.y * 2 + b.y) / 4,
+        z: (a.z + p.z * 2 + b.z) / 4,
+      };
     });
   }
   return out;
@@ -69,14 +75,21 @@ export function railPoints(file: TrackFile, terrain: Terrain): Point[] {
   });
   const ground = points.map((p) => terrain.height(p.x, p.z));
   // Rails run level over small dips in the ground.
-  const level = ground.map((_, i) => {
+  const level = average(ground, 12);
+  // Heights are stored in whole metres, so the steps between them are smoothed into a slope.
+  const height = average(average(file.h, 4), 4);
+  for (const [i, p] of points.entries()) p.y = level[i]! + height[i]!;
+  return points;
+}
+
+/** Every value becomes the mean of itself and its neighbours on both sides. */
+function average(list: readonly number[], reach: number) {
+  return list.map((_, i) => {
     let [sum, n] = [0, 0];
-    for (let k = -12; k <= 12; k += 1) {
-      const g = ground[i + k];
-      if (g !== undefined) [sum, n] = [sum + g, n + 1];
+    for (let k = -reach; k <= reach; k += 1) {
+      const v = list[i + k];
+      if (v !== undefined) [sum, n] = [sum + v, n + 1];
     }
     return sum / n;
   });
-  for (const [i, p] of points.entries()) p.y = level[i]! + file.h[i]!;
-  return points;
 }

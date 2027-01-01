@@ -1,4 +1,17 @@
-import { HalfFloatType, LinearFilter, Mesh, OrthographicCamera, PerspectiveCamera, PlaneGeometry, Scene, ShaderMaterial, Vector2, WebGLRenderer, WebGLRenderTarget, type Texture } from 'three';
+import {
+  HalfFloatType,
+  LinearFilter,
+  Mesh,
+  OrthographicCamera,
+  PerspectiveCamera,
+  PlaneGeometry,
+  Scene,
+  ShaderMaterial,
+  Vector2,
+  WebGLRenderer,
+  WebGLRenderTarget,
+  type Texture,
+} from 'three';
 import { env } from './env';
 
 export interface Level {
@@ -14,11 +27,56 @@ export interface Level {
 
 /** From a modest phone to a fast computer. The site moves between these by timing its own frames. */
 export const LEVELS: readonly Level[] = [
-  { ratio: 0.9, shadow: 0, reach: 2300, density: 0.5, trees: 0.35, samples: 0, bloom: false, traffic: 70 },
-  { ratio: 1, shadow: 1024, reach: 3000, density: 0.65, trees: 0.55, samples: 0, bloom: true, traffic: 130 },
-  { ratio: 1.25, shadow: 1024, reach: 3900, density: 0.85, trees: 0.8, samples: 4, bloom: true, traffic: 200 },
-  { ratio: 1.5, shadow: 2048, reach: 5000, density: 1, trees: 1, samples: 4, bloom: true, traffic: 280 },
-  { ratio: 2, shadow: 2048, reach: 6200, density: 1, trees: 1, samples: 4, bloom: true, traffic: 320 },
+  {
+    ratio: 0.9,
+    shadow: 0,
+    reach: 2300,
+    density: 0.5,
+    trees: 0.35,
+    samples: 0,
+    bloom: false,
+    traffic: 70,
+  },
+  {
+    ratio: 1,
+    shadow: 1024,
+    reach: 3000,
+    density: 0.65,
+    trees: 0.55,
+    samples: 0,
+    bloom: true,
+    traffic: 130,
+  },
+  {
+    ratio: 1.25,
+    shadow: 1024,
+    reach: 3900,
+    density: 0.85,
+    trees: 0.8,
+    samples: 4,
+    bloom: true,
+    traffic: 200,
+  },
+  {
+    ratio: 1.5,
+    shadow: 2048,
+    reach: 5000,
+    density: 1,
+    trees: 1,
+    samples: 4,
+    bloom: true,
+    traffic: 280,
+  },
+  {
+    ratio: 2,
+    shadow: 2048,
+    reach: 6200,
+    density: 1,
+    trees: 1,
+    samples: 4,
+    bloom: true,
+    traffic: 320,
+  },
 ];
 
 const quad = 'varying vec2 vT; void main() { vT = uv; gl_Position = vec4(position.xy, 0., 1.); }';
@@ -43,7 +101,12 @@ export class Stage {
   fade = 0;
 
   constructor(canvas: HTMLCanvasElement) {
-    this.renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
+    this.renderer = new WebGLRenderer({
+      canvas,
+      antialias: false,
+      powerPreference: 'high-performance',
+      stencil: false,
+    });
     this.renderer.autoClear = false;
     this.renderer.info.autoReset = false;
     this.plane.frustumCulled = false;
@@ -52,7 +115,8 @@ export class Stage {
     this.pick = new ShaderMaterial({
       uniforms: { uT: texture, uNight: env.uNight },
       vertexShader: quad,
-      fragmentShader: 'uniform sampler2D uT; uniform float uNight; varying vec2 vT; void main() { vec3 c = min(texture2D(uT, vT).rgb, vec3(6.)); float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(mix(1.05, .34, uNight), mix(2.2, 1.1, uNight), l), 1.); }',
+      fragmentShader:
+        'uniform sampler2D uT; uniform float uNight; varying vec2 vT; void main() { vec3 c = min(texture2D(uT, vT).rgb, vec3(6.)); float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(mix(1.05, .34, uNight), mix(2.2, 1.1, uNight), l), 1.); }',
       depthTest: false,
     });
     this.blur = new ShaderMaterial({
@@ -66,7 +130,17 @@ export class Stage {
       depthTest: false,
     });
     this.finish = new ShaderMaterial({
-      uniforms: { uT: { value: null }, uB0: { value: null }, uB1: { value: null }, uSize: { value: new Vector2() }, uSoft: { value: 0 }, uFade: { value: 0 }, uBloom: { value: 1 }, uTime: env.uTime, uNight: env.uNight },
+      uniforms: {
+        uT: { value: null },
+        uB0: { value: null },
+        uB1: { value: null },
+        uSize: { value: new Vector2() },
+        uSoft: { value: 0 },
+        uFade: { value: 0 },
+        uBloom: { value: 1 },
+        uTime: env.uTime,
+        uNight: env.uNight,
+      },
       vertexShader: quad,
       fragmentShader: /* glsl */ `
         uniform sampler2D uT, uB0, uB1; uniform vec2 uSize; uniform float uSoft, uFade, uBloom, uTime, uNight; varying vec2 vT;
@@ -106,7 +180,10 @@ export class Stage {
   }
 
   resize(width: number, height: number) {
-    const ratio = Math.min(this.level.ratio, Math.max(1, globalThis.devicePixelRatio || 1) * (this.level.ratio < 1 ? 0.9 : 1));
+    const ratio = Math.min(
+      this.level.ratio,
+      Math.max(1, globalThis.devicePixelRatio || 1) * (this.level.ratio < 1 ? 0.9 : 1),
+    );
     this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(width, height, false);
     const [w, h] = [Math.round(width * ratio), Math.round(height * ratio)];
@@ -114,7 +191,14 @@ export class Stage {
     this.main?.dispose();
     for (const t of this.half) t.dispose();
     this.main = new WebGLRenderTarget(w, h, { type: HalfFloatType, samples: this.level.samples });
-    this.half = [4, 4, 16, 16].map((k) => new WebGLRenderTarget(Math.max(2, Math.ceil(w / k)), Math.max(2, Math.ceil(h / k)), { type: HalfFloatType, depthBuffer: false, minFilter: LinearFilter }));
+    this.half = [4, 4, 16, 16].map(
+      (k) =>
+        new WebGLRenderTarget(Math.max(2, Math.ceil(w / k)), Math.max(2, Math.ceil(h / k)), {
+          type: HalfFloatType,
+          depthBuffer: false,
+          minFilter: LinearFilter,
+        }),
+    );
     (this.finish.uniforms.uSize!.value as Vector2).set(w, h);
   }
 
@@ -132,7 +216,12 @@ export class Stage {
     r.setRenderTarget(this.main);
     r.clear();
     r.render(this.scene, this.camera);
-    const [a, b, c, d] = this.half as [WebGLRenderTarget, WebGLRenderTarget, WebGLRenderTarget, WebGLRenderTarget];
+    const [a, b, c, d] = this.half as [
+      WebGLRenderTarget,
+      WebGLRenderTarget,
+      WebGLRenderTarget,
+      WebGLRenderTarget,
+    ];
     if (this.level.bloom) {
       this.pick.uniforms.uT!.value = this.main!.texture;
       this.pass(this.pick, a);

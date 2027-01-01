@@ -1,4 +1,16 @@
-import { DepthTexture, type Material, type Mesh, NearestFilter, type Object3D, OrthographicCamera, type Scene, UnsignedIntType, Vector3, WebGLRenderTarget, type WebGLRenderer } from 'three';
+import {
+  DepthTexture,
+  type Material,
+  type Mesh,
+  NearestFilter,
+  type Object3D,
+  OrthographicCamera,
+  type Scene,
+  UnsignedIntType,
+  Vector3,
+  WebGLRenderTarget,
+  type WebGLRenderer,
+} from 'three';
 import { env } from './env';
 
 /** Meshes say which material draws their shadow in `userData.shadow`. */
@@ -49,8 +61,13 @@ export class Shadows {
     const step = (radius * 2) / this.size;
     this.centre.copy(at).applyMatrix4(c.matrixWorldInverse);
     const world = new Vector3(0, 0, 0).applyMatrix4(c.matrixWorldInverse);
-    const [dx, dy] = [world.x - Math.round(world.x / step) * step, world.y - Math.round(world.y / step) * step];
-    c.position.add(new Vector3(dx, dy, 0).transformDirection(c.matrixWorld).multiplyScalar(Math.hypot(dx, dy)));
+    const [dx, dy] = [
+      world.x - Math.round(world.x / step) * step,
+      world.y - Math.round(world.y / step) * step,
+    ];
+    c.position.add(
+      new Vector3(dx, dy, 0).transformDirection(c.matrixWorld).multiplyScalar(Math.hypot(dx, dy)),
+    );
     c.updateMatrixWorld();
 
     const swapped: [Mesh, Material | Material[]][] = [];

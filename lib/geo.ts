@@ -25,4 +25,5 @@ export function metresBetween(a: readonly [number, number], b: readonly [number,
 export const WALK_FACTOR = 1.3;
 const WALK_METRES_A_MINUTE = 75;
 export const walkMetres = (straight: number) => Math.round((straight * WALK_FACTOR) / 10) * 10;
-export const walkMinutes = (metres: number) => Math.max(1, Math.round(metres / WALK_METRES_A_MINUTE));
+export const walkMinutes = (metres: number) =>
+  Math.max(1, Math.round(metres / WALK_METRES_A_MINUTE));

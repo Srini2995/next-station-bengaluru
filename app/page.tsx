@@ -15,7 +15,12 @@ const data = {
   url: absolute('/'),
   description: site.description,
   inLanguage: ['en-IN', 'kn'],
-  about: { '@type': 'City', name: 'Bengaluru', alternateName: ['ಬೆಂಗಳೂರು', 'Bangalore'], sameAs: 'https://www.wikidata.org/wiki/Q1355' },
+  about: {
+    '@type': 'City',
+    name: 'Bengaluru',
+    alternateName: ['ಬೆಂಗಳೂರು', 'Bangalore'],
+    sameAs: 'https://www.wikidata.org/wiki/Q1355',
+  },
 };
 
 export default function Home() {

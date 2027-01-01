@@ -1,7 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { cityTime, clockText } from '@/lib/clock';
 import { autoFare } from '@/lib/fares';
-import { departuresFrom, ease, fare, lines, patterns, serviceOn, stationBySlug, stations, trainsAt } from '@/lib/metro';
+import {
+  departuresFrom,
+  ease,
+  fare,
+  lines,
+  patterns,
+  serviceOn,
+  stationBySlug,
+  stations,
+  trainsAt,
+} from '@/lib/metro';
 import { metroRoute } from '@/lib/route';
 import { sunAt, sunTimes } from '@/lib/sun';
 

@@ -8,14 +8,26 @@ export function keep(s: Shot): Shot {
   const distance = clamp(s.distance, 45, 34_000);
   // From far away a flat angle would show the edge of the map.
   const least = clamp(4 + (distance - 2500) / 420, 4, 50);
-  return { x: clamp(s.x, -21_000, 23_000), z: clamp(s.z, -46_500, 21_500), up: clamp(s.up, 0, 60), distance, turn: s.turn, tilt: clamp(s.tilt, least, 88) };
+  return {
+    x: clamp(s.x, -21_000, 23_000),
+    z: clamp(s.z, -46_500, 21_500),
+    up: clamp(s.up, 0, 60),
+    distance,
+    turn: s.turn,
+    tilt: clamp(s.tilt, least, 88),
+  };
 }
 
 /**
  * Moves the camera like a map: drag to move, right-drag or two fingers to turn,
  * wheel or pinch to come closer. During a ride, dragging looks around instead.
  */
-export function attachControls(el: HTMLElement, city: City, onTap: (x: number, y: number) => void, onMove: () => void) {
+export function attachControls(
+  el: HTMLElement,
+  city: City,
+  onTap: (x: number, y: number) => void,
+  onMove: () => void,
+) {
   const fingers = new Map<number, { x: number; y: number }>();
   let moved = 0;
   let down = 0;
@@ -35,7 +47,11 @@ export function attachControls(el: HTMLElement, city: City, onTap: (x: number, y
     const a = (s.turn * Math.PI) / 180;
     const forward = (dy * perPixel) / Math.max(0.28, Math.sin((s.tilt * Math.PI) / 180));
     const side = -dx * perPixel;
-    set({ x: s.x + Math.cos(a) * side + Math.sin(a) * forward, z: s.z + Math.sin(a) * side - Math.cos(a) * forward, up: s.up * 0.94 });
+    set({
+      x: s.x + Math.cos(a) * side + Math.sin(a) * forward,
+      z: s.z + Math.sin(a) * side - Math.cos(a) * forward,
+      up: s.up * 0.94,
+    });
   };
   const turn = (dx: number, dy: number) => {
     const s = city.shot;
@@ -56,8 +72,14 @@ export function attachControls(el: HTMLElement, city: City, onTap: (x: number, y
     const real = to.distance / s.distance;
     const ground = px !== undefined && py !== undefined ? city.groundAt(px, py) : null;
     // Come closer to what is under the pointer.
-    const pull = ground && Math.hypot(ground.x - s.x, ground.z - s.z) < s.distance * 2.5 ? 1 - real : 0;
-    set({ distance: to.distance, tilt: to.tilt, x: s.x + (ground ? (ground.x - s.x) * pull : 0), z: s.z + (ground ? (ground.z - s.z) * pull : 0) });
+    const pull =
+      ground && Math.hypot(ground.x - s.x, ground.z - s.z) < s.distance * 2.5 ? 1 - real : 0;
+    set({
+      distance: to.distance,
+      tilt: to.tilt,
+      x: s.x + (ground ? (ground.x - s.x) * pull : 0),
+      z: s.z + (ground ? (ground.z - s.z) * pull : 0),
+    });
   };
 
   const at = (e: PointerEvent | WheelEvent | MouseEvent) => {
@@ -96,7 +118,8 @@ export function attachControls(el: HTMLElement, city: City, onTap: (x: number, y
       else {
         set({ turn: city.shot.turn - spin });
         // Two fingers moving up or down together tip the view.
-        if (Math.abs(dy) > Math.abs(dx) * 1.5 && Math.abs(gap(before) - gap(now)) < 2) set({ tilt: city.shot.tilt + dy * 0.3 });
+        if (Math.abs(dy) > Math.abs(dx) * 1.5 && Math.abs(gap(before) - gap(now)) < 2)
+          set({ tilt: city.shot.tilt + dy * 0.3 });
         else pan(dx, dy);
       }
     }
@@ -124,7 +147,10 @@ export function attachControls(el: HTMLElement, city: City, onTap: (x: number, y
     last = now;
     const has = (...k: string[]) => k.some((x) => held.has(x));
     const v = 620 * dt;
-    const [x, y] = [Number(has('ArrowRight', 'd')) - Number(has('ArrowLeft', 'a')), Number(has('ArrowDown', 's')) - Number(has('ArrowUp', 'w'))];
+    const [x, y] = [
+      Number(has('ArrowRight', 'd')) - Number(has('ArrowLeft', 'a')),
+      Number(has('ArrowDown', 's')) - Number(has('ArrowUp', 'w')),
+    ];
     if (x || y) {
       if (city.riding) turn(x * v * 0.5, y * v * 0.3);
       else pan(-x * v, -y * v);
@@ -138,7 +164,24 @@ export function attachControls(el: HTMLElement, city: City, onTap: (x: number, y
     if (held.size > 0) raf = requestAnimationFrame(step);
     else raf = 0;
   };
-  const KEYS = new Set(['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'w', 'a', 's', 'd', 'q', 'e', 'r', 'f', '-', '_', '=', '+']);
+  const KEYS = new Set([
+    'ArrowRight',
+    'ArrowLeft',
+    'ArrowUp',
+    'ArrowDown',
+    'w',
+    'a',
+    's',
+    'd',
+    'q',
+    'e',
+    'r',
+    'f',
+    '-',
+    '_',
+    '=',
+    '+',
+  ]);
   const onKey = (e: KeyboardEvent) => {
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if (e.type === 'keyup') {

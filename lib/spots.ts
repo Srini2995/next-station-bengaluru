@@ -14,7 +14,15 @@ export interface Target extends Spot {
   z: number;
 }
 
-const ofPlace = (p: Place): Target => ({ id: p.id, name: p.name, kn: p.kn, kind: 'place', note: p.since ?? '', at: p.at, ...toXZ(p.at[0], p.at[1]) });
+const ofPlace = (p: Place): Target => ({
+  id: p.id,
+  name: p.name,
+  kn: p.kn,
+  kind: 'place',
+  note: p.since ?? '',
+  at: p.at,
+  ...toXZ(p.at[0], p.at[1]),
+});
 const ofStation = (s: Station): Target => ({
   id: `m:${s.id}`,
   name: `${s.name} metro`,
@@ -66,7 +74,15 @@ export function search(query: string, limit = 8): Target[] {
   return words
     .map(({ t, text, kn }) => {
       const i = text.indexOf(q);
-      const score = kn.includes(query.trim()) ? 1 : i === 0 ? 4 : i > 0 && text[i - 1] === ' ' ? 3 : i > 0 && q.length > 2 ? 1 : 0;
+      const score = kn.includes(query.trim())
+        ? 1
+        : i === 0
+          ? 4
+          : i > 0 && text[i - 1] === ' '
+            ? 3
+            : i > 0 && q.length > 2
+              ? 1
+              : 0;
       return { t, score: score === 0 ? 0 : score + (t.kind === 'place' ? 0.5 : 0) };
     })
     .filter((x) => x.score > 0)

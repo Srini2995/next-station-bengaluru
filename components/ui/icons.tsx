@@ -1,5 +1,6 @@
 const paths = {
-  metro: 'M7 3h10a3 3 0 0 1 3 3v8.500a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM4 11h16M12 4v7M8 21l1.800-3M16 21l-1.800-3M8 14.300h.010M16 14.300h.010',
+  metro:
+    'M7 3h10a3 3 0 0 1 3 3v8.500a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM4 11h16M12 4v7M8 21l1.800-3M16 21l-1.800-3M8 14.300h.010M16 14.300h.010',
   bus: 'M5 4h14a2 2 0 0 1 2 2v10.500H3V6a2 2 0 0 1 2-2ZM3 11.500h18M6.500 19.500v-3M17.500 19.500v-3M7 14h.010M17 14h.010M9.500 4v7.500',
   car: 'M3 16.500v-4l2.200-5A2 2 0 0 1 7 6.300h10a2 2 0 0 1 1.800 1.200L21 12.500v4H3ZM4 12h16M6.500 19v-2.500M17.500 19v-2.500M7 14.400h.010M17 14.400h.010',
   auto: 'M4 15.500V9.500C4 6.500 6 5 9 5h6.500l4.500 6v4.500H4ZM4 10.500h16M13.500 5v10.500M8 18.500a1.500 1.500 0 1 0 0-.010M17 18.500a1.500 1.500 0 1 0 0-.010',
@@ -17,7 +18,17 @@ export type IconName = keyof typeof paths;
 
 export function Icon({ name, size = 24 }: { name: IconName; size?: number }) {
   return (
-    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.900" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.900"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d={paths[name]} />
     </svg>
   );

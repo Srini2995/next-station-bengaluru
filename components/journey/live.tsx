@@ -17,8 +17,12 @@ export function Live() {
   let note = '';
   if (t && trains.length === 0) {
     const service = serviceOn(t);
-    const first = Math.min(...patterns.flatMap((_, p) => startsOf(service, p).slice(0, 1)).filter((s) => s > t.seconds));
-    note = Number.isFinite(first) ? `The metro is asleep. First train at ${clockText(first)}.` : `The metro is asleep until about ${clockText(5 * 3600 + DAY)}.`;
+    const first = Math.min(
+      ...patterns.flatMap((_, p) => startsOf(service, p).slice(0, 1)).filter((s) => s > t.seconds),
+    );
+    note = Number.isFinite(first)
+      ? `The metro is asleep. First train at ${clockText(first)}.`
+      : `The metro is asleep until about ${clockText(5 * 3600 + DAY)}.`;
   }
   return (
     <div className="live" aria-live="off">
@@ -38,7 +42,9 @@ export function Live() {
           ))}
         </ul>
       )}
-      <p className="live-note">{note ? 'By the timetable.' : 'Metro trains out at this minute, by the timetable.'}</p>
+      <p className="live-note">
+        {note ? 'By the timetable.' : 'Metro trains out at this minute, by the timetable.'}
+      </p>
     </div>
   );
 }

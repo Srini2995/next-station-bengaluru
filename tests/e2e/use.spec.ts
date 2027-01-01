@@ -56,7 +56,10 @@ test('the menu works on a phone', async ({ page, isMobile }) => {
 });
 
 test('works without JavaScript', async ({ browser, baseURL }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false, ...(baseURL ? { baseURL } : {}) });
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    ...(baseURL ? { baseURL } : {}),
+  });
   const page = await context.newPage();
   await page.goto('/places/bull-temple');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Bull Temple');

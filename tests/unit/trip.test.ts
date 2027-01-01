@@ -35,7 +35,9 @@ describe('trips', () => {
     expect(first!).toBeLessThan(11.3 * 3600);
     expect(second!).toBeGreaterThan(first!);
     // 2:30 am
-    expect(nextTrain('purple', 'VDSA', 'WHTM', Date.UTC(2027, 0, 4, 21, 0))[0]!).toBeGreaterThan(4.5 * 3600);
+    expect(nextTrain('purple', 'VDSA', 'WHTM', Date.UTC(2027, 0, 4, 21, 0))[0]!).toBeGreaterThan(
+      4.5 * 3600,
+    );
   });
 
   it('writes distances and times the way people say them', () => {

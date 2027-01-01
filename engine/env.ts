@@ -93,13 +93,83 @@ interface Mood {
 
 /** What the light looks like at each height of the sun, in degrees. Colours are picked by eye from photos of the city. */
 const moods: readonly Mood[] = [
-  { at: -14, sun: '#8fa6d8', power: 0.16, sky: '#1b2b4a', bounce: '#1a1a24', haze: '#18233c', glow: '#1c2740', zenith: '#060b19', night: 1 },
-  { at: -6, sun: '#9a9fd0', power: 0.2, sky: '#33456e', bounce: '#2a2530', haze: '#6b5c80', glow: '#c27a72', zenith: '#16224a', night: 0.9 },
-  { at: -1, sun: '#ff9d6b', power: 0.5, sky: '#6d79a6', bounce: '#4b3d42', haze: '#e0a08c', glow: '#ffb070', zenith: '#3f4f8c', night: 0.5 },
-  { at: 4, sun: '#ffae66', power: 2.3, sky: '#8796bb', bounce: '#6b5646', haze: '#efc3a4', glow: '#ffcf8c', zenith: '#5378b4', night: 0.1 },
-  { at: 14, sun: '#ffd9a6', power: 2.65, sky: '#92abc8', bounce: '#77685a', haze: '#d3d9da', glow: '#fff0cf', zenith: '#3f7cc0', night: 0 },
-  { at: 40, sun: '#fff1da', power: 2.7, sky: '#94b2cf', bounce: '#7d7263', haze: '#c3d9e6', glow: '#fbf6e8', zenith: '#2f74c2', night: 0 },
-  { at: 90, sun: '#fff8ec', power: 2.75, sky: '#9ab8d2', bounce: '#82786a', haze: '#d6e4ea', glow: '#ffffff', zenith: '#3478c6', night: 0 },
+  {
+    at: -14,
+    sun: '#8fa6d8',
+    power: 0.16,
+    sky: '#1b2b4a',
+    bounce: '#1a1a24',
+    haze: '#18233c',
+    glow: '#1c2740',
+    zenith: '#060b19',
+    night: 1,
+  },
+  {
+    at: -6,
+    sun: '#9a9fd0',
+    power: 0.2,
+    sky: '#33456e',
+    bounce: '#2a2530',
+    haze: '#6b5c80',
+    glow: '#c27a72',
+    zenith: '#16224a',
+    night: 0.9,
+  },
+  {
+    at: -1,
+    sun: '#ff9d6b',
+    power: 0.5,
+    sky: '#6d79a6',
+    bounce: '#4b3d42',
+    haze: '#e0a08c',
+    glow: '#ffb070',
+    zenith: '#3f4f8c',
+    night: 0.5,
+  },
+  {
+    at: 4,
+    sun: '#ffae66',
+    power: 2.3,
+    sky: '#8796bb',
+    bounce: '#6b5646',
+    haze: '#efc3a4',
+    glow: '#ffcf8c',
+    zenith: '#5378b4',
+    night: 0.1,
+  },
+  {
+    at: 14,
+    sun: '#ffd9a6',
+    power: 2.65,
+    sky: '#92abc8',
+    bounce: '#77685a',
+    haze: '#d3d9da',
+    glow: '#fff0cf',
+    zenith: '#3f7cc0',
+    night: 0,
+  },
+  {
+    at: 40,
+    sun: '#fff1da',
+    power: 2.7,
+    sky: '#94b2cf',
+    bounce: '#7d7263',
+    haze: '#c3d9e6',
+    glow: '#fbf6e8',
+    zenith: '#2f74c2',
+    night: 0,
+  },
+  {
+    at: 90,
+    sun: '#fff8ec',
+    power: 2.75,
+    sky: '#9ab8d2',
+    bounce: '#82786a',
+    haze: '#d6e4ea',
+    glow: '#ffffff',
+    zenith: '#3478c6',
+    night: 0,
+  },
 ];
 
 const a = new Color();
@@ -107,10 +177,14 @@ const b = new Color();
 
 /** Sets the light for a position of the sun. At night the key light is a high, dim moon. */
 export function setSun(sun: SunPosition, hour: number, month: number) {
-  const i = Math.max(1, moods.findIndex((m) => m.at >= sun.altitude));
+  const i = Math.max(
+    1,
+    moods.findIndex((m) => m.at >= sun.altitude),
+  );
   const [p, q] = [moods[i - 1]!, moods[i]!];
   const t = Math.min(1, Math.max(0, (sun.altitude - p.at) / (q.at - p.at)));
-  const mix = (to: Color, from: string, next: string, k = 1) => to.copy(a.set(from)).lerp(b.set(next), t).multiplyScalar(k);
+  const mix = (to: Color, from: string, next: string, k = 1) =>
+    to.copy(a.set(from)).lerp(b.set(next), t).multiplyScalar(k);
   mix(env.uSunCol.value, p.sun, q.sun, p.power + (q.power - p.power) * t);
   mix(env.uSky.value, p.sky, q.sky, 0.78);
   mix(env.uBounce.value, p.bounce, q.bounce, 0.62);

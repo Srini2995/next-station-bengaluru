@@ -11,7 +11,16 @@ import type { Ride, View } from '@/engine/city';
 import type { Shot } from '@/engine/shot';
 import { atSeconds, cityTime, clockText } from '@/lib/clock';
 import { metresBetween, walkMetres, walkMinutes } from '@/lib/geo';
-import { lineById, slugOf, stationById, stationIndex, stations, trainsAt, patterns, type LineId } from '@/lib/metro';
+import {
+  lineById,
+  slugOf,
+  stationById,
+  stationIndex,
+  stations,
+  trainsAt,
+  patterns,
+  type LineId,
+} from '@/lib/metro';
 import type { Leg } from '@/lib/route';
 import { placeById, targetById, targets, type Target } from '@/lib/spots';
 import { sunTimes } from '@/lib/sun';
@@ -29,7 +38,11 @@ const labels: Label[] = targets.map((t) => {
     id: t.id,
     x: t.x,
     z: t.z,
-    up: station ? (station.level === 'elevated' ? 22 : 5) : Math.max(14, Math.min(60, (place?.view?.up ?? 5) * 2.6)),
+    up: station
+      ? station.level === 'elevated'
+        ? 22
+        : 5
+      : Math.max(14, Math.min(60, (place?.view?.up ?? 5) * 2.6)),
     name: station ? station.name : t.name,
     kn: t.kn,
     kind: t.kind,
@@ -39,12 +52,38 @@ const labels: Label[] = targets.map((t) => {
   };
 });
 
-const favourites = ['lalbagh', 'vidhana-soudha', 'kr-market', 'bangalore-palace', 'bull-temple', 'halasuru-lake', 'nandi-hills', 'airport'].map((id) => targetById.get(id)!);
+const favourites = [
+  'lalbagh',
+  'vidhana-soudha',
+  'kr-market',
+  'bangalore-palace',
+  'bull-temple',
+  'halasuru-lake',
+  'nandi-hills',
+  'airport',
+].map((id) => targetById.get(id)!);
 /** Where a car, auto or walk goes when nobody has said where. */
-const surprises = ['bull-temple', 'halasuru-lake', 'bangalore-palace', 'tipu-palace', 'st-marys-basilica', 'sankey-tank', 'iskcon-temple', 'lalbagh', 'ub-city', 'kr-market', 'someshwara-temple', 'chinnaswamy-stadium', 'iisc'];
+const surprises = [
+  'bull-temple',
+  'halasuru-lake',
+  'bangalore-palace',
+  'tipu-palace',
+  'st-marys-basilica',
+  'sankey-tank',
+  'iskcon-temple',
+  'lalbagh',
+  'ub-city',
+  'kr-market',
+  'someshwara-temple',
+  'chinnaswamy-stadium',
+  'iisc',
+];
 const START: Shot = { x: 260, z: 760, up: 0, distance: 3400, turn: -24, tilt: 31 };
 
-const shotOf = (t: Target, tall: boolean) => (t.station ? stationShot(stationById.get(t.station)!, tall) : placeShot(placeById.get(t.id)!, tall));
+const shotOf = (t: Target, tall: boolean) =>
+  t.station
+    ? stationShot(stationById.get(t.station)!, tall)
+    : placeShot(placeById.get(t.id)!, tall);
 
 /** A metro trip that is being ridden, change by change. */
 interface Trail {
@@ -120,13 +159,22 @@ export function Explore() {
     const city = world.city;
     const start = a ?? here();
     const road = city ? city.roads.drive(start, b) : null;
-    setTrip(planTrip({ name: start.name, at: start.at, ...(start.station ? { station: start.station } : {}) }, { name: b.name, at: b.at, ...(b.station ? { station: b.station } : {}) }, now(), road?.metres));
+    setTrip(
+      planTrip(
+        { name: start.name, at: start.at, ...(start.station ? { station: start.station } : {}) },
+        { name: b.name, at: b.at, ...(b.station ? { station: b.station } : {}) },
+        now(),
+        road?.metres,
+      ),
+    );
   };
 
   /** The place in the middle of the picture. */
   const here = (): Target => {
     const s = world.city?.shot ?? START;
-    const near = targets.reduce((best, t) => (Math.hypot(t.x - s.x, t.z - s.z) < Math.hypot(best.x - s.x, best.z - s.z) ? t : best));
+    const near = targets.reduce((best, t) =>
+      Math.hypot(t.x - s.x, t.z - s.z) < Math.hypot(best.x - s.x, best.z - s.z) ? t : best,
+    );
     return near;
   };
 
@@ -138,7 +186,8 @@ export function Explore() {
     const leaves = nextTrain(leg.line, a, b, ms + (i === 0 ? 0 : 150_000))[0];
     if (leaves === undefined) return say('The last train has left for today.');
     const moment = atSeconds(ms, leaves) - 9000;
-    const train = trainFor(leg.line, a, b, moment + 1000) ?? trainFor(leg.line, a, b, moment + 9500);
+    const train =
+      trainFor(leg.line, a, b, moment + 1000) ?? trainFor(leg.line, a, b, moment + 9500);
     if (!train) return say('That train is not on the timetable any more. Try again in a minute.');
     trail.current = { legs, i, to: dest };
     aim(dest);
@@ -146,7 +195,9 @@ export function Explore() {
     setClock({ seconds: cityTime(moment).seconds, live: Math.abs(moment - Date.now()) < 90_000 });
     city.board(train.key);
     setView('beside');
-    say(`${lineById.get(leg.line)!.name} from ${stationById.get(a)!.name}. The clock is set to ${clockText(leaves)}, when the train leaves.`);
+    say(
+      `${lineById.get(leg.line)!.name} from ${stationById.get(a)!.name}. The clock is set to ${clockText(leaves)}, when the train leaves.`,
+    );
   };
 
   const go = (way: Way, a: Target, b: Target) => {
@@ -164,25 +215,38 @@ export function Explore() {
     const road = city.go(way, a, b);
     if (!road) return say('No road connects these two on the map.');
     setView(city.view);
-    say(`${way === 'walk' ? 'Walking' : way === 'car' ? 'Driving' : 'By auto'} to ${b.name}, ${kmText(road.metres)}.`);
+    say(
+      `${way === 'walk' ? 'Walking' : way === 'car' ? 'Driving' : 'By auto'} to ${b.name}, ${kmText(road.metres)}.`,
+    );
   };
 
   const hop = async (mode: 'metro' | 'bus' | 'car' | 'auto' | 'walk', line?: LineId) => {
     const city = world.city;
     if (!city) return;
     const s = city.shot;
+    setHint(false);
     trail.current = null;
     aim(null);
     if (mode === 'metro') {
       const train = city.nearestTrain(s.x, s.z, line);
-      if (!train) return say('No trains are running now. Move the clock to a time between 5 am and 11 pm.');
+      if (!train)
+        return say('No trains are running now. Move the clock to a time between 5 am and 11 pm.');
       city.board(train.key);
     } else if (mode === 'bus') {
       say('Looking for a bus nearby.');
-      if (!(await city.boardBus(s.x, s.z))) return say('No buses are out at this hour. Move the clock.');
+      if (!(await city.boardBus(s.x, s.z)))
+        return say('No buses are out at this hour. Move the clock.');
     } else {
       const start = here();
-      const options = surprises.map((id) => targetById.get(id)!).filter((t) => t.id !== picked?.id && t.id !== start.id && Math.hypot(t.x - s.x, t.z - s.z) < (mode === 'walk' ? 2600 : 9000) && Math.hypot(t.x - s.x, t.z - s.z) > 700);
+      const options = surprises
+        .map((id) => targetById.get(id)!)
+        .filter(
+          (t) =>
+            t.id !== picked?.id &&
+            t.id !== start.id &&
+            Math.hypot(t.x - s.x, t.z - s.z) < (mode === 'walk' ? 2600 : 9000) &&
+            Math.hypot(t.x - s.x, t.z - s.z) > 700,
+        );
       const end = options[Math.floor(Math.random() * options.length)] ?? targetById.get('lalbagh')!;
       go(mode, { ...start, x: s.x, z: s.z }, end);
       return;
@@ -226,7 +290,8 @@ export function Explore() {
     else city.fly({ ...START, distance: tall() ? 4200 : START.distance });
     if (params.has('pictures')) void import('./pictures').then((m) => m.expose(city));
     const mode = params.get('ride');
-    if (mode === 'bus' || mode === 'metro') setTimeout(() => void hop(mode, (params.get('line') as LineId | null) ?? undefined), 900);
+    if (mode === 'bus' || mode === 'metro')
+      setTimeout(() => void hop(mode, (params.get('line') as LineId | null) ?? undefined), 900);
 
     const made = attachControls(
       pad.current,
@@ -268,7 +333,10 @@ export function Explore() {
     if (t - beat.current.at < 250) return;
     beat.current.at = t;
     setRide(s.ride);
-    setClock({ seconds: s.time.seconds, live: city.rate === 1 && Math.abs(s.ms - Date.now()) < 90_000 });
+    setClock({
+      seconds: s.time.seconds,
+      live: city.rate === 1 && Math.abs(s.ms - Date.now()) < 90_000,
+    });
     if (city.view !== view && s.ride) setView(city.view);
     const r = s.ride;
     const way = trail.current;
@@ -293,22 +361,46 @@ export function Explore() {
   const station = picked?.station ? stationById.get(picked.station) : undefined;
   const nearest = useMemo(() => {
     if (!place) return null;
-    const list = stations.map((s) => ({ s, m: walkMetres(metresBetween(place.at, [s.lat, s.lon])) })).toSorted((a, b) => a.m - b.m);
+    const list = stations
+      .map((s) => ({ s, m: walkMetres(metresBetween(place.at, [s.lat, s.lon])) }))
+      .toSorted((a, b) => a.m - b.m);
     return list[0]!;
   }, [place]);
-  const shown = ride && view !== 'beside' ? labels.filter((l) => l.kind === 'place').map((l) => ({ ...l, within: 1100 })) : ride ? labels.map((l) => ({ ...l, within: l.kind === 'place' ? 1500 : 700 })) : labels;
+  const shown =
+    ride && view !== 'beside'
+      ? labels.filter((l) => l.kind === 'place').map((l) => ({ ...l, within: 1100 }))
+      : ride
+        ? labels.map((l) => ({ ...l, within: l.kind === 'place' ? 1500 : 700 }))
+        : labels;
 
   return (
     <div className="ex" data-riding={ride ? '' : undefined} data-view={ride ? view : undefined}>
-      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the map itself takes the arrow keys */}
-      <div ref={pad} className="ex-pad" tabIndex={0} role="application" aria-label="Map of Bengaluru in 3D. Arrow keys move, plus and minus change the height, Q and E turn. Everything on it can also be found with the search box." />
-      {status === 'ready' ? <Labels items={shown} picked={picked?.id ?? null} onPick={(id) => showPlace(targetById.get(id)!)} /> : null}
+      <div
+        ref={pad}
+        className="ex-pad"
+        tabIndex={0}
+        role="application"
+        aria-label="Map of Bengaluru in 3D. Arrow keys move, plus and minus change the height, Q and E turn. Everything on it can also be found with the search box."
+      />
+      {status === 'ready' ? (
+        <Labels
+          items={shown}
+          picked={picked?.id ?? null}
+          onPick={(id) => showPlace(targetById.get(id)!)}
+        />
+      ) : null}
       {ride && view === 'window' ? <div className="pane" aria-hidden="true" /> : null}
 
       {status === 'ready' ? null : <Waiting status={status} />}
 
       <div className="ex-side">
-        <Finder big label="Find a place or a station" placeholder="Find a place or a station" onPick={showPlace} suggestions={favourites} />
+        <Finder
+          big
+          label="Find a place or a station"
+          placeholder="Find a place or a station"
+          onPick={showPlace}
+          suggestions={favourites}
+        />
 
         {ride ? (
           <RidePanel
@@ -347,7 +439,13 @@ export function Explore() {
         {picked && !planning && !ride ? (
           <section className="card" aria-label={picked.name}>
             <Close onClick={() => setPicked(null)} />
-            <Board as="h2" size="s" kn={picked.kn} name={station ? station.name : picked.name} colour={station ? lineById.get(station.lines[0]!)!.color : undefined} />
+            <Board
+              as="h2"
+              size="s"
+              kn={picked.kn}
+              name={station ? station.name : picked.name}
+              colour={station ? lineById.get(station.lines[0]!)!.color : undefined}
+            />
             {place ? (
               <>
                 {place.photo ? <Photo id={place.id} alt={place.name} sizes="22rem" /> : null}
@@ -372,14 +470,34 @@ export function Explore() {
             ) : null}
             {station ? (
               <p>
-                {station.lines.map((l) => lineById.get(l)!.name).join(' and ')}. {station.level === 'underground' ? 'Under the ground.' : station.level === 'elevated' ? 'Above the road.' : 'At street level.'}
+                {station.lines.map((l) => lineById.get(l)!.name).join(' and ')}.{' '}
+                {station.level === 'underground'
+                  ? 'Under the ground.'
+                  : station.level === 'elevated'
+                    ? 'Above the road.'
+                    : 'At street level.'}
               </p>
             ) : null}
             <p className="card-do">
-              <button type="button" className="button" onClick={() => plan(from && from.id !== picked.id ? from : targetById.get(picked.id === 'm:KGWA' ? 'vidhana-soudha' : 'm:KGWA')!, picked)}>
+              <button
+                type="button"
+                className="button"
+                onClick={() =>
+                  plan(
+                    from && from.id !== picked.id
+                      ? from
+                      : targetById.get(picked.id === 'm:KGWA' ? 'vidhana-soudha' : 'm:KGWA')!,
+                    picked,
+                  )
+                }
+              >
                 Get there
               </button>
-              <Link href={(station ? `/metro/${slugOf(station)}` : `/places/${picked.id}`) as Route}>{station ? 'Trains and exits' : 'Read its story'}</Link>
+              <Link
+                href={(station ? `/metro/${slugOf(station)}` : `/places/${picked.id}`) as Route}
+              >
+                {station ? 'Trains and exits' : 'Read its story'}
+              </Link>
             </p>
           </section>
         ) : null}
@@ -398,10 +516,21 @@ export function Explore() {
         <button type="button" onClick={() => tools.current?.turn(120, 0)} aria-label="Turn right">
           <Icon name="right" />
         </button>
-        <button type="button" onClick={() => tools.current?.turn(0, world.city && world.city.shot.tilt > 50 ? -170 : 130)} aria-label="Tip the view">
+        <button
+          type="button"
+          onClick={() =>
+            tools.current?.turn(0, world.city && world.city.shot.tilt > 50 ? -170 : 130)
+          }
+          aria-label="Tip the view"
+        >
           <Icon name="tilt" />
         </button>
-        <button type="button" onClick={() => fly({ ...world.city!.shot, turn: 0 })} aria-label="Face north" disabled={status !== 'ready'}>
+        <button
+          type="button"
+          onClick={() => fly({ ...world.city!.shot, turn: 0 })}
+          aria-label="Face north"
+          disabled={status !== 'ready'}
+        >
           <span ref={needle} className="needle">
             N
           </span>
@@ -419,7 +548,13 @@ export function Explore() {
               ['walk', 'Walk'],
             ] as const
           ).map(([mode, name]) => (
-            <button key={mode} type="button" disabled={status !== 'ready'} aria-pressed={ride?.kind === mode} onClick={() => void hop(mode)}>
+            <button
+              key={mode}
+              type="button"
+              disabled={status !== 'ready'}
+              aria-pressed={ride?.kind === mode}
+              onClick={() => void hop(mode)}
+            >
               <Icon name={mode} />
               <span>{name}</span>
             </button>
@@ -448,7 +583,12 @@ export function Explore() {
             aria-valuetext={clock ? clockText(clock.seconds) : undefined}
             disabled={status !== 'ready'}
             value={clock ? Math.floor(clock.seconds / 60) : 720}
-            style={{ '--rise': `${(sun.rise / 864).toFixed(1)}%`, '--set': `${(sun.set / 864).toFixed(1)}%` } as React.CSSProperties}
+            style={
+              {
+                '--rise': `${(sun.rise / 864).toFixed(1)}%`,
+                '--set': `${(sun.set / 864).toFixed(1)}%`,
+              } as React.CSSProperties
+            }
             onChange={(e) => world.city?.setTime(Number(e.target.value) * 60)}
           />
           <div role="group" aria-label="Speed of time" className="seg">
@@ -471,7 +611,12 @@ export function Explore() {
         </div>
       </div>
 
-      {hint && status === 'ready' && !picked && !ride && !planning ? <p className="ex-hint">Drag to move, scroll or pinch to come closer, right-drag or two fingers to turn. Tap a train to get on.</p> : null}
+      {hint && status === 'ready' && !picked && !ride && !planning ? (
+        <p className="ex-hint">
+          Drag to move, scroll or pinch to come closer, right-drag or two fingers to turn. Tap a
+          train to get on.
+        </p>
+      ) : null}
       <p className="hush" role="status">
         {said}
       </p>
@@ -491,7 +636,8 @@ function Waiting({ status }: { status: 'waiting' | 'loading' | 'off' }) {
     <div className="wait" role="status">
       {status === 'off' ? (
         <p>
-          This browser can’t draw the city in 3D. Search and trip planning still work, and every place has <Link href={'/places' as Route}>its own page</Link>.
+          This browser can’t draw the city in 3D. Search and trip planning still work, and every
+          place has <Link href={'/places' as Route}>its own page</Link>.
         </p>
       ) : status === 'loading' || asked ? (
         <p>Building the city, 845,000 buildings and 26,000 stretches of road.</p>

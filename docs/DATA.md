@@ -1,13 +1,13 @@
 # Data
 
-| What                          | From                                                                | Licence | Date                                  |
-| ----------------------------- | ------------------------------------------------------------------- | ------- | ------------------------------------- |
-| Buildings, roads, water, parks | OpenStreetMap                                                      | ODbL    | 31 December 2026                      |
-| Metro lines and timetable     | [Vonter/bmrcl-gtfs](https://github.com/Vonter/bmrcl-gtfs)           | ODbL    | 5 December 2026                       |
-| Bus routes and timetable      | [Vonter/bmtc-gtfs](https://github.com/Vonter/bmtc-gtfs)             | ODbL    | 4 December 2026                       |
-| Heights                       | [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), SRTM | open    | 2000, in 90 m steps                   |
-| Photos                        | Wikimedia Commons                                                   | various | see `content/photos.json`             |
-| Facts about places            | Wikipedia, Karnataka Tourism and official pages                     | our own words | the source is named on each page |
+| What                           | From                                                                | Licence       | Date                             |
+| ------------------------------ | ------------------------------------------------------------------- | ------------- | -------------------------------- |
+| Buildings, roads, water, parks | OpenStreetMap                                                       | ODbL          | 31 December 2026                 |
+| Metro lines and timetable      | [Vonter/bmrcl-gtfs](https://github.com/Vonter/bmrcl-gtfs)           | ODbL          | 5 December 2026                  |
+| Bus routes and timetable       | [Vonter/bmtc-gtfs](https://github.com/Vonter/bmtc-gtfs)             | ODbL          | 4 December 2026                  |
+| Heights                        | [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), SRTM | open          | 2000, in 90 m steps              |
+| Photos                         | Wikimedia Commons                                                   | various       | see `content/photos.json`        |
+| Facts about places             | Wikipedia, Karnataka Tourism and official pages                     | our own words | the source is named on each page |
 
 ## Rebuilding it
 

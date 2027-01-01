@@ -1,811 +1,582 @@
 {
- "vidhana-soudha": {
-  "by": "DeepanjanGhosh",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Vidhana_Soudha_LE.jpg",
-  "w": 1920,
-  "h": 1280,
-  "colour": "#3c3027",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "bangalore-palace": {
-  "by": "YathinKumar11",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Bangalore_Palace_in_2021.jpg",
-  "w": 1920,
-  "h": 1297,
-  "colour": "#918781",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "tipu-palace": {
-  "by": "Shrishailctalukar",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Tippu_Sultan%27s_Summer_palace.jpg",
-  "w": 1920,
-  "h": 1080,
-  "colour": "#898a72",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "bangalore-fort": {
-  "by": "Indrajit Roy",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Bangalore_Fort_1.jpg",
-  "w": 1920,
-  "h": 1272,
-  "colour": "#6e7470",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "kempegowda-tower": {
-  "by": "Yercaud-elango",
-  "licence": "CC BY 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Kempegowda_Tower-2-botanical_garden-lalbagh-bengaluru-India.jpg",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#7b899a",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "high-court": {
-  "by": "Muhammad Mahdi Karim/ Augustus Binu",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:High_Court_of_Karnataka,_Bangalore_MMK.jpg",
-  "w": 1920,
-  "h": 811,
-  "colour": "#a7755e",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "st-marys-basilica": {
-  "by": "Photopank",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:St._Mary%27s_Basilica_in_Bangalore.jpg",
-  "w": 1920,
-  "h": 2880,
-  "colour": "#7c8c97",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "kr-market": {
-  "by": "Advay m",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Flower_Vendors_at_the_City_Market.jpg",
-  "w": 1920,
-  "h": 1357,
-  "colour": "#634a26",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "government-museum": {
-  "by": "PP Yoonus",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Government_Museum_Banglore_305.jpg",
-  "w": 1600,
-  "h": 1200,
-  "colour": "#988a69",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "bull-temple": {
-  "by": "Sankalp Varshney",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Bull_Temple.JPG",
-  "w": 1920,
-  "h": 2560,
-  "colour": "#91827d",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "gavi-gangadhareshwara": {
-  "by": "Pavithrah",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:GGTemple1.jpg",
-  "w": 1024,
-  "h": 768,
-  "colour": "#858584",
-  "sizes": [
-   480,
-   960
-  ]
- },
- "someshwara-temple": {
-  "by": "Vineeta190",
-  "licence": "CC0",
-  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Someshwara1.jpg",
-  "w": 1179,
-  "h": 1562,
-  "colour": "#758498",
-  "sizes": [
-   480,
-   960
-  ]
- },
- "iskcon-temple": {
-  "by": "Svpdasa",
-  "licence": "CC BY 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:ISKCON_Bangalore_Temple.jpg",
-  "w": 1920,
-  "h": 1327,
-  "colour": "#232020",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "kadu-malleshwara": {
-  "by": "Mythic Society Inscriptions 3D Scanning Project",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Kadu_Malleshwara_Temple.jpg",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#645b58",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "begur-temple": {
-  "by": "Dineshkannambadi",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Naganatheshvara_Temple_(9th_century)_at_Begur,_Bengaluru.JPG",
-  "w": 1920,
-  "h": 1280,
-  "colour": "#9d8e7d",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "cubbon-park": {
-  "by": "Gausanchennai",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Pathwayags001.jpg",
-  "w": 1920,
-  "h": 1078,
-  "colour": "#6c7b6b",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "lalbagh": {
-  "by": "Kprateek88",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:Glass_house_in_Lalbagh,_Bangalore.JPG",
-  "w": 1600,
-  "h": 1200,
-  "colour": "#aaa89e",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "lalbagh-rock": {
-  "by": "Yercaud-elango",
-  "licence": "CC BY 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Lalbagh_Rock-2-botanical_garden-lalbagh-bengaluru-India.jpg",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#8a8e91",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "bannerghatta": {
-  "by": "Unni.hariharan",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Bengal_Tiger_at_Bannerghatta_National_Park_(Bannerghatta_Biological_Park).jpg",
-  "w": 1920,
-  "h": 1229,
-  "colour": "#4e361a",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "halasuru-lake": {
-  "by": "Harvinder Chandigarh",
-  "licence": "CC BY 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Ulsoor_Lake_,_Bangalore_02.jpg",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#849195",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "hebbal-lake": {
-  "by": "कोल्हापुरी",
-  "licence": "CC BY 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:HebbalLake1.jpg",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#62787b",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "sankey-tank": {
-  "by": "Ramakrishna Reddy y",
-  "licence": "CC BY-SA 2.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Sankey_Tank.jpg",
-  "w": 1920,
-  "h": 1280,
-  "colour": "#bab9b3",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "jakkur-lake": {
-  "by": "Gpkp",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Jakkur_lake,_Bangalore_(2025)_01.jpg",
-  "w": 1920,
-  "h": 1446,
-  "colour": "#6b6a61",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "visvesvaraya-museum": {
-  "by": "Gpkp",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Visvesvaraya_Industrial_and_Technological_Museum,_Bangalore_(2025)_02.jpg",
-  "w": 1920,
-  "h": 1446,
-  "colour": "#777976",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "map-museum": {
-  "by": "Gpkp",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Museum_of_Art_and_Photography,_Bangalore_(2025)_109.jpg",
-  "w": 1920,
-  "h": 1446,
-  "colour": "#707269",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "chitrakala-parishath": {
-  "by": "Rajesh_dangi (talk) (Uploads)",
-  "licence": "CC BY 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Citrakala_Parishat.jpg",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#685c51",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "hal-museum": {
-  "by": "Rameshng",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:HAL_heritage_centre_and_aerospace_museum_bangalore_7641.JPG",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#484a38",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "planetarium": {
-  "by": "Gpkp",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Jawaharlal_Nehru_Planetarium,_Bangalore_02.jpg",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#6f6869",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "science-gallery": {
-  "by": "Gpkp",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Science_Gallery_Bengaluru_(2025)_04.jpg",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#83878b",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "ngma": {
-  "by": "Rameshng",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:National_Gallery_of_Modern_Art_-_NGMA_-_Bangalore_6643.JPG",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#61605b",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "mg-road": {
-  "by": "Gpkp",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:MG_Road,_Bangalore_(2025).jpg",
-  "w": 1920,
-  "h": 1475,
-  "colour": "#7f7d7c",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "church-street": {
-  "by": "T. R. Shankar Raman",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Bangalore_Church_street_trees_1.jpg",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#687562",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "commercial-street": {
-  "by": "oatsy40",
-  "licence": "CC BY 2.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Commercial_Street_-_Bangalore_(24047126747).jpg",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#6d7c8d",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "gandhi-bazaar": {
-  "by": "LittleT889",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Gandhi_Bazaar_Circle.jpg",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#5e5c5d",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "mtr": {
-  "by": "Gpkp",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Mavalli_Tiffin_Room_(6),_Lalbagh_Road,_Bengaluru.jpg",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#6b6367",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "vidyarthi-bhavan": {
-  "by": "User:Sarvagnya",
-  "licence": "CC BY 2.5",
-  "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
-  "page": "https://commons.wikimedia.org/wiki/File:VidyarthiBhavanEntrance.jpg",
-  "w": 1600,
-  "h": 1200,
-  "colour": "#a0a1a1",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "koshys": {
-  "by": "Atr hugo",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Koshys.jpg",
-  "w": 1920,
-  "h": 1434,
-  "colour": "#73695f",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "chinnaswamy-stadium": {
-  "by": "Aniket Suryavanshi from Solapur, India",
-  "licence": "CC BY 2.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Chinnaswamy_Stadium.jpg",
-  "w": 1920,
-  "h": 1038,
-  "colour": "#6e7264",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "ub-city": {
-  "by": "Gpkp",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:UB_City_towers,_Bangalore_(2025).jpg",
-  "w": 1920,
-  "h": 1446,
-  "colour": "#787876",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "ranga-shankara": {
-  "by": "Gpkp",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Ranga_Shankara,_Bangalore_(2024)_07.jpg",
-  "w": 1920,
-  "h": 1446,
-  "colour": "#76756e",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "iisc": {
-  "by": "Sayantan Mondal",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Main_Building,_Indian_Institute_of_Science,_Bangalore,_Karnataka,_India_(2017).jpg",
-  "w": 1920,
-  "h": 1280,
-  "colour": "#495862",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "electronic-city": {
-  "by": "Ashwin Kumar from Bangalore, India",
-  "licence": "CC BY-SA 2.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Infosys_(4911287704).jpg",
-  "w": 1920,
-  "h": 1082,
-  "colour": "#7c8681",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "itpl": {
-  "by": "PageImp",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:ITPL-Whitefield-Bangalore1.jpg",
-  "w": 1920,
-  "h": 1402,
-  "colour": "#576265",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "nandi-hills": {
-  "by": "Sudheer Battula",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Nandi_Hills_Sunrise_View.jpg",
-  "w": 1920,
-  "h": 1280,
-  "colour": "#7a5232",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "airport": {
-  "by": "Sameer2905",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Terminal_2_Departure_of_Kempegowda_International_Airport.jpg",
-  "w": 1920,
-  "h": 1080,
-  "colour": "#838e9a",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "wonderla": {
-  "by": "Nikhil B",
-  "licence": "CC BY 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Wonderla_entrance_bangalore_26122014.jpg",
-  "w": 1920,
-  "h": 1114,
-  "colour": "#879bbf",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "big-banyan": {
-  "by": "T. R. Shankar Raman",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Dodda_Alada_Mara_banyan_8.jpg",
-  "w": 1920,
-  "h": 673,
-  "colour": "#8e8c80",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "nrityagram": {
-  "by": "Tim Schapker",
-  "licence": "CC BY 2.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Entrance_to_the_Nrityagram_Dance_Community.jpg",
-  "w": 1800,
-  "h": 1200,
-  "colour": "#666b56",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "bhoga-nandeeshwara": {
-  "by": "Bikashrd",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Bhoga_Nandeeshwara_Temple_-_North_Side_View.jpg",
-  "w": 1920,
-  "h": 1278,
-  "colour": "#56646a",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "world-trade-center": {
-  "by": "Gpkp",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:World_Trade_Center,_Bangalore_(2025)_27.jpg",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#778288",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "freedom-park": {
-  "by": "Diham",
-  "licence": "CC BY 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Freedom_Park_Entrance.jpeg",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#738fa0",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "russell-market": {
-  "by": "User:prashanthns",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Russel_market,_Bangalore.jpeg",
-  "w": 1536,
-  "h": 2048,
-  "colour": "#766156",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "central-library": {
-  "by": "Yercaud-elango",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:State_Central_Library-2-cubbon_park-bangalore-India.jpg",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#7d7062",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "vv-puram": {
-  "by": "Basavaraj M",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Dosa_-_Food_Street_VV_Puram_Bengaluru_-_Karnataka_-_022.jpg",
-  "w": 1920,
-  "h": 1280,
-  "colour": "#534546",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "turahalli-forest": {
-  "by": "Shashank Bhagat",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Thurahalli,_Bengaluru,_Karnataka_560062,_India_-_panoramio_(2).jpg",
-  "w": 1024,
-  "h": 683,
-  "colour": "#97918d",
-  "sizes": [
-   480,
-   960
-  ]
- },
- "indiranagar": {
-  "by": "Indiranagar Seller",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Indiranagar_Shopping_Hundred_Feet_Road,_Indiranagar_Bangalore_by_night.JPG",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#34231c",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "city-railway-station": {
-  "by": "Kamer9408",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:KSRBengaluruEntrance.jpg",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#8c898a",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- },
- "town-hall": {
-  "by": "Harvinder Chandigarh",
-  "licence": "CC BY 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Sir_Puttanna_Chetty_Town_Hall_,_Bangalore,_India.jpg",
-  "w": 1920,
-  "h": 1440,
-  "colour": "#969a99",
-  "sizes": [
-   480,
-   960,
-   1600
-  ]
- }
+  "vidhana-soudha": {
+    "by": "DeepanjanGhosh",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vidhana_Soudha_LE.jpg",
+    "w": 1920,
+    "h": 1280,
+    "colour": "#3c3027",
+    "sizes": [480, 960, 1600]
+  },
+  "bangalore-palace": {
+    "by": "YathinKumar11",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bangalore_Palace_in_2021.jpg",
+    "w": 1920,
+    "h": 1297,
+    "colour": "#918781",
+    "sizes": [480, 960, 1600]
+  },
+  "tipu-palace": {
+    "by": "Shrishailctalukar",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tippu_Sultan%27s_Summer_palace.jpg",
+    "w": 1920,
+    "h": 1080,
+    "colour": "#898a72",
+    "sizes": [480, 960, 1600]
+  },
+  "bangalore-fort": {
+    "by": "Indrajit Roy",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bangalore_Fort_1.jpg",
+    "w": 1920,
+    "h": 1272,
+    "colour": "#6e7470",
+    "sizes": [480, 960, 1600]
+  },
+  "kempegowda-tower": {
+    "by": "Yercaud-elango",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kempegowda_Tower-2-botanical_garden-lalbagh-bengaluru-India.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#7b899a",
+    "sizes": [480, 960, 1600]
+  },
+  "high-court": {
+    "by": "Muhammad Mahdi Karim/ Augustus Binu",
+    "licence": "GFDL 1.2",
+    "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+    "page": "https://commons.wikimedia.org/wiki/File:High_Court_of_Karnataka,_Bangalore_MMK.jpg",
+    "w": 1920,
+    "h": 811,
+    "colour": "#a7755e",
+    "sizes": [480, 960, 1600]
+  },
+  "st-marys-basilica": {
+    "by": "Photopank",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:St._Mary%27s_Basilica_in_Bangalore.jpg",
+    "w": 1920,
+    "h": 2880,
+    "colour": "#7c8c97",
+    "sizes": [480, 960, 1600]
+  },
+  "kr-market": {
+    "by": "Advay m",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Flower_Vendors_at_the_City_Market.jpg",
+    "w": 1920,
+    "h": 1357,
+    "colour": "#634a26",
+    "sizes": [480, 960, 1600]
+  },
+  "government-museum": {
+    "by": "PP Yoonus",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Government_Museum_Banglore_305.jpg",
+    "w": 1600,
+    "h": 1200,
+    "colour": "#988a69",
+    "sizes": [480, 960, 1600]
+  },
+  "bull-temple": {
+    "by": "Sankalp Varshney",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bull_Temple.JPG",
+    "w": 1920,
+    "h": 2560,
+    "colour": "#91827d",
+    "sizes": [480, 960, 1600]
+  },
+  "gavi-gangadhareshwara": {
+    "by": "Pavithrah",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:GGTemple1.jpg",
+    "w": 1024,
+    "h": 768,
+    "colour": "#858584",
+    "sizes": [480, 960]
+  },
+  "someshwara-temple": {
+    "by": "Vineeta190",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Someshwara1.jpg",
+    "w": 1179,
+    "h": 1562,
+    "colour": "#758498",
+    "sizes": [480, 960]
+  },
+  "iskcon-temple": {
+    "by": "Svpdasa",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:ISKCON_Bangalore_Temple.jpg",
+    "w": 1920,
+    "h": 1327,
+    "colour": "#232020",
+    "sizes": [480, 960, 1600]
+  },
+  "kadu-malleshwara": {
+    "by": "Mythic Society Inscriptions 3D Scanning Project",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kadu_Malleshwara_Temple.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#645b58",
+    "sizes": [480, 960, 1600]
+  },
+  "begur-temple": {
+    "by": "Dineshkannambadi",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Naganatheshvara_Temple_(9th_century)_at_Begur,_Bengaluru.JPG",
+    "w": 1920,
+    "h": 1280,
+    "colour": "#9d8e7d",
+    "sizes": [480, 960, 1600]
+  },
+  "cubbon-park": {
+    "by": "Gausanchennai",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pathwayags001.jpg",
+    "w": 1920,
+    "h": 1078,
+    "colour": "#6c7b6b",
+    "sizes": [480, 960, 1600]
+  },
+  "lalbagh": {
+    "by": "Kprateek88",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Glass_house_in_Lalbagh,_Bangalore.JPG",
+    "w": 1600,
+    "h": 1200,
+    "colour": "#aaa89e",
+    "sizes": [480, 960, 1600]
+  },
+  "lalbagh-rock": {
+    "by": "Yercaud-elango",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lalbagh_Rock-2-botanical_garden-lalbagh-bengaluru-India.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#8a8e91",
+    "sizes": [480, 960, 1600]
+  },
+  "bannerghatta": {
+    "by": "Unni.hariharan",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bengal_Tiger_at_Bannerghatta_National_Park_(Bannerghatta_Biological_Park).jpg",
+    "w": 1920,
+    "h": 1229,
+    "colour": "#4e361a",
+    "sizes": [480, 960, 1600]
+  },
+  "halasuru-lake": {
+    "by": "Harvinder Chandigarh",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ulsoor_Lake_,_Bangalore_02.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#849195",
+    "sizes": [480, 960, 1600]
+  },
+  "hebbal-lake": {
+    "by": "कोल्हापुरी",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:HebbalLake1.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#62787b",
+    "sizes": [480, 960, 1600]
+  },
+  "sankey-tank": {
+    "by": "Ramakrishna Reddy y",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sankey_Tank.jpg",
+    "w": 1920,
+    "h": 1280,
+    "colour": "#bab9b3",
+    "sizes": [480, 960, 1600]
+  },
+  "jakkur-lake": {
+    "by": "Gpkp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jakkur_lake,_Bangalore_(2025)_01.jpg",
+    "w": 1920,
+    "h": 1446,
+    "colour": "#6b6a61",
+    "sizes": [480, 960, 1600]
+  },
+  "visvesvaraya-museum": {
+    "by": "Gpkp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Visvesvaraya_Industrial_and_Technological_Museum,_Bangalore_(2025)_02.jpg",
+    "w": 1920,
+    "h": 1446,
+    "colour": "#777976",
+    "sizes": [480, 960, 1600]
+  },
+  "map-museum": {
+    "by": "Gpkp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Museum_of_Art_and_Photography,_Bangalore_(2025)_109.jpg",
+    "w": 1920,
+    "h": 1446,
+    "colour": "#707269",
+    "sizes": [480, 960, 1600]
+  },
+  "chitrakala-parishath": {
+    "by": "Rajesh_dangi (talk) (Uploads)",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Citrakala_Parishat.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#685c51",
+    "sizes": [480, 960, 1600]
+  },
+  "hal-museum": {
+    "by": "Rameshng",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:HAL_heritage_centre_and_aerospace_museum_bangalore_7641.JPG",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#484a38",
+    "sizes": [480, 960, 1600]
+  },
+  "planetarium": {
+    "by": "Gpkp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jawaharlal_Nehru_Planetarium,_Bangalore_02.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#6f6869",
+    "sizes": [480, 960, 1600]
+  },
+  "science-gallery": {
+    "by": "Gpkp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Science_Gallery_Bengaluru_(2025)_04.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#83878b",
+    "sizes": [480, 960, 1600]
+  },
+  "ngma": {
+    "by": "Rameshng",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:National_Gallery_of_Modern_Art_-_NGMA_-_Bangalore_6643.JPG",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#61605b",
+    "sizes": [480, 960, 1600]
+  },
+  "mg-road": {
+    "by": "Gpkp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MG_Road,_Bangalore_(2025).jpg",
+    "w": 1920,
+    "h": 1475,
+    "colour": "#7f7d7c",
+    "sizes": [480, 960, 1600]
+  },
+  "church-street": {
+    "by": "T. R. Shankar Raman",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bangalore_Church_street_trees_1.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#687562",
+    "sizes": [480, 960, 1600]
+  },
+  "commercial-street": {
+    "by": "oatsy40",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Commercial_Street_-_Bangalore_(24047126747).jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#6d7c8d",
+    "sizes": [480, 960, 1600]
+  },
+  "gandhi-bazaar": {
+    "by": "LittleT889",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gandhi_Bazaar_Circle.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#5e5c5d",
+    "sizes": [480, 960, 1600]
+  },
+  "mtr": {
+    "by": "Gpkp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mavalli_Tiffin_Room_(6),_Lalbagh_Road,_Bengaluru.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#6b6367",
+    "sizes": [480, 960, 1600]
+  },
+  "vidyarthi-bhavan": {
+    "by": "User:Sarvagnya",
+    "licence": "CC BY 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:VidyarthiBhavanEntrance.jpg",
+    "w": 1600,
+    "h": 1200,
+    "colour": "#a0a1a1",
+    "sizes": [480, 960, 1600]
+  },
+  "koshys": {
+    "by": "Atr hugo",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Koshys.jpg",
+    "w": 1920,
+    "h": 1434,
+    "colour": "#73695f",
+    "sizes": [480, 960, 1600]
+  },
+  "chinnaswamy-stadium": {
+    "by": "Aniket Suryavanshi from Solapur, India",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chinnaswamy_Stadium.jpg",
+    "w": 1920,
+    "h": 1038,
+    "colour": "#6e7264",
+    "sizes": [480, 960, 1600]
+  },
+  "ub-city": {
+    "by": "Gpkp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:UB_City_towers,_Bangalore_(2025).jpg",
+    "w": 1920,
+    "h": 1446,
+    "colour": "#787876",
+    "sizes": [480, 960, 1600]
+  },
+  "ranga-shankara": {
+    "by": "Gpkp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ranga_Shankara,_Bangalore_(2024)_07.jpg",
+    "w": 1920,
+    "h": 1446,
+    "colour": "#76756e",
+    "sizes": [480, 960, 1600]
+  },
+  "iisc": {
+    "by": "Sayantan Mondal",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Main_Building,_Indian_Institute_of_Science,_Bangalore,_Karnataka,_India_(2017).jpg",
+    "w": 1920,
+    "h": 1280,
+    "colour": "#495862",
+    "sizes": [480, 960, 1600]
+  },
+  "electronic-city": {
+    "by": "Ashwin Kumar from Bangalore, India",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Infosys_(4911287704).jpg",
+    "w": 1920,
+    "h": 1082,
+    "colour": "#7c8681",
+    "sizes": [480, 960, 1600]
+  },
+  "itpl": {
+    "by": "PageImp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:ITPL-Whitefield-Bangalore1.jpg",
+    "w": 1920,
+    "h": 1402,
+    "colour": "#576265",
+    "sizes": [480, 960, 1600]
+  },
+  "nandi-hills": {
+    "by": "Sudheer Battula",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nandi_Hills_Sunrise_View.jpg",
+    "w": 1920,
+    "h": 1280,
+    "colour": "#7a5232",
+    "sizes": [480, 960, 1600]
+  },
+  "airport": {
+    "by": "Sameer2905",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Terminal_2_Departure_of_Kempegowda_International_Airport.jpg",
+    "w": 1920,
+    "h": 1080,
+    "colour": "#838e9a",
+    "sizes": [480, 960, 1600]
+  },
+  "wonderla": {
+    "by": "Nikhil B",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Wonderla_entrance_bangalore_26122014.jpg",
+    "w": 1920,
+    "h": 1114,
+    "colour": "#879bbf",
+    "sizes": [480, 960, 1600]
+  },
+  "big-banyan": {
+    "by": "T. R. Shankar Raman",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dodda_Alada_Mara_banyan_8.jpg",
+    "w": 1920,
+    "h": 673,
+    "colour": "#8e8c80",
+    "sizes": [480, 960, 1600]
+  },
+  "nrityagram": {
+    "by": "Tim Schapker",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Entrance_to_the_Nrityagram_Dance_Community.jpg",
+    "w": 1800,
+    "h": 1200,
+    "colour": "#666b56",
+    "sizes": [480, 960, 1600]
+  },
+  "bhoga-nandeeshwara": {
+    "by": "Bikashrd",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bhoga_Nandeeshwara_Temple_-_North_Side_View.jpg",
+    "w": 1920,
+    "h": 1278,
+    "colour": "#56646a",
+    "sizes": [480, 960, 1600]
+  },
+  "world-trade-center": {
+    "by": "Gpkp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Trade_Center,_Bangalore_(2025)_27.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#778288",
+    "sizes": [480, 960, 1600]
+  },
+  "freedom-park": {
+    "by": "Diham",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Freedom_Park_Entrance.jpeg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#738fa0",
+    "sizes": [480, 960, 1600]
+  },
+  "russell-market": {
+    "by": "User:prashanthns",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Russel_market,_Bangalore.jpeg",
+    "w": 1536,
+    "h": 2048,
+    "colour": "#766156",
+    "sizes": [480, 960, 1600]
+  },
+  "central-library": {
+    "by": "Yercaud-elango",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:State_Central_Library-2-cubbon_park-bangalore-India.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#7d7062",
+    "sizes": [480, 960, 1600]
+  },
+  "vv-puram": {
+    "by": "Basavaraj M",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dosa_-_Food_Street_VV_Puram_Bengaluru_-_Karnataka_-_022.jpg",
+    "w": 1920,
+    "h": 1280,
+    "colour": "#534546",
+    "sizes": [480, 960, 1600]
+  },
+  "turahalli-forest": {
+    "by": "Shashank Bhagat",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Thurahalli,_Bengaluru,_Karnataka_560062,_India_-_panoramio_(2).jpg",
+    "w": 1024,
+    "h": 683,
+    "colour": "#97918d",
+    "sizes": [480, 960]
+  },
+  "indiranagar": {
+    "by": "Indiranagar Seller",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Indiranagar_Shopping_Hundred_Feet_Road,_Indiranagar_Bangalore_by_night.JPG",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#34231c",
+    "sizes": [480, 960, 1600]
+  },
+  "city-railway-station": {
+    "by": "Kamer9408",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:KSRBengaluruEntrance.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#8c898a",
+    "sizes": [480, 960, 1600]
+  },
+  "town-hall": {
+    "by": "Harvinder Chandigarh",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sir_Puttanna_Chetty_Town_Hall_,_Bangalore,_India.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#969a99",
+    "sizes": [480, 960, 1600]
+  }
 }

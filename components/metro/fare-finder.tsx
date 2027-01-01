@@ -6,7 +6,15 @@ import { fare, lineById, lines, stationById } from '@/lib/metro';
 import { metroRoute } from '@/lib/route';
 import { minutesText } from '@/lib/trip';
 
-const Select = ({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) => (
+const Select = ({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+}) => (
   <label>
     {label}
     <select value={value} onChange={(e) => onChange(e.target.value)}>
@@ -42,7 +50,10 @@ export function FareFinder({ start = 'KGWA' }: { start?: string }) {
             <span>
               About {minutesText(Math.round(route.seconds / 60) + 3)}.{' '}
               {route.legs
-                .map((l, i) => `${i > 0 ? `Change at ${stationById.get(l.stops[0]!)!.name} to the ` : ''}${lineById.get(l.line)!.name}, ${l.stops.length - 1} ${l.stops.length === 2 ? 'stop' : 'stops'}`)
+                .map(
+                  (l, i) =>
+                    `${i > 0 ? `Change at ${stationById.get(l.stops[0]!)!.name} to the ` : ''}${lineById.get(l.line)!.name}, ${l.stops.length - 1} ${l.stops.length === 2 ? 'stop' : 'stops'}`,
+                )
                 .join('. ')}
               .
             </span>

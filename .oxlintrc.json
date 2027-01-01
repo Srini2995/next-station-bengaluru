@@ -1,15 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "react",
-    "nextjs",
-    "jsx-a11y",
-    "import",
-    "unicorn",
-    "oxc",
-    "vitest"
-  ],
+  "plugins": ["typescript", "react", "nextjs", "jsx-a11y", "import", "unicorn", "oxc", "vitest"],
   "categories": {
     "correctness": "error",
     "suspicious": "error",
@@ -35,25 +26,19 @@
   },
   "overrides": [
     {
-      "files": [
-        "scripts/**"
-      ],
+      "files": ["scripts/**"],
       "rules": {
         "no-console": "off"
       }
     },
     {
-      "files": [
-        "components/ui/json-ld.tsx"
-      ],
+      "files": ["components/ui/json-ld.tsx"],
       "rules": {
         "react/no-danger": "off"
       }
     },
     {
-      "files": [
-        "tests/**"
-      ],
+      "files": ["tests/**"],
       "rules": {
         "vitest/valid-expect": [
           "error",
@@ -62,13 +47,13 @@
           }
         ]
       }
+    },
+    {
+      "files": ["components/explore/explore.tsx"],
+      "rules": {
+        "jsx-a11y/no-noninteractive-tabindex": "off"
+      }
     }
   ],
-  "ignorePatterns": [
-    ".next",
-    "node_modules",
-    "playwright-report",
-    "test-results",
-    "next-env.d.ts"
-  ]
+  "ignorePatterns": [".next", "node_modules", "playwright-report", "test-results", "next-env.d.ts"]
 }

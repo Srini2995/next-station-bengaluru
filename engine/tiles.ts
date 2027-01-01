@@ -1,4 +1,21 @@
-import { BoxGeometry, BufferAttribute, BufferGeometry, CylinderGeometry, DataTexture, Group, IcosahedronGeometry, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, NearestFilter, RedFormat, ShaderMaterial, Sphere, Vector3, type Camera } from 'three';
+import {
+  BoxGeometry,
+  BufferAttribute,
+  BufferGeometry,
+  CylinderGeometry,
+  DataTexture,
+  Group,
+  IcosahedronGeometry,
+  InstancedBufferAttribute,
+  InstancedBufferGeometry,
+  Mesh,
+  NearestFilter,
+  RedFormat,
+  ShaderMaterial,
+  Sphere,
+  Vector3,
+  type Camera,
+} from 'three';
 import { hash, load, undelta } from './data';
 import { env, LIGHT } from './env';
 import type { Terrain } from './terrain';
@@ -144,7 +161,10 @@ function roofThings() {
   const k: number[] = [];
   for (const [g, kind] of parts) {
     const flat = g.toNonIndexed();
-    const [position, normal] = [flat.getAttribute('position').array, flat.getAttribute('normal').array];
+    const [position, normal] = [
+      flat.getAttribute('position').array,
+      flat.getAttribute('normal').array,
+    ];
     for (let i = 0; i < position.length; i += 9) {
       // Nobody sees the underside.
       if (normal[i + 1]! < -0.9) continue;
@@ -246,9 +266,18 @@ function treeShape(detail: 0 | 1 | 2) {
   const b: number[] = [];
   const blobs =
     detail === 2
-      ? [[0, 6.5, 0, 2.9], [2.1, 5.5, 0.9, 2.2], [-1.7, 5.8, 1.6, 2.1], [0.2, 5.2, -2.2, 2.25]]
+      ? [
+          [0, 6.5, 0, 2.9],
+          [2.1, 5.5, 0.9, 2.2],
+          [-1.7, 5.8, 1.6, 2.1],
+          [0.2, 5.2, -2.2, 2.25],
+        ]
       : detail === 1
-        ? [[0.4, 6.4, 0.3, 3], [1.9, 5.5, 0.6, 2.4], [-1.5, 5.6, -0.6, 2.7]]
+        ? [
+            [0.4, 6.4, 0.3, 3],
+            [1.9, 5.5, 0.6, 2.4],
+            [-1.5, 5.6, -0.6, 2.7],
+          ]
         : [[0, 6, 0, 3.7]];
   for (const [x, y, z, r] of blobs as [number, number, number, number][]) {
     const g = new IcosahedronGeometry(1, detail === 2 ? 1 : 0);
@@ -256,14 +285,25 @@ function treeShape(detail: 0 | 1 | 2) {
     for (let i = 0; i < a.length; i += 3) {
       const [vx, vy, vz] = [a[i]!, a[i + 1]!, a[i + 2]!];
       // Uneven, but the same for points that share a corner.
-      const k = r * (0.86 + 0.28 * hash(Math.round(vx * 50) * 73 + Math.round(vy * 50) * 179 + Math.round(vz * 50) * 283 + Math.round(x * 10)));
+      const k =
+        r *
+        (0.86 +
+          0.28 *
+            hash(
+              Math.round(vx * 50) * 73 +
+                Math.round(vy * 50) * 179 +
+                Math.round(vz * 50) * 283 +
+                Math.round(x * 10),
+            ));
       p.push(x + vx * k, y + vy * k * 0.74, z + vz * k);
       n.push(vx, vy, vz);
       b.push(0);
     }
   }
   if (detail > 0) {
-    const g = new CylinderGeometry(0.16, 0.32, 5, detail === 2 ? 5 : 3, 1, true).translate(0, 2.5, 0).toNonIndexed();
+    const g = new CylinderGeometry(0.16, 0.32, 5, detail === 2 ? 5 : 3, 1, true)
+      .translate(0, 2.5, 0)
+      .toNonIndexed();
     p.push(...g.getAttribute('position').array);
     n.push(...g.getAttribute('normal').array);
     for (let i = 0; i < g.getAttribute('position').count; i += 1) b.push(1);
@@ -280,7 +320,15 @@ interface Tile {
   x: number;
   z: number;
   houses: { x: number; z: number; walls: InstancedBufferGeometry; roofs: Mesh; count: number }[];
-  trees: { x: number; z: number; mesh: Mesh; shapes: InstancedBufferGeometry[]; near: ShaderMaterial; far: ShaderMaterial; count: number }[];
+  trees: {
+    x: number;
+    z: number;
+    mesh: Mesh;
+    shapes: InstancedBufferGeometry[];
+    near: ShaderMaterial;
+    far: ShaderMaterial;
+    count: number;
+  }[];
 }
 
 export interface Detail {
@@ -323,7 +371,11 @@ export class Tiles {
     this.seen.minFilter = NearestFilter;
     this.seen.needsUpdate = true;
     const uniforms = { ...env, uBorn: { value: 0 } };
-    this.house = new ShaderMaterial({ uniforms, vertexShader: buildingVertex.replace('SKIP', ''), fragmentShader: buildingFragment });
+    this.house = new ShaderMaterial({
+      uniforms,
+      vertexShader: buildingVertex.replace('SKIP', ''),
+      fragmentShader: buildingFragment,
+    });
     // The bottom of a box is never seen.
     this.shadow = new ShaderMaterial({
       uniforms,
@@ -331,7 +383,12 @@ export class Tiles {
       fragmentShader: 'void main() {}',
       colorWrite: false,
     });
-    this.treeShadow = new ShaderMaterial({ uniforms: this.tree.uniforms, vertexShader: this.tree.vertexShader, fragmentShader: 'void main() {}', colorWrite: false });
+    this.treeShadow = new ShaderMaterial({
+      uniforms: this.tree.uniforms,
+      vertexShader: this.tree.vertexShader,
+      fragmentShader: 'void main() {}',
+      colorWrite: false,
+    });
     this.thing = new ShaderMaterial({
       uniforms,
       vertexShader: /* glsl */ `
@@ -364,15 +421,28 @@ export class Tiles {
 
   async start() {
     const response = await fetch('/data/tiles.json', { signal: this.signal });
-    const meta = (await response.json()) as { size: number; tiles: Record<string, [number, number]> };
+    const meta = (await response.json()) as {
+      size: number;
+      tiles: Record<string, [number, number]>;
+    };
     this.index = meta.tiles;
     this.size = meta.size;
     const { arrays } = await load('big.bin', this.signal);
     const x = undelta(Int32Array.from(arrays.x!));
     const z = undelta(Int32Array.from(arrays.z!));
     const n = x.length;
-    const geometry = this.instances(n, (i) => [x[i]!, z[i]!, arrays.w![i]!, arrays.d![i]!, arrays.a![i]!, arrays.h![i]!], 0, 0);
-    const uniforms = { ...env, uBorn: { value: -10 }, uSeen: { value: this.seen }, uSize: { value: this.size } };
+    const geometry = this.instances(
+      n,
+      (i) => [x[i]!, z[i]!, arrays.w![i]!, arrays.d![i]!, arrays.a![i]!, arrays.h![i]!],
+      0,
+      0,
+    );
+    const uniforms = {
+      ...env,
+      uBorn: { value: -10 },
+      uSeen: { value: this.seen },
+      uSize: { value: this.size },
+    };
     const big = new Mesh(
       geometry,
       new ShaderMaterial({
@@ -385,14 +455,22 @@ export class Tiles {
     this.group.add(big);
   }
 
-  private instances(n: number, get: (i: number) => [x: number, z: number, w: number, d: number, a: number, h: number], ox: number, oz: number) {
+  private instances(
+    n: number,
+    get: (i: number) => [x: number, z: number, w: number, d: number, a: number, h: number],
+    ox: number,
+    oz: number,
+  ) {
     const pos = new Float32Array(n * 4);
     const dim = new Float32Array(n * 4);
     for (let i = 0; i < n; i += 1) {
       const [x, z, w, d, a, h] = get(i);
       pos.set([x, this.terrain.height(x + ox, z + oz), z, h], i * 4);
       // The same building gets the same colours near and far.
-      dim.set([WIDTH(w), WIDTH(d), a * QUARTER, hash(w * 7919 + d * 104729 + a * 1299709 + h * 15485863)], i * 4);
+      dim.set(
+        [WIDTH(w), WIDTH(d), a * QUARTER, hash(w * 7919 + d * 104729 + a * 1299709 + h * 15485863)],
+        i * 4,
+      );
     }
     const g = new InstancedBufferGeometry();
     g.setIndex(this.unit.getIndex());
@@ -418,7 +496,13 @@ export class Tiles {
       const { bw, bd, ba, bh, ts, tk } = arrays as Record<string, Uint8Array>;
       const group = new Group();
       group.position.set(ox, 0, oz);
-      const tile: Tile = { group, x: ox + this.size / 2, z: oz + this.size / 2, houses: [], trees: [] };
+      const tile: Tile = {
+        group,
+        x: ox + this.size / 2,
+        z: oz + this.size / 2,
+        houses: [],
+        trees: [],
+      };
       const born = { value: env.uTime.value };
       const own = (m: ShaderMaterial, defines?: Record<string, string>) => {
         const c = m.clone();
@@ -427,23 +511,50 @@ export class Tiles {
         return c;
       };
       const [wall, shade, thing] = [own(this.house), own(this.shadow), own(this.thing)];
-      const [near, far, treeShade] = [own(this.tree, { LEAFY: '' }), own(this.tree), own(this.treeShadow)];
+      const [near, far, treeShade] = [
+        own(this.tree, { LEAFY: '' }),
+        own(this.tree),
+        own(this.treeShadow),
+      ];
       /** Sorts things into smaller squares, so that only what is in view and close is drawn in full. */
-      const split = (n: number, parts: number, x: (k: number) => number, z: (k: number) => number) => {
+      const split = (
+        n: number,
+        parts: number,
+        x: (k: number) => number,
+        z: (k: number) => number,
+      ) => {
         const cells = Array.from({ length: parts * parts }, () => [] as number[]);
-        const at = (v: number) => Math.min(parts - 1, Math.max(0, Math.floor((v / this.size) * parts)));
+        const at = (v: number) =>
+          Math.min(parts - 1, Math.max(0, Math.floor((v / this.size) * parts)));
         for (let k = 0; k < n; k += 1) cells[at(z(k)) * parts + at(x(k))]!.push(k);
         const step = this.size / parts;
-        return cells.map((list, c) => ({ list, x: ((c % parts) + 0.5) * step, z: (Math.floor(c / parts) + 0.5) * step, r: step * 0.78 })).filter((c) => c.list.length > 0);
+        return cells
+          .map((list, c) => ({
+            list,
+            x: ((c % parts) + 0.5) * step,
+            z: (Math.floor(c / parts) + 0.5) * step,
+            r: step * 0.78,
+          }))
+          .filter((c) => c.list.length > 0);
       };
       for (const cell of split(bw!.length, 2, bx, bz)) {
         // Biggest first, so that drawing fewer of them keeps the ones that matter.
-        const order = cell.list.toSorted((a, b) => bw![b]! + bd![b]! + bh![b]! * 2 - (bw![a]! + bd![a]! + bh![a]! * 2));
-        const g = this.instances(order.length, (k) => {
-          const o = order[k]!;
-          return [bx(o), bz(o), bw![o]!, bd![o]!, ba![o]!, bh![o]!];
-        }, ox, oz);
-        g.boundingSphere = new Sphere(new Vector3(cell.x, this.terrain.height(cell.x + ox, cell.z + oz) + 10, cell.z), cell.r);
+        const order = cell.list.toSorted(
+          (a, b) => bw![b]! + bd![b]! + bh![b]! * 2 - (bw![a]! + bd![a]! + bh![a]! * 2),
+        );
+        const g = this.instances(
+          order.length,
+          (k) => {
+            const o = order[k]!;
+            return [bx(o), bz(o), bw![o]!, bd![o]!, ba![o]!, bh![o]!];
+          },
+          ox,
+          oz,
+        );
+        g.boundingSphere = new Sphere(
+          new Vector3(cell.x, this.terrain.height(cell.x + ox, cell.z + oz) + 10, cell.z),
+          cell.r,
+        );
         const mesh = new Mesh(g, wall);
         mesh.userData.shadow = shade;
         const t = new InstancedBufferGeometry();
@@ -464,15 +575,22 @@ export class Tiles {
         const pos = new Float32Array(m * 4);
         const kind = new Float32Array(m * 2);
         for (const [n, k] of cell.list.entries()) {
-          pos.set([tx(k), this.terrain.height(tx(k) + ox, tz(k) + oz), tz(k), ts![k]! / 100], n * 4);
+          pos.set(
+            [tx(k), this.terrain.height(tx(k) + ox, tz(k) + oz), tz(k), ts![k]! / 100],
+            n * 4,
+          );
           kind[n * 2] = tk![k]!;
         }
         const aPos = new InstancedBufferAttribute(pos, 4);
         const aKind = new InstancedBufferAttribute(kind, 2);
-        const sphere = new Sphere(new Vector3(cell.x, this.terrain.height(cell.x + ox, cell.z + oz) + 8, cell.z), cell.r);
+        const sphere = new Sphere(
+          new Vector3(cell.x, this.terrain.height(cell.x + ox, cell.z + oz) + 8, cell.z),
+          cell.r,
+        );
         const shapes = this.treeGeometry.map((shape) => {
           const g = new InstancedBufferGeometry();
-          for (const name of ['position', 'normal', 'aBark']) g.setAttribute(name, shape.getAttribute(name));
+          for (const name of ['position', 'normal', 'aBark'])
+            g.setAttribute(name, shape.getAttribute(name));
           g.setAttribute('aPos', aPos);
           g.setAttribute('aKind', aKind);
           g.instanceCount = m;
@@ -563,7 +681,8 @@ export class Tiles {
           const k = eye < 2200 ? 1 : eye < 3600 ? 0.75 : eye < 6000 ? 0.48 : 0.3;
           h.walls.instanceCount = Math.ceil(h.count * Math.min(1, k * density));
           h.roofs.visible = eye < 1500;
-          (h.roofs.geometry as InstancedBufferGeometry).instanceCount = eye < 900 ? h.count : Math.ceil(h.count * 0.5);
+          (h.roofs.geometry as InstancedBufferGeometry).instanceCount =
+            eye < 900 ? h.count : Math.ceil(h.count * 0.5);
         }
         for (const t of tile.trees) {
           const eye = Math.max(0, Math.hypot(t.x - e.x, t.z - e.z, up) - 300) * (1.5 - trees * 0.5);
@@ -575,7 +694,8 @@ export class Tiles {
           t.mesh.visible = eye < 8500;
           shape.instanceCount = Math.ceil(t.count * trees * (eye < 3000 ? 1 : 0.6));
         }
-      } else if (tile === undefined && (d < wanted || soon < 2600)) missing.push([Math.min(d < wanted ? d : Infinity, soon + 4000), key]);
+      } else if (tile === undefined && (d < wanted || soon < 2600))
+        missing.push([Math.min(d < wanted ? d : Infinity, soon + 4000), key]);
     }
     missing.sort((a, b) => a[0] - b[0]);
     for (const [, key] of missing.slice(0, Math.max(0, 4 - this.loading))) {

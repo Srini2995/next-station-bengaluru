@@ -1,6 +1,17 @@
 import type { LineId } from '@/lib/metro';
 
-export type SceneId = 'arrival' | 'nandi' | 'hebbal' | 'vidhana' | 'purple' | 'market' | 'lalbagh' | 'lakes' | 'buses' | 'yellow' | 'night';
+export type SceneId =
+  | 'arrival'
+  | 'nandi'
+  | 'hebbal'
+  | 'vidhana'
+  | 'purple'
+  | 'market'
+  | 'lalbagh'
+  | 'lakes'
+  | 'buses'
+  | 'yellow'
+  | 'night';
 
 export interface Card {
   kn: string;

@@ -1,4 +1,15 @@
-import { Color, DoubleSide, DynamicDrawUsage, Group, InstancedMesh, Matrix4, Quaternion, ShaderMaterial, Vector3, type Camera } from 'three';
+import {
+  Color,
+  DoubleSide,
+  DynamicDrawUsage,
+  Group,
+  InstancedMesh,
+  Matrix4,
+  Quaternion,
+  ShaderMaterial,
+  Vector3,
+  type Camera,
+} from 'three';
 import { DAY, type CityTime } from '@/lib/clock';
 import { load, undelta } from './data';
 import { env, LIGHT } from './env';
@@ -52,7 +63,12 @@ export class Buses {
   private firsts: ArrayLike<number> = [];
   private turns: ArrayLike<number> = [];
   private turnAt: Uint32Array = new Uint32Array();
-  private trips = { start: new Uint16Array(), minutes: new Uint16Array(), days: new Uint8Array(), route: new Uint16Array() };
+  private trips = {
+    start: new Uint16Array(),
+    minutes: new Uint16Array(),
+    days: new Uint8Array(),
+    route: new Uint16Array(),
+  };
   private running: Running[] = [];
   private minute = -1;
   private readonly models: InstancedMesh;
@@ -117,7 +133,9 @@ export class Buses {
       for (let j = 0; j < n; j += 1, k += 1) {
         xz[j * 2] = x[k]! / 2;
         xz[j * 2 + 1] = z[k]! / 2;
-        if (j > 0) at[j] = at[j - 1]! + Math.hypot(xz[j * 2]! - xz[j * 2 - 2]!, xz[j * 2 + 1]! - xz[j * 2 - 1]!);
+        if (j > 0)
+          at[j] =
+            at[j - 1]! + Math.hypot(xz[j * 2]! - xz[j * 2 - 2]!, xz[j * 2 + 1]! - xz[j * 2 - 1]!);
       }
       b.chains.push({ xz, at, trips: N.w![i]! });
       const end = a[i]! + N.b![i]!;
@@ -145,7 +163,12 @@ export class Buses {
         route[t] = i;
       }
     }
-    b.trips = { start, route, minutes: D.d as Uint16Array<ArrayBuffer>, days: D.m as Uint8Array<ArrayBuffer> };
+    b.trips = {
+      start,
+      route,
+      minutes: D.d as Uint16Array<ArrayBuffer>,
+      days: D.m as Uint8Array<ArrayBuffer>,
+    };
     b.drawNetwork();
     b.group.add(b.models, b.dots);
     return b;
@@ -155,8 +178,13 @@ export class Buses {
     const most = 1500;
     const list = this.chains.map(({ xz, trips }) => {
       const points: Point[] = [];
-      for (let i = 0; i < xz.length; i += 2) points.push({ x: xz[i]!, y: this.terrain.height(xz[i]!, xz[i + 1]!) + 0.6, z: xz[i + 1]! });
-      return { points, half: 1.5 + 7 * Math.sqrt(Math.min(1, trips / most)), kind: 20 + Math.min(1, trips / most) };
+      for (let i = 0; i < xz.length; i += 2)
+        points.push({ x: xz[i]!, y: this.terrain.height(xz[i]!, xz[i + 1]!) + 0.6, z: xz[i + 1]! });
+      return {
+        points,
+        half: 1.5 + 7 * Math.sqrt(Math.min(1, trips / most)),
+        kind: 20 + Math.min(1, trips / most),
+      };
     });
     const material = new ShaderMaterial({
       uniforms: { ...env, uThin: { value: 0.8 }, uGlow2: this.glow },
@@ -203,7 +231,8 @@ export class Buses {
     }
     const xz = Float32Array.from(xs);
     const at = new Float32Array(Math.max(1, xz.length / 2));
-    for (let i = 1; i < at.length; i += 1) at[i] = at[i - 1]! + Math.hypot(xz[i * 2]! - xz[i * 2 - 2]!, xz[i * 2 + 1]! - xz[i * 2 - 1]!);
+    for (let i = 1; i < at.length; i += 1)
+      at[i] = at[i - 1]! + Math.hypot(xz[i * 2]! - xz[i * 2 - 2]!, xz[i * 2 + 1]! - xz[i * 2 - 1]!);
     const made = { xz, at, length: at.at(-1)! };
     this.paths.set(route, made);
     return made;
@@ -225,7 +254,14 @@ export class Buses {
         continue;
       }
       const path = this.path(route[i]!);
-      if (path.length > 200) this.running.push({ route: route[i]!, start: s * 60, seconds: minutes[i]! * 60, path, hint: 0 });
+      if (path.length > 200)
+        this.running.push({
+          route: route[i]!,
+          start: s * 60,
+          seconds: minutes[i]! * 60,
+          path,
+          hint: 0,
+        });
     }
   }
 
@@ -240,9 +276,18 @@ export class Buses {
     while (i + 2 < at.length && at[i + 1]! <= metre) i += 1;
     const span = at[i + 1]! - at[i]! || 1;
     const k = Math.min(1, Math.max(0, (metre - at[i]!) / span));
-    const [dx, dz] = [(xz[i * 2 + 2]! - xz[i * 2]!) / span, (xz[i * 2 + 3]! - xz[i * 2 + 1]!) / span];
+    const [dx, dz] = [
+      (xz[i * 2 + 2]! - xz[i * 2]!) / span,
+      (xz[i * 2 + 3]! - xz[i * 2 + 1]!) / span,
+    ];
     // Two and a half metres to the left: India drives on the left.
-    return { i, x: xz[i * 2]! + dx * span * k + dz * 2.5, z: xz[i * 2 + 1]! + dz * span * k - dx * 2.5, dx, dz };
+    return {
+      i,
+      x: xz[i * 2]! + dx * span * k + dz * 2.5,
+      z: xz[i * 2 + 1]! + dz * span * k - dx * 2.5,
+      dx,
+      dz,
+    };
   }
 
   update(t: CityTime, camera: Camera) {
@@ -299,18 +344,29 @@ export class Buses {
       if (left < 2500) continue;
       const p = this.spot(r.path, metre, r.hint);
       const d = Math.hypot(p.x - x, p.z - z);
-      const s = -d + Math.min(left, 9000) * 0.12 + (wish && this.labels[r.route]!.startsWith(wish) ? 50_000 : 0);
+      const s =
+        -d +
+        Math.min(left, 9000) * 0.12 +
+        (wish && this.labels[r.route]!.startsWith(wish) ? 50_000 : 0);
       if (s > score) [best, score] = [r, s];
     }
     return best;
   }
 
-  ride(r: Running, t: CityTime): { pose: { x: number; y: number; z: number; dx: number; dz: number }; info: BusRide } {
+  ride(
+    r: Running,
+    t: CityTime,
+  ): { pose: { x: number; y: number; z: number; dx: number; dz: number }; info: BusRide } {
     const metre = Math.min(r.path.length, (r.path.length * (t.seconds - r.start)) / r.seconds);
     const p = this.spot(r.path, metre, r.hint);
     return {
       pose: { x: p.x, y: this.terrain.height(p.x, p.z) + 0.3, z: p.z, dx: p.dx, dz: p.dz },
-      info: { label: this.labels[r.route]!.split(' ')[0]!, to: this.heads[this.headOf[r.route]!]!, metre, length: r.path.length },
+      info: {
+        label: this.labels[r.route]!.split(' ')[0]!,
+        to: this.heads[this.headOf[r.route]!]!,
+        metre,
+        length: r.path.length,
+      },
     };
   }
 }

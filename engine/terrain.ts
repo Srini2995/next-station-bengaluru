@@ -1,4 +1,15 @@
-import { BufferAttribute, BufferGeometry, DataTexture, Group, LinearFilter, Mesh, RGFormat, ShaderMaterial, Vector2, Vector4 } from 'three';
+import {
+  BufferAttribute,
+  BufferGeometry,
+  DataTexture,
+  Group,
+  LinearFilter,
+  Mesh,
+  RGFormat,
+  ShaderMaterial,
+  Vector2,
+  Vector4,
+} from 'three';
 import { load } from './data';
 import { env, LIGHT } from './env';
 
@@ -61,7 +72,10 @@ export class Terrain {
     const fv = v - b;
     const i = b * cols + a;
     const h = this.h;
-    return (h[i]! * (1 - fu) + h[i + 1]! * fu) * (1 - fv) + (h[i + cols]! * (1 - fu) + h[i + cols + 1]! * fu) * fv;
+    return (
+      (h[i]! * (1 - fu) + h[i + 1]! * fu) * (1 - fv) +
+      (h[i + cols]! * (1 - fu) + h[i + cols + 1]! * fu) * fv
+    );
   }
 
   private build(built: Uint8Array, green: Uint8Array, far: FarMeta) {
@@ -142,10 +156,11 @@ export class Terrain {
         const r1 = Math.min(rows - 1, r + SPAN);
         const c1 = Math.min(cols - 1, c + SPAN);
         let [lo, hi] = [Infinity, -Infinity];
-        for (let i = r; i <= r1; i += 2) for (let j = c; j <= c1; j += 2) {
-          lo = Math.min(lo, this.h[i * cols + j]!);
-          hi = Math.max(hi, this.h[i * cols + j]!);
-        }
+        for (let i = r; i <= r1; i += 2)
+          for (let j = c; j <= c1; j += 2) {
+            lo = Math.min(lo, this.h[i * cols + j]!);
+            hi = Math.max(hi, this.h[i * cols + j]!);
+          }
         // Flat land needs fewer points.
         const step = hi - lo > 130 ? 1 : 2;
         const list = (from: number, to: number) => {
@@ -159,22 +174,28 @@ export class Terrain {
         const position = new Float32Array(R.length * C.length * 3);
         const normal = new Float32Array(R.length * C.length * 3);
         let k = 0;
-        for (const i of R) for (const j of C) {
-          const x = x0 + j * dx;
-          const z = z0 + i * dz;
-          position.set([x, this.h[i * cols + j]!, z], k);
-          const e = this.h[i * cols + Math.min(cols - 1, j + 1)]! - this.h[i * cols + Math.max(0, j - 1)]!;
-          const s = this.h[Math.min(rows - 1, i + 1) * cols + j]! - this.h[Math.max(0, i - 1) * cols + j]!;
-          const l = Math.hypot(e / (2 * dx), 1, s / (2 * dz));
-          normal.set([-e / (2 * dx) / l, 1 / l, -s / (2 * dz) / l], k);
-          k += 3;
-        }
+        for (const i of R)
+          for (const j of C) {
+            const x = x0 + j * dx;
+            const z = z0 + i * dz;
+            position.set([x, this.h[i * cols + j]!, z], k);
+            const e =
+              this.h[i * cols + Math.min(cols - 1, j + 1)]! -
+              this.h[i * cols + Math.max(0, j - 1)]!;
+            const s =
+              this.h[Math.min(rows - 1, i + 1) * cols + j]! -
+              this.h[Math.max(0, i - 1) * cols + j]!;
+            const l = Math.hypot(e / (2 * dx), 1, s / (2 * dz));
+            normal.set([-e / (2 * dx) / l, 1 / l, -s / (2 * dz) / l], k);
+            k += 3;
+          }
         const index: number[] = [];
         const w = C.length;
-        for (let i = 0; i + 1 < R.length; i += 1) for (let j = 0; j + 1 < w; j += 1) {
-          const p = i * w + j;
-          index.push(p, p + w, p + 1, p + 1, p + w, p + w + 1);
-        }
+        for (let i = 0; i + 1 < R.length; i += 1)
+          for (let j = 0; j + 1 < w; j += 1) {
+            const p = i * w + j;
+            index.push(p, p + w, p + 1, p + 1, p + w, p + w + 1);
+          }
         const g = new BufferGeometry();
         g.setAttribute('position', new BufferAttribute(position, 3));
         g.setAttribute('normal', new BufferAttribute(normal, 3));

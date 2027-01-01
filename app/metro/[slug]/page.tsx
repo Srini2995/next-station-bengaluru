@@ -12,7 +12,16 @@ import { Still } from '@/components/world/still';
 import { places } from '@/content/places';
 import { clockText } from '@/lib/clock';
 import { metresBetween, walkMetres, walkMinutes } from '@/lib/geo';
-import { departuresFrom, lineById, slugOf, stationById, stationBySlug, stations, type ServiceId, type Station } from '@/lib/metro';
+import {
+  departuresFrom,
+  lineById,
+  slugOf,
+  stationById,
+  stationBySlug,
+  stations,
+  type ServiceId,
+  type Station,
+} from '@/lib/metro';
 import { absolute } from '@/lib/site';
 import { kmText } from '@/lib/trip';
 import { stationShot } from '@/lib/view';
@@ -29,7 +38,12 @@ export async function generateMetadata({ params }: PageProps<'/metro/[slug]'>): 
     title: `${s.name} metro station (${s.kn})`,
     description: `Next trains, first and last trains, exits and fares for ${s.name} on the ${on} in Bengaluru, and what to see on foot from there.`,
     alternates: { canonical: path },
-    openGraph: { url: path, images: [{ url: `/share/line-${s.lines[0]}.jpg`, width: 1200, height: 630, alt: `The ${on}` }] },
+    openGraph: {
+      url: path,
+      images: [
+        { url: `/share/line-${s.lines[0]}.jpg`, width: 1200, height: 630, alt: `The ${on}` },
+      ],
+    },
   };
 }
 
@@ -39,7 +53,11 @@ const exits = (s: Station) => {
   return names.length > 0 ? [...new Set(names)].toSorted().join(', ') : 'One';
 };
 
-const levels = { underground: 'under the ground', elevated: 'above the road', ground: 'at street level' } as const;
+const levels = {
+  underground: 'under the ground',
+  elevated: 'above the road',
+  ground: 'at street level',
+} as const;
 const services: [ServiceId, string][] = [
   ['monday', 'Monday'],
   ['weekday', 'Tuesday to Saturday'],
@@ -57,14 +75,24 @@ export default async function StationPage({ params }: PageProps<'/metro/[slug]'>
   const beside = s.lines.flatMap((id) => {
     const l = lineById.get(id)!;
     const i = l.stations.indexOf(s.id);
-    return [l.stations[i - 1], l.stations[i + 1]].filter((x) => x !== undefined).map((x) => ({ line: l, station: stationById.get(x)! }));
+    return [l.stations[i - 1], l.stations[i + 1]]
+      .filter((x) => x !== undefined)
+      .map((x) => ({ line: l, station: stationById.get(x)! }));
   });
   const edge = (service: ServiceId) => {
     const all = departuresFrom(s.id, service);
     return [all[0]?.time, all.at(-1)?.time] as const;
   };
   const data = [
-    { '@context': 'https://schema.org', '@type': 'SubwayStation', name: `${s.name} metro station`, alternateName: [s.kn, s.full], url: absolute(`/metro/${slugOf(s)}`), geo: { '@type': 'GeoCoordinates', latitude: s.lat, longitude: s.lon }, containedInPlace: { '@type': 'City', name: 'Bengaluru' } },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'SubwayStation',
+      name: `${s.name} metro station`,
+      alternateName: [s.kn, s.full],
+      url: absolute(`/metro/${slugOf(s)}`),
+      geo: { '@type': 'GeoCoordinates', latitude: s.lat, longitude: s.lon },
+      containedInPlace: { '@type': 'City', name: 'Bengaluru' },
+    },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -87,7 +115,8 @@ export default async function StationPage({ params }: PageProps<'/metro/[slug]'>
         <div className="sheet">
           <div className="sheet-main">
             <p className="lead">
-              On the {s.lines.map((l) => lineById.get(l)!.name).join(' and the ')}, {levels[s.level]}.{s.full !== s.name ? ` Its full name is ${s.full}.` : ''}
+              On the {s.lines.map((l) => lineById.get(l)!.name).join(' and the ')},{' '}
+              {levels[s.level]}.{s.full !== s.name ? ` Its full name is ${s.full}.` : ''}
             </p>
             <h2>Next trains</h2>
             <NextTrains station={s.id} />
@@ -137,7 +166,12 @@ export default async function StationPage({ params }: PageProps<'/metro/[slug]'>
             <h2>What’s near</h2>
             <div className="tiles tiles-even">
               {around.map(({ p, m }) => (
-                <PlaceTile key={p.id} place={p} note={m < 4000 ? `${walkMinutes(m)} min on foot` : `${kmText(m)} away`} sizes="(max-width: 46rem) 45vw, 23vw" />
+                <PlaceTile
+                  key={p.id}
+                  place={p}
+                  note={m < 4000 ? `${walkMinutes(m)} min on foot` : `${kmText(m)} away`}
+                  sizes="(max-width: 46rem) 45vw, 23vw"
+                />
               ))}
             </div>
           </section>

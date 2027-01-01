@@ -16,7 +16,17 @@ interface Mover {
   colour: number;
 }
 
-const COLOURS = ['#e8e8e4', '#d9dbda', '#8f979b', '#2c3134', '#7d1f1f', '#274a78', '#c9c2b0', '#4c5a4d', '#b8bcbd'];
+const COLOURS = [
+  '#e8e8e4',
+  '#d9dbda',
+  '#8f979b',
+  '#2c3134',
+  '#7d1f1f',
+  '#274a78',
+  '#c9c2b0',
+  '#4c5a4d',
+  '#b8bcbd',
+];
 const up = new Vector3(0, 1, 0);
 
 /** Cars, autos and scooters on the roads around the camera. They are drawn for life, not from data. */
@@ -41,7 +51,9 @@ export class Traffic {
       return m;
     });
     for (const [i, s] of roads.stretches.entries()) {
-      const keys = new Set(s.points.map((p) => `${Math.floor(p.x / 250)},${Math.floor(p.z / 250)}`));
+      const keys = new Set(
+        s.points.map((p) => `${Math.floor(p.x / 250)},${Math.floor(p.z / 250)}`),
+      );
       for (const key of keys) {
         const cell = this.cells.get(key);
         if (cell) cell.push(i);
@@ -76,14 +88,25 @@ export class Traffic {
     for (let tries = 0; tries < 8; tries += 1) {
       const a = this.random() * Math.PI * 2;
       const d = (edge ? 0.75 + 0.25 * this.random() : Math.sqrt(this.random())) * 620;
-      const cell = this.cells.get(`${Math.floor((x + Math.cos(a) * d) / 250)},${Math.floor((z + Math.sin(a) * d) / 250)}`);
+      const cell = this.cells.get(
+        `${Math.floor((x + Math.cos(a) * d) / 250)},${Math.floor((z + Math.sin(a) * d) / 250)}`,
+      );
       if (!cell) continue;
       const road = cell[Math.floor(this.random() * cell.length)]!;
       const s = this.roads.stretches[road]!;
       if (s.kind > 4 && this.random() < 0.5) continue;
       const k = this.random();
       const kind = k < 0.44 ? 0 : k < 0.68 ? 1 : 2;
-      const m: Mover = { kind, road, back: false, path: this.pathOf(road), metre: 0, speed: (kind === 0 ? 8 : kind === 1 ? 6.6 : 8.4) * (0.75 + 0.5 * this.random()), lane: this.random(), colour: Math.floor(this.random() * COLOURS.length) };
+      const m: Mover = {
+        kind,
+        road,
+        back: false,
+        path: this.pathOf(road),
+        metre: 0,
+        speed: (kind === 0 ? 8 : kind === 1 ? 6.6 : 8.4) * (0.75 + 0.5 * this.random()),
+        lane: this.random(),
+        colour: Math.floor(this.random() * COLOURS.length),
+      };
       this.place(m, road, !s.oneway && this.random() < 0.5, this.random() * s.metres);
       return m;
     }
@@ -102,15 +125,27 @@ export class Traffic {
       this.movers.push(m);
     }
     const counts = [0, 0, 0];
-    const [matrix, q, v, one, c] = [new Matrix4(), new Quaternion(), new Vector3(), new Vector3(1, 1, 1), new Color()];
-    const [a, b] = [{ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0 }];
+    const [matrix, q, v, one, c] = [
+      new Matrix4(),
+      new Quaternion(),
+      new Vector3(),
+      new Vector3(1, 1, 1),
+      new Color(),
+    ];
+    const [a, b] = [
+      { x: 0, y: 0, z: 0 },
+      { x: 0, y: 0, z: 0 },
+    ];
     for (const [i, m] of this.movers.entries()) {
       m.metre += m.speed * dt;
       if (m.metre > m.path.length) {
         // Take any road on from here, but don't turn straight back.
         const here = this.roads.stretches[m.road]!;
         const node = m.back ? here.a : here.b;
-        const ways = (this.cells.get(`${Math.floor(this.end(m).x / 250)},${Math.floor(this.end(m).z / 250)}`) ?? []).filter((r) => {
+        const ways = (
+          this.cells.get(`${Math.floor(this.end(m).x / 250)},${Math.floor(this.end(m).z / 250)}`) ??
+          []
+        ).filter((r) => {
           const s = this.roads.stretches[r]!;
           return r !== m.road && (s.a === node || (!s.oneway && s.b === node));
         });

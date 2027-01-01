@@ -7,18 +7,31 @@ export function CityCanvas() {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const el = canvas.current!;
-    const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+      ?.saveData;
     let timer = 0;
     const begin = () => {
-      if (saving || world.status !== 'waiting' || !document.documentElement.hasAttribute('data-city-shown')) return;
+      if (
+        saving ||
+        world.status !== 'waiting' ||
+        !document.documentElement.hasAttribute('data-city-shown')
+      )
+        return;
       // Give the text and the first picture the line to themselves.
       const run = () => void world.wake(el);
-      timer = window.setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 900 }) : run()), 250);
+      timer = window.setTimeout(
+        () =>
+          'requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 900 }) : run(),
+        250,
+      );
     };
     if (document.readyState === 'complete') begin();
     else addEventListener('load', begin, { once: true });
     const seen = new MutationObserver(begin);
-    seen.observe(document.documentElement, { attributes: true, attributeFilter: ['data-city-shown'] });
+    seen.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-city-shown'],
+    });
     const size = new ResizeObserver(() => world.city?.resize());
     size.observe(el);
     const asked = () => void world.wake(el);

@@ -11,7 +11,19 @@ const views: [View, string][] = [
 ];
 
 /** What you see while riding: where you are, what is next, and how to look. */
-export function RidePanel({ ride, view, onView, onLeave, goal }: { ride: Ride; view: View; onView: (v: View) => void; onLeave: () => void; goal?: string | undefined }) {
+export function RidePanel({
+  ride,
+  view,
+  onView,
+  onLeave,
+  goal,
+}: {
+  ride: Ride;
+  view: View;
+  onView: (v: View) => void;
+  onLeave: () => void;
+  goal?: string | undefined;
+}) {
   const choices = ride.kind === 'metro' || ride.kind === 'bus' ? views : views.slice(0, 2);
   return (
     <section className="ride" aria-label="Your ride">
@@ -21,16 +33,23 @@ export function RidePanel({ ride, view, onView, onLeave, goal }: { ride: Ride; v
           <p className="ride-what">
             <b>{ride.label}</b> bus to {ride.to}
           </p>
-          <Progress done={ride.metre / ride.length} text={`${kmText(Math.max(0, ride.length - ride.metre))} to the last stop`} />
+          <Progress
+            done={ride.metre / ride.length}
+            text={`${kmText(Math.max(0, ride.length - ride.metre))} to the last stop`}
+          />
         </>
       ) : null}
       {ride.kind === 'car' || ride.kind === 'auto' || ride.kind === 'walk' ? (
         <>
           <p className="ride-what">
-            <b>{ride.kind === 'walk' ? 'On foot' : ride.kind === 'car' ? 'By car' : 'By auto'}</b> {goal ? `to ${goal}` : ''}
+            <b>{ride.kind === 'walk' ? 'On foot' : ride.kind === 'car' ? 'By car' : 'By auto'}</b>{' '}
+            {goal ? `to ${goal}` : ''}
           </p>
           <p className="ride-road">{ride.road || 'Side street'}</p>
-          <Progress done={ride.metre / ride.length} text={`${kmText(Math.max(0, ride.length - ride.metre))} to go`} />
+          <Progress
+            done={ride.metre / ride.length}
+            text={`${kmText(Math.max(0, ride.length - ride.metre))} to go`}
+          />
         </>
       ) : null}
       <div className="ride-do">
@@ -87,7 +106,12 @@ function MetroRide({ ride }: { ride: Extract<Ride, { kind: 'metro' }> }) {
       </ol>
       <p className="ride-foot">
         <span>{ride.underground ? 'In the tunnel' : 'Above the road'}</span>
-        {'speechSynthesis' in globalThis ? <Announcer next={ride.stopped || !ride.next ? ride.station : ride.next} stopped={ride.stopped} /> : null}
+        {'speechSynthesis' in globalThis ? (
+          <Announcer
+            next={ride.stopped || !ride.next ? ride.station : ride.next}
+            stopped={ride.stopped}
+          />
+        ) : null}
       </p>
     </>
   );

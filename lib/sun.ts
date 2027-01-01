@@ -21,7 +21,9 @@ export function sunAt(ms: number): SunPosition {
   const sidereal = (18.697374558 + 24.06570982441908 * d) * 15 + LON0;
   const h = sidereal * RAD - ra;
   const lat = LAT0 * RAD;
-  const alt = Math.asin(Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(h));
+  const alt = Math.asin(
+    Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(h),
+  );
   const az = Math.atan2(-Math.sin(h), Math.tan(dec) * Math.cos(lat) - Math.sin(lat) * Math.cos(h));
   return { altitude: alt / RAD, azimuth: (az / RAD + 360) % 360 };
 }

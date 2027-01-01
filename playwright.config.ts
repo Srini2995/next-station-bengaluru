@@ -14,13 +14,25 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     trace: 'on-first-retry',
     // Machines without a graphics card draw the city in software.
-    launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], ...(executablePath ? { executablePath } : {}) },
+    launchOptions: {
+      args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+      ...(executablePath ? { executablePath } : {}),
+    },
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] }, testIgnore: /city\.spec/ },
     { name: 'phone', use: { ...devices['Pixel 7'] }, testIgnore: /city\.spec/ },
     // Drawing in software needs the whole machine, so these run one at a time.
-    { name: 'city', use: { ...devices['Desktop Chrome'], viewport: { width: 640, height: 400 } }, testMatch: /city\.spec/, fullyParallel: false },
+    {
+      name: 'city',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 640, height: 400 } },
+      testMatch: /city\.spec/,
+      fullyParallel: false,
+    },
   ],
-  webServer: { command: `npx next start -p ${PORT}`, port: PORT, reuseExistingServer: !process.env.CI },
+  webServer: {
+    command: `npx next start -p ${PORT}`,
+    port: PORT,
+    reuseExistingServer: !process.env.CI,
+  },
 });

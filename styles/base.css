@@ -60,7 +60,8 @@
     --edge: clamp(1rem, 3.4vw, 3rem);
     --top: 4.5rem;
     --sign: 5px;
-    font-family: var(--latin), var(--kannada), 'Nirmala UI', 'Noto Sans Kannada', system-ui, sans-serif;
+    font-family:
+      var(--latin), var(--kannada), 'Nirmala UI', 'Noto Sans Kannada', system-ui, sans-serif;
     font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
     line-height: 1.5;
     color: var(--ink);

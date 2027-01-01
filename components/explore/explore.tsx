@@ -7,6 +7,7 @@ import { Icon } from '@/components/ui/icons';
 import { Photo } from '@/components/ui/photo';
 import { Labels, type Label } from '@/components/world/labels';
 import { calm, useFrame, useStatus, world } from '@/components/world/store';
+import { useWeather } from '@/components/world/weather';
 import type { Ride, View } from '@/engine/city';
 import type { Shot } from '@/engine/shot';
 import { atSeconds, cityTime, clockText } from '@/lib/clock';
@@ -25,6 +26,7 @@ import type { Leg } from '@/lib/route';
 import { placeById, targetById, targets, type Target } from '@/lib/spots';
 import { sunTimes } from '@/lib/sun';
 import { kmText, nextTrain, planTrip, type Trip } from '@/lib/trip';
+import { inWords } from '@/lib/weather';
 import { placePin, placeShot, stationPin, stationShot } from '@/lib/view';
 import { attachControls } from './controls';
 import { Finder } from './finder';
@@ -109,6 +111,7 @@ const trainFor = (line: LineId, from: string, to: string, ms: number) => {
 
 export function Explore() {
   const status = useStatus();
+  const weather = useWeather();
   const pad = useRef<HTMLDivElement>(null);
   const tools = useRef<ReturnType<typeof attachControls> | null>(null);
   const trail = useRef<Trail | null>(null);
@@ -338,6 +341,7 @@ export function Explore() {
       city.setTime(null);
       city.shift.x = 0;
       city.shift.y = 0;
+      city.clear = false;
     };
     // Runs once, when the city has loaded.
     // oxlint-disable-next-line react-hooks/exhaustive-deps, react/exhaustive-effect-dependencies
@@ -350,6 +354,8 @@ export function Explore() {
     const t = performance.now();
     if (t - beat.current.at < 250) return;
     beat.current.at = t;
+    // Houses in front of a chosen place go down, so that it can be seen.
+    city.clear = picked !== null;
     setRide(s.ride);
     setClock({
       seconds: s.time.seconds,
@@ -413,7 +419,7 @@ export function Explore() {
         className="ex-pad"
         tabIndex={0}
         role="application"
-        aria-label="Map of Bengaluru in 3D. Arrow keys move, plus and minus change the height, Q and E turn. Everything on it can also be found with the search box."
+        aria-label="Map of Bengaluru in 3D. Arrow keys move, and they drive once you’re in a car or an auto. Plus and minus change the height, Q and E turn. Everything on it can also be found with the search box."
       />
       {status === 'ready' ? (
         <Labels
@@ -444,6 +450,11 @@ export function Explore() {
             view={view}
             goal={heading}
             onLeave={leave}
+            onPress={(gas, turn) => world.city!.press(gas, turn)}
+            onHands={(hand) => {
+              if (hand) world.city!.takeWheel();
+              else world.city!.giveWheel();
+            }}
             onView={(v) => {
               world.city!.view = v;
               world.city!.glance.turn = 0;
@@ -609,6 +620,11 @@ export function Explore() {
             >
               {!clock || clock.live ? 'Now' : 'Back to now'}
             </button>
+            {weather && clock?.live ? (
+              <span className="when-sky">
+                {Math.round(weather.temp)} °C, {inWords(weather)}
+              </span>
+            ) : null}
           </p>
           <input
             type="range"
@@ -649,8 +665,8 @@ export function Explore() {
 
       {hint && !said && status === 'ready' && !picked && !ride && !planning ? (
         <p className="ex-hint">
-          Drag to move, scroll or pinch to come closer, right-drag or two fingers to turn. Tap a
-          train to get on.
+          Drag or use the arrow keys to move, scroll or pinch to come closer, right-drag or two
+          fingers to turn. Tap a train to get on.
         </p>
       ) : null}
       <p className={said ? 'ex-hint' : 'hush'} role="status">

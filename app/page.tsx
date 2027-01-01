@@ -3,6 +3,7 @@ import { Footer } from '@/components/chrome/footer';
 import { JsonLd } from '@/components/ui/json-ld';
 import { Journey } from '@/components/journey/journey';
 import { Still } from '@/components/world/still';
+import { places } from '@/content/places';
 import { absolute, site } from '@/lib/site';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
@@ -28,7 +29,7 @@ export default function Home() {
     <>
       <main id="main" className="home">
         <Still id="home" eager />
-        <Journey />
+        <Journey count={places.length} />
       </main>
       <Footer />
       <JsonLd data={data} />

@@ -31,8 +31,9 @@ export function makeSky() {
         c += vec3(.9, .93, 1.) * smoothstep(.99990, .99994, s) * uNight * 1.4 + vec3(.1, .13, .2) * pow(s, 90.) * uNight;
         if (d.y > .01) {
           vec2 p = d.xz / (d.y + .12) * 1.15 + uTime * .0016;
-          float k = smoothstep(.5, .82, fbm(p)) * smoothstep(.01, .22, d.y) * .62;
+          float k = smoothstep(.54 - .44 * uCloud, .84 - .30 * uCloud, fbm(p)) * smoothstep(.01, .22, d.y) * mix(.55, .94, uCloud);
           vec3 cloud = mix(uHaze * 1.06, uGlow * 1.12, pow(s, 2.) * .7 + .2) + uSunCol * .05;
+          cloud *= mix(1., .9 + .34 * noise2(p * 3.1 + 5.), uCloud);
           c = mix(c, cloud, k * mix(.16, 1., day));
           vec2 g = d.xz / (1. + d.y) * 190.;
           float star = hash2(floor(g));

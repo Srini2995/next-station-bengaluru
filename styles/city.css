@@ -157,7 +157,7 @@
     position: absolute;
     inset: auto var(--edge) 6rem;
     display: grid;
-    grid-template-columns: auto minmax(15rem, 32rem) auto;
+    grid-template-columns: auto minmax(15rem, 32rem) minmax(auto, max-content);
     justify-content: space-between;
     align-items: center;
     gap: 1.2rem clamp(1.5rem, 3vw, 3.5rem);
@@ -169,6 +169,11 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
+  }
+  @media (min-width: 82rem) {
+    .hero-do {
+      flex-wrap: nowrap;
+    }
   }
   .live {
     display: grid;
@@ -262,6 +267,200 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.7rem 1.2rem;
+  }
+
+  /* Drag anywhere on the picture to look around. Up and down still scroll on a touch screen. */
+  .journey {
+    touch-action: pan-y pinch-zoom;
+  }
+  html[data-city='ready'] .journey {
+    cursor: grab;
+  }
+  html[data-city='ready'] .journey[data-held] {
+    cursor: grabbing;
+    user-select: none;
+  }
+  .journey :is(.stop, .hero-side, .strip, .visit) {
+    cursor: auto;
+  }
+  .hero-say {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .hero-keys {
+    color: #cfdfd7;
+    font-size: 0.92rem;
+  }
+  kbd {
+    display: inline-block;
+    padding: 0 0.4em 0.08em;
+    border-radius: 3px;
+    background: var(--enamel-2);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+  }
+  @media (pointer: coarse) {
+    .hero-keys {
+      display: none;
+    }
+  }
+
+  /* The list of places, and one place, over the trip. */
+  .visit {
+    position: fixed;
+    inset: calc(var(--top) + 0.6rem) auto 5.4rem var(--edge);
+    z-index: 19;
+    display: grid;
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: 0.8rem;
+    width: min(27rem, 100vw - 2 * var(--edge));
+    padding: 1.1rem 1.2rem 1.2rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-radius: var(--sign);
+    background: var(--lime);
+  }
+  .visit > h2 {
+    font-size: 1.7rem;
+  }
+  .visit h2:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  .visit > .board {
+    justify-self: start;
+    margin-right: 3rem;
+  }
+  .visit > .close {
+    position: sticky;
+    top: 0;
+    justify-self: end;
+    margin: -0.6rem -0.7rem -3.6rem 0;
+    border-radius: 50%;
+    background: var(--lime);
+  }
+  .visit[data-place] > picture {
+    overflow: hidden;
+    border-radius: 3px;
+  }
+  .visit[data-place] > picture img {
+    width: 100%;
+    height: clamp(8rem, 26svh, 14rem);
+    object-fit: cover;
+  }
+  .visit-secret {
+    padding: 0.8rem 1rem;
+    border-radius: var(--sign);
+    background: var(--lime-2);
+  }
+  .visit-find input {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0 0.8rem;
+    border: 2px solid var(--enamel);
+    border-radius: var(--sign);
+    background: #fff;
+    font-weight: 500;
+  }
+  .visit h3 {
+    margin: 0.7rem 0 0.35rem;
+    font-size: 1.05rem;
+  }
+  .visit li button {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    align-items: center;
+    gap: 0.8rem;
+    width: 100%;
+    min-height: 3.4rem;
+    padding: 0.25rem 0.3rem;
+    border-radius: 3px;
+    text-align: left;
+    line-height: 1.2;
+  }
+  .visit li button:hover,
+  .visit li button[aria-current] {
+    background: var(--lime-2);
+  }
+  .visit li [lang='kn'] {
+    display: block;
+    color: var(--ink-2);
+  }
+  .visit li picture {
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  .visit li img {
+    width: 4.5rem;
+    height: 3rem;
+    object-fit: cover;
+  }
+  .visit-move {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0.6rem;
+    padding-top: 0.7rem;
+    border-top: 2px solid var(--lime-2);
+    font-size: 0.9rem;
+    line-height: 1.15;
+  }
+  .visit-move button {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    font-weight: 500;
+    text-align: left;
+  }
+  .visit-move button:last-child {
+    justify-content: end;
+    text-align: right;
+  }
+  .visit-move button:hover {
+    text-decoration: underline;
+  }
+  .visit-move svg {
+    flex: none;
+  }
+  /* The cards of the trip make room. */
+  .journey[data-open] :is(.stop, .hero > *),
+  .journey[data-open] .hero::before {
+    visibility: hidden;
+  }
+  @media (max-width: 62rem) {
+    .visit {
+      inset: auto 0.5rem 4.5rem;
+      width: auto;
+      max-height: 44svh;
+      padding: 0.9rem 1rem 1rem;
+    }
+    .visit:not([data-place]) {
+      max-height: 78svh;
+    }
+    .visit[data-place] > picture img {
+      height: 7.5rem;
+    }
+    .visit > .board :is([lang], b, span) {
+      font-size: 1.15rem;
+    }
+  }
+
+  .strip-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0 0.9rem;
+    border-radius: var(--sign);
+    background: var(--marigold);
+    color: #1c1600;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .strip-all:hover {
+    background: #ffc64f;
   }
 
   .strip {

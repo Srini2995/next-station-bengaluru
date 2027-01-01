@@ -322,6 +322,61 @@
     background: #fff;
     color: var(--ink);
   }
+  .ride-speed {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .ride-speed b {
+    font-size: 1.65rem;
+    line-height: 1;
+  }
+  .ride-speed span {
+    margin-left: auto;
+    color: #cfdfd7;
+  }
+  .pedals {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.35rem;
+  }
+  .pedals button {
+    display: grid;
+    place-items: center;
+    height: 2.9rem;
+    border-radius: var(--sign);
+    background: var(--enamel-2);
+    touch-action: none;
+    user-select: none;
+  }
+  .pedals button:nth-child(3) {
+    margin-left: 0.5rem;
+  }
+  .pedals button:hover {
+    background: #2c5d4f;
+  }
+  .pedals button:active {
+    background: #fff;
+    color: var(--ink);
+  }
+  .pedals button[data-go]:active {
+    background: var(--marigold);
+  }
+  .ride-hands button {
+    min-height: 1.75rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  @media (pointer: coarse) {
+    .keys-only {
+      display: none;
+    }
+  }
+  .ride-note {
+    font-size: 0.9rem;
+    color: #cfdfd7;
+  }
   .ride-progress {
     font-variant-numeric: tabular-nums;
   }
@@ -513,6 +568,15 @@
     background: none;
     color: #8fe0ae;
     padding: 0;
+  }
+  .when-sky {
+    white-space: nowrap;
+    color: #cfdfd7;
+  }
+  @media (max-width: 82rem) {
+    .when-sky {
+      display: none;
+    }
   }
   /* The day as a strip: night, sunrise, daylight, sunset, night. */
   .when input[type='range'] {

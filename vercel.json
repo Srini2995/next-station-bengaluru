@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "data-request": false,
+      "raw-data": false,
+      "raw-photos": false,
+      "pictures-request": false,
+      "pictures": false
+    }
+  }
+}

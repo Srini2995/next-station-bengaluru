@@ -45,6 +45,7 @@ const through =
     return mix(shots[i]!, shots[i + 1]!, settle(k - i));
   };
 
+/** In a stop with two cards, the second one takes over at the middle. The camera changes its subject there too. */
 export function makeTour(city: City, tall: boolean) {
   const far = tall ? 1.28 : 1;
   const wide = (s: Shot): Shot => ({ ...s, distance: s.distance * far });
@@ -52,9 +53,10 @@ export function makeTour(city: City, tall: boolean) {
   const follow = (p: Puppet, side: number, near: number, tilt: number, eye = 2.5): Shot => {
     const pose = city.puppetPose(p);
     const heading = (Math.atan2(pose.dx, -pose.dz) * 180) / Math.PI;
-    const up = pose.y - city.terrain.height(pose.x, pose.z) + eye;
+    const rail = pose.y - city.terrain.height(pose.x, pose.z);
+    const up = rail + eye;
     if (pose.underground)
-      return { x: pose.x, z: pose.z, up, distance: 15, turn: heading + 9, tilt: 4 };
+      return { x: pose.x, z: pose.z, up: rail + 2.5, distance: 15, turn: heading + 9, tilt: 4 };
     return { x: pose.x, z: pose.z, up, distance: near * far, turn: heading + side, tilt };
   };
 
@@ -119,15 +121,15 @@ export function makeTour(city: City, tall: boolean) {
       id: 'hebbal',
       time: [8.1, 8.5],
       at: { x: 300, z: -7600 },
-      puppet: (t) => (t < 0.72 ? drive(t / 0.72) : drive(1)),
+      puppet: (t) => drive(Math.min(1, t / 0.6)),
       shot: (t) => {
-        const car = follow(drive(Math.min(1, t / 0.72)), 24, 42, 17, 2);
-        return t < 0.62
+        const car = follow(drive(Math.min(1, t / 0.6)), 15, 40, 13, 5.5);
+        return t < 0.44
           ? car
           : mix(
               car,
               { ...palace, turn: palace.turn - 360 * Math.round((palace.turn - car.turn) / 360) },
-              settle(Math.min(1, (t - 0.62) / 0.24)),
+              settle(Math.min(1, (t - 0.44) / 0.18)),
             );
       },
     },
@@ -145,13 +147,13 @@ export function makeTour(city: City, tall: boolean) {
       time: [9.15, 9.35],
       at: { x: 1700, z: 400 },
       puppet: purple,
-      shot: (t) => follow(purple(t), 46, 84, 15),
+      shot: (t) => follow(purple(t), 36, 120, 14, 6),
     },
     {
       id: 'market',
       time: [11.5, 12.2],
       at: { x: -1566, z: 1548 },
-      puppet: (t) => (t > 0.42 ? green((t - 0.42) / 0.58) : null),
+      puppet: (t) => (t > 0.5 ? green((t - 0.5) / 0.5) : null),
       shot: (t) => {
         const market = wide({
           x: -1566,
@@ -161,8 +163,8 @@ export function makeTour(city: City, tall: boolean) {
           turn: 338 + t * 50,
           tilt: 22,
         });
-        const ride = follow(green(Math.max(0, (t - 0.42) / 0.58)), 50, 84, 15);
-        return t < 0.34 ? market : flight(market, ride, Math.min(1, (t - 0.34) / 0.14));
+        const ride = follow(green(Math.max(0, (t - 0.5) / 0.5)), 38, 120, 14, 6);
+        return t < 0.46 ? market : flight(market, ride, Math.min(1, (t - 0.46) / 0.13));
       },
     },
     {
@@ -171,8 +173,10 @@ export function makeTour(city: City, tall: boolean) {
       at: { x: -434, z: 3308 },
       shot: through(
         wide({ x: -434, z: 3308, up: 6, distance: 190, turn: 52, tilt: 17 }),
+        wide({ x: -434, z: 3308, up: 6, distance: 210, turn: 65, tilt: 18 }),
         wide({ x: -434, z: 3308, up: 6, distance: 230, turn: 78, tilt: 19 }),
         wide({ x: -141, z: 3441, up: 6, distance: 74, turn: 384, tilt: 12 }),
+        wide({ x: -141, z: 3441, up: 6, distance: 88, turn: 396, tilt: 13 }),
         wide({ x: 300, z: 0, up: 0, distance: 10_500, turn: 360, tilt: 48 }),
       ),
     },
@@ -200,7 +204,7 @@ export function makeTour(city: City, tall: boolean) {
       time: [19.3, 19.45],
       at: { x: 5400, z: 8200 },
       puppet: yellow,
-      shot: (t) => follow(yellow(t), 42, 92, 13),
+      shot: (t) => follow(yellow(t), 34, 126, 13, 6),
     },
     {
       id: 'night',

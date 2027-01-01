@@ -12,6 +12,11 @@ const paths = {
   right: 'M18.500 9.500A7 7 0 1 0 19 14M18.500 4.500v5h-5',
   tilt: 'M4 17.500h16M6.500 17.500 10 6.500h4l3.500 11M12 3.500V2M9 12h6',
   swap: 'M8 4v15M8 19l-3.500-3.500M8 19l3.500-3.500M16 20V5M16 5l-3.500 3.500M16 5l3.500 3.500',
+  north: 'M12 19V5M6 11l6-6 6 6',
+  south: 'M12 5v14M6 13l6 6 6-6',
+  west: 'M19 12H5M11 6l-6 6 6 6',
+  east: 'M5 12h14M13 6l6 6-6 6',
+  list: 'M9 6h11M9 12h11M9 18h11M4.500 6h.010M4.500 12h.010M4.500 18h.010',
 } as const;
 
 export type IconName = keyof typeof paths;

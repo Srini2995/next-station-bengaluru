@@ -4,7 +4,7 @@ const STONE = '#b7aa94';
 const LIGHT = '#cdc1ab';
 
 /** A southern gateway tower: storeys that get smaller, crowned by a barrel roof with a row of pots. The gate looks along z. */
-function gopura(
+export function gopura(
   s: Solid,
   x: number,
   z: number,
@@ -77,7 +77,7 @@ function gopura(
 }
 
 /** The tower over a shrine: a square pyramid with a ribbed dome. */
-function vimana(
+export function vimana(
   s: Solid,
   x: number,
   z: number,
@@ -113,7 +113,7 @@ function vimana(
 }
 
 /** A flat-roofed hall of stone pillars. */
-function hall(
+export function hall(
   s: Solid,
   x: number,
   z: number,
@@ -143,7 +143,7 @@ function hall(
     }
 }
 
-const walls = (s: Solid, w: number, d: number, h: number, gap: number) => {
+export const walls = (s: Solid, w: number, d: number, h: number, gap: number) => {
   s.ink('#c2b59e');
   for (const k of [-1, 1])
     s.box((k * w) / 2, 0, 0, 1, h, d).box(k * (w / 4 + gap / 4), 0, d / 2, w / 2 - gap / 2, h, 1);

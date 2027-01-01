@@ -44,6 +44,7 @@ export function PlaceView({ shot, pin }: { shot: Shot; pin?: Label }) {
     city.shift.x = 0;
     city.shift.y = 0.1;
     city.spin = calm() ? 0 : 0.7;
+    city.clear = true;
     const dark = sunAt(Date.now()).altitude < 4;
     city.setTime(dark ? lightHour(shot.turn) * 3600 : null);
     const far = Math.hypot(city.shot.x - to.x, city.shot.z - to.z) > 30_000;
@@ -53,6 +54,7 @@ export function PlaceView({ shot, pin }: { shot: Shot; pin?: Label }) {
       city.setTime(null);
       city.shift.y = 0;
       city.spin = 0;
+      city.clear = false;
     };
   }, [status, shot]);
 

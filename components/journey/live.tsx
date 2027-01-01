@@ -1,11 +1,16 @@
 'use client';
+import type { Route } from 'next';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { clockText, cityTime, DAY } from '@/lib/clock';
+import { useWeather } from '@/components/world/weather';
+import { inWords } from '@/lib/weather';
 import { lines, serviceOn, startsOf, patterns, trainsAt } from '@/lib/metro';
 
 /** What is running right now, like the display on a platform. */
 export function Live() {
   const [ms, setMs] = useState<number | null>(null);
+  const weather = useWeather();
   useEffect(() => {
     const tick = () => setMs(Date.now());
     tick();
@@ -29,6 +34,11 @@ export function Live() {
       <p className="live-time">
         <b>{t ? clockText(t.seconds) : '--:--'}</b> <span>in Bengaluru now</span>
       </p>
+      {weather ? (
+        <p>
+          {Math.round(weather.temp)} °C, {inWords(weather)}
+        </p>
+      ) : null}
       {note ? (
         <p>{note}</p>
       ) : (
@@ -43,7 +53,8 @@ export function Live() {
         </ul>
       )}
       <p className="live-note">
-        {note ? 'By the timetable.' : 'Metro trains out at this minute, by the timetable.'}
+        {note ? 'By the timetable.' : 'Metro trains out at this minute, by the timetable.'}{' '}
+        <Link href={'/about#real' as Route}>What is real here?</Link>
       </p>
     </div>
   );

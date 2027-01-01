@@ -10,15 +10,16 @@ import { Metro, type Pose } from './metro';
 import { makeMist } from './mist';
 import { Roads, type Drive } from './roads';
 import { Shadows } from './shadow';
-import { flight, lerp, type Shot } from './shot';
+import { flight, lerp, smoothstep, type Shot } from './shot';
+import { makeRain } from './rain';
 import { makeSky } from './sky';
-import { solidMaterial, solidShadow } from './solid';
+import { paintMaterial, solidShadow } from './solid';
 import { LEVELS, Stage } from './stage';
 import { Terrain } from './terrain';
 import { Tiles } from './tiles';
 import { Path, smooth } from './track';
-import { Traffic } from './traffic';
-import { auto, bus, car } from './vehicles';
+import { Traffic, type Own } from './traffic';
+import { auto, bus, hatch } from './vehicles';
 
 export type View = 'beside' | 'front' | 'window';
 export type Wheels = 'car' | 'auto' | 'bus' | 'walk';
@@ -43,6 +44,9 @@ export type Ride =
       speed: number;
       road: string;
       done: boolean;
+      /** The visitor steers. Then `metre` and `length` say nothing, and `away` is the distance to the goal. */
+      hand: boolean;
+      away: number;
     };
 
 export interface FrameState {
@@ -72,8 +76,20 @@ export interface Led {
   shift?: { x: number; y: number };
 }
 
+/** Driven by hand: where it is, where it points (radians, 0 is north), and the road it is on. */
+interface Hand {
+  x: number;
+  y: number;
+  z: number;
+  heading: number;
+  slope: number;
+  road: string;
+}
+
 interface Going {
   wheels: Exclude<Wheels, 'bus'>;
+  to: { x: number; z: number };
+  hand: Hand | null;
   path: Path;
   drive: Drive;
   metre: number;
@@ -94,6 +110,9 @@ export class City {
   private readonly shadows = new Shadows();
   private readonly sky = makeSky();
   private readonly mist = makeMist();
+  private readonly rain = makeRain();
+  /** What it is like outside right now. Shown only while the clock says now. */
+  weather: { cloud: number; rain: number; code: number } | null = null;
   private readonly stop = new AbortController();
   private frame = 0;
   private last = 0;
@@ -104,12 +123,17 @@ export class City {
     null;
   private train: string | null = null;
   private below = false;
+  /** 1 while the camera stays low, under a metro line. */
+  private low = 0;
   private onBus: RunningBus | null = null;
   private going: Going | null = null;
   view: View = 'beside';
   /** Turned by hand during a ride: degrees sideways, degrees down, and zoom. */
   readonly glance = { turn: 0, tilt: 0, zoom: 1 };
   private puppet: Puppet | null = null;
+  /** What the visitor rides on the road, and how far its wheels have turned, in metres. */
+  private own: Own | null = null;
+  private readonly roll = { value: 0 };
   private readonly wheels: Record<'car' | 'auto' | 'bus', Mesh>;
   private shadowAt = { x: Infinity, z: 0, r: 0, sun: 0, time: 0 };
   private level = 2;
@@ -125,6 +149,9 @@ export class City {
   director: ((dt: number) => Led | null) | null = null;
   /** Turns slowly around what it looks at, in degrees a second, while nothing else moves the camera. */
   spin = 0;
+  /** Keeps the view of what the camera looks at free of houses and trees. Always on during rides. */
+  clear = false;
+  private cleared = 0;
   /** Moves the middle of the picture, as a share of its size, to leave room for text. */
   readonly shift = { x: 0, y: 0 };
 
@@ -146,7 +173,7 @@ export class City {
         if (ink.getX(i) > 0.99 && ink.getY(i) < 0.01 && ink.getZ(i) > 0.99)
           ink.setXYZ(i, c.r, c.g, c.b);
       }
-      const m = new Mesh(g, solidMaterial());
+      const m = new Mesh(g, paintMaterial(this.roll));
       m.userData.shadow = solidShadow;
       m.visible = false;
       m.frustumCulled = false;
@@ -154,7 +181,7 @@ export class City {
       return m;
     };
     this.wheels = {
-      car: vehicle(car(), '#b23a31'),
+      car: vehicle(hatch(), '#b3261e'),
       auto: vehicle(auto(), '#15803f'),
       bus: vehicle(bus(), '#2d6cb3'),
     };
@@ -196,6 +223,7 @@ export class City {
       this.traffic.group,
       this.landmarks.group,
       this.mist.mesh,
+      this.rain,
     );
     metro.under.visible = false;
     this.resize();
@@ -219,7 +247,10 @@ export class City {
     this.shadows.resize(l.shadow);
     this.shadowAt.x = Infinity;
     if (this.tiles) this.tiles.detail = { reach: l.reach, density: l.density, trees: l.trees };
-    if (this.traffic) this.traffic.size = l.traffic;
+    if (this.traffic) {
+      this.traffic.size = l.traffic;
+      this.traffic.near = l.close;
+    }
   }
 
   resize() {
@@ -343,9 +374,104 @@ export class City {
     if (!drive) return null;
     this.leave();
     const points = smooth([...drive.points], wheels === 'walk' ? 4 : 7, 3);
-    this.going = { wheels, drive, path: new Path(points), metre: 0, speed: 0 };
+    this.going = {
+      wheels,
+      to: { x: to.x, z: to.z },
+      hand: null,
+      drive,
+      path: new Path(points),
+      metre: 0,
+      speed: 0,
+    };
     this.view = wheels === 'walk' ? 'front' : 'beside';
     return drive;
+  }
+
+  /** Pedals and wheel, from -1 to 1. Anything but rest takes over the driving. */
+  readonly pedals = { gas: 0, turn: 0 };
+
+  /** True when the arrow keys can drive what the visitor is in. */
+  get drives() {
+    return this.going !== null;
+  }
+
+  press(gas: number, turn: number) {
+    this.pedals.gas = gas;
+    this.pedals.turn = turn;
+    if (this.going && !this.going.hand && (gas || turn)) this.takeWheel();
+  }
+
+  /** From being driven to driving. */
+  takeWheel() {
+    const g = this.going;
+    if (!g || g.hand) return;
+    const p = this.puppetPose({ kind: g.wheels, path: g.path, metre: g.metre });
+    const left = g.wheels === 'walk' ? 4.4 : 2;
+    g.hand = {
+      x: p.x + p.dz * left,
+      y: p.y,
+      z: p.z - p.dx * left,
+      heading: Math.atan2(p.dx, -p.dz),
+      slope: p.dy,
+      road: this.roadAt(g),
+    };
+  }
+
+  /** Back to being driven, from here to the same goal. */
+  giveWheel() {
+    const g = this.going;
+    if (!g?.hand) return;
+    const [{ wheels, to, speed }, view] = [g, this.view];
+    const drive = this.roads.drive(g.hand, to);
+    if (!drive) return;
+    const points = smooth([...drive.points], wheels === 'walk' ? 4 : 7, 3);
+    this.going = { wheels, to, hand: null, drive, path: new Path(points), metre: 0, speed };
+    this.view = view;
+  }
+
+  private steer(g: Going, hand: Hand, dt: number): Pose {
+    const { gas, turn } = this.pedals;
+    const foot = g.wheels === 'walk';
+    const [top, pull, back] = foot
+      ? [2.4, 5, 1.4]
+      : g.wheels === 'auto'
+        ? [12, 3, 3]
+        : [18, 4.2, 4];
+    if (gas > 0) g.speed += pull * gas * dt * (1 - g.speed / top);
+    else if (gas < 0) g.speed = Math.max(-back, g.speed - (g.speed > 0 ? 11 : 3) * dt * -gas);
+    else g.speed *= Math.exp(-dt * (foot ? 6 : 0.55));
+    if (Math.abs(g.speed) < 0.03 && gas === 0) g.speed = 0;
+    // A car turns only while it rolls, and less sharply when it is fast.
+    const grip = foot
+      ? 1.9
+      : Math.max(-1, Math.min(1, g.speed / 5)) * (1.5 / (1 + Math.abs(g.speed) / 11));
+    hand.heading += turn * grip * dt;
+    const [dx, dz] = [Math.sin(hand.heading), -Math.cos(hand.heading)];
+    hand.x += dx * g.speed * dt;
+    hand.z += dz * g.speed * dt;
+    const road = this.roads.surface(hand.x, hand.z, hand.y);
+    if (road) {
+      const edge = foot ? road.half + 1.5 : Math.max(0.4, road.half - 1);
+      if (road.off > edge) {
+        // The kerb: slide along it, and lose some speed.
+        const k = edge / road.off;
+        hand.x = road.x + (hand.x - road.x) * k;
+        hand.z = road.z + (hand.z - road.z) * k;
+        if (!foot) g.speed *= Math.exp(-dt * 0.9);
+      }
+      const along = dx * road.dx + dz * road.dz;
+      if (!foot && Math.abs(along) > 0.72 && turn === 0) {
+        // With both hands off the wheel the car follows the bend.
+        const way = Math.atan2(road.dx * Math.sign(along), -road.dz * Math.sign(along));
+        const gap =
+          ((((way - hand.heading) % (Math.PI * 2)) + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+        hand.heading += gap * (1 - Math.exp(-dt * Math.min(3, Math.abs(g.speed) * 0.35)));
+      }
+      hand.y += (road.y - hand.y) * (1 - Math.exp(-dt * 9));
+      hand.slope += (road.dy * along - hand.slope) * (1 - Math.exp(-dt * 6));
+      if (road.name) hand.road = road.name;
+    }
+    return { x: hand.x, y: hand.y, z: hand.z, dx, dy: hand.slope, dz, underground: false };
   }
 
   leave() {
@@ -363,6 +489,8 @@ export class City {
     this.train = null;
     this.onBus = null;
     this.going = null;
+    this.pedals.gas = 0;
+    this.pedals.turn = 0;
     this.glance.turn = 0;
     this.glance.tilt = 0;
     this.glance.zoom = 1;
@@ -406,7 +534,10 @@ export class City {
   ) {
     const m = this.wheels[kind];
     m.visible = true;
-    m.position.set(p.x + p.dz * left, p.y + 0.12, p.z - p.dx * left);
+    const [x, z] = [p.x + p.dz * left, p.z - p.dx * left];
+    if (this.own) this.roll.value += (x - this.own.x) * p.dx + (z - this.own.z) * p.dz;
+    this.own = { x, y: p.y, z, dx: p.dx, dz: p.dz, speed: this.going?.speed ?? 8 };
+    m.position.set(x, p.y + 0.12, z);
     m.rotation.order = 'YXZ';
     m.rotation.y = Math.atan2(-p.dx, -p.dz);
     m.rotation.x = Math.asin(Math.max(-0.3, Math.min(0.3, p.dy ?? 0)));
@@ -414,20 +545,45 @@ export class City {
 
   private rideCamera(
     p: Pose,
-    size: { near: number; side: number; front: number; eye: number },
+    size: {
+      near: number;
+      side: number;
+      tilt: number;
+      lift: number;
+      front: number;
+      eye: number;
+      /** How far back the camera stays when a metro line runs overhead. */
+      under?: number;
+    },
     dt: number,
   ): Shot | null {
     const heading = (Math.atan2(p.dx, -p.dz) * 180) / Math.PI;
     const g = this.glance;
     const { camera } = this.stage;
     if (this.view === 'beside') {
+      // Below a metro line the camera goes low, right behind, so that the deck doesn't come in between.
+      let low = 0;
+      if (size.under) {
+        const a = ((heading + size.side + g.turn) * Math.PI) / 180;
+        const back = size.near * g.zoom * 0.9;
+        const near = Math.min(
+          this.metro.overhead(p.x, p.z),
+          this.metro.overhead(p.x - Math.sin(a) * back, p.z + Math.cos(a) * back),
+        );
+        low = 1 - smoothstep(16, 30, near);
+      }
+      this.low += (low - this.low) * (1 - Math.exp(-dt * 1.8));
+      low = this.low;
+      const lift = p.underground ? 0 : lerp(size.lift * g.zoom, 0.6, low);
       const shot: Shot = {
         x: p.x,
         z: p.z,
-        up: p.y - this.terrain.height(p.x, p.z) + size.eye,
-        distance: (p.underground ? 15 : size.near) * g.zoom,
-        turn: heading + (p.underground ? 8 : size.side) + g.turn,
-        tilt: (p.underground ? 4 : 15) + g.tilt,
+        up: p.y - this.terrain.height(p.x, p.z) + size.eye + lift,
+        distance: p.underground
+          ? 15 * g.zoom
+          : lerp(size.near, size.under ?? size.near, low) * lerp(g.zoom, Math.min(1, g.zoom), low),
+        turn: heading + (p.underground ? 8 : lerp(size.side, 2, low)) + g.turn,
+        tilt: p.underground ? 4 + g.tilt : lerp(size.tilt + g.tilt, 7 + Math.min(4, g.tilt), low),
       };
       // Going into or out of a tunnel is a cut, or the camera would drift through the rock.
       const cut = p.underground !== this.below;
@@ -469,7 +625,7 @@ export class City {
       up: p.y - this.terrain.height(p.x, p.z),
       distance: size.near,
       turn: heading + size.side,
-      tilt: 15,
+      tilt: size.tilt,
     };
     return null;
   }
@@ -494,6 +650,13 @@ export class City {
     }
     camera.up.set(0, 1, 0);
     camera.lookAt(this.look);
+    // The line of sight ends a little before the thing itself, on the ground.
+    const room = Math.min(90, Math.max(7, shot.distance * 0.2));
+    const [fx, fz] = [shot.x - Math.sin(turn) * room, shot.z + Math.cos(turn) * room];
+    env.uEye.value.copy(camera.position);
+    env.uAim.value.set(fx, Math.min(this.look.y, this.terrain.height(fx, fz)), fz);
+    env.uMark.value.set(this.look.x, this.look.y, this.look.z, room);
+    env.uClear.value = shot.up < -4 ? 0 : this.cleared * (1 - smoothstep(900, 2400, shot.distance));
   }
 
   private readonly tick = (now: number) => {
@@ -528,9 +691,20 @@ export class City {
     const hour = time.seconds / 3600;
     const sun = sunAt(ms);
     env.uTime.value += dt;
+    const live = this.weather && Math.abs(ms - Date.now()) < 90_000 ? this.weather : null;
+    const ease = 1 - Math.exp(-dt * 1.2);
+    const wet = live && live.code >= 51 ? Math.min(1, 0.35 + live.rain * 0.5) : 0;
+    env.uCloud.value += ((live?.cloud ?? 0.18) - env.uCloud.value) * ease;
+    env.uRain.value += (wet - env.uRain.value) * ease;
     setSun(sun, hour, time.month + (time.day - 1) / 31);
-    this.metro.update(time, this.puppet?.kind === 'metro' ? this.puppet : null);
+    this.metro.update(
+      time,
+      this.stage.camera.position,
+      this.puppet?.kind === 'metro' ? this.puppet : null,
+    );
     for (const m of Object.values(this.wheels)) m.visible = false;
+    env.uOpen.value.set(1e6, 0);
+    if (!this.going && !(this.puppet && this.puppet.kind !== 'metro')) this.own = null;
 
     let ride: Ride | null = null;
     let shot: Shot | null = null;
@@ -550,66 +724,68 @@ export class City {
         speed: 0,
         underground: pose.underground,
       };
-      shot = this.rideCamera(pose, { near: 74, side: 52, front: 66.4, eye: 2.55 }, dt);
+      shot = this.rideCamera(
+        pose,
+        { near: 112, side: 38, tilt: 14, lift: 8, front: 66.4, eye: 2.55 },
+        dt,
+      );
+      env.uOpen.value.set(pose.y + 4, 0);
       const near = train.along < 0.4 || !w.next ? w.from : w.next;
       this.metro.sign(near.id, train.line);
     } else if (this.onBus && this.buses) {
       const { pose, info } = this.buses.ride(this.onBus, time);
       ride = { kind: 'bus', ...info, speed: 0 };
+      this.own = { ...pose, speed: info.length / Math.max(60, info.seconds) };
+      env.uOpen.value.set(1e6, 7);
       shot = this.rideCamera(
         { ...pose, dy: 0, underground: false },
-        { near: 30, side: 38, front: 6.3, eye: 2.4 },
+        { near: 34, side: 20, tilt: 14, lift: 4, front: 6.3, eye: 2.4, under: 21 },
         dt,
       );
       if (info.metre >= info.length - 5) this.leave();
     } else if (this.going) {
       const g = this.going;
-      const top = (g.wheels === 'walk' ? 1.5 : g.wheels === 'auto' ? 9 : 12) * this.clock.rate;
-      const left = g.path.length - g.metre;
-      // Slow down for bends and for the end.
-      const a = g.path.point(g.metre, { x: 0, y: 0, z: 0 });
-      const b = g.path.point(g.metre + 12, { x: 0, y: 0, z: 0 });
-      const c = g.path.point(g.metre + 26, { x: 0, y: 0, z: 0 });
-      const bend = Math.abs(
-        ((Math.atan2(c.x - b.x, c.z - b.z) - Math.atan2(b.x - a.x, b.z - a.z) + Math.PI * 3) %
-          (Math.PI * 2)) -
-          Math.PI,
-      );
-      const wish = Math.min(top * (1 - Math.min(0.72, bend * 0.9)), Math.max(0, left * 0.6));
-      g.speed += (wish - g.speed) * (1 - Math.exp(-dt * 1.4));
-      g.metre = Math.min(g.path.length, g.metre + g.speed * dt);
-      const pose = this.puppetPose({ kind: g.wheels, path: g.path, metre: g.metre });
-      if (g.wheels !== 'walk') {
-        this.moveWheels(g.wheels, pose, 2);
-        pose.x += pose.dz * 2;
-        pose.z -= pose.dx * 2;
-      } else {
-        pose.x += pose.dz * 4.4;
-        pose.z -= pose.dx * 4.4;
-      }
+      let pose: Pose;
+      let left = g.path.length - g.metre;
+      if (g.hand) {
+        pose = this.steer(g, g.hand, dt);
+        left = Math.hypot(g.to.x - pose.x, g.to.z - pose.z);
+      } else pose = this.cruise(g, left, dt);
+      env.uOpen.value.set(1e6, 6);
+      if (g.wheels !== 'walk') this.moveWheels(g.wheels, pose, 0);
       ride = {
         kind: g.wheels,
         metre: g.metre,
         length: g.path.length,
-        speed: (g.speed / this.clock.rate) * 3.6,
-        road: this.roadAt(g),
-        done: left < 3,
+        speed: (Math.abs(g.speed) / (g.hand ? 1 : this.clock.rate)) * 3.6,
+        road: g.hand?.road ?? this.roadAt(g),
+        done: left < (g.hand ? 70 : 3),
+        hand: g.hand !== null,
+        away: left,
       };
       shot = this.rideCamera(
         pose,
         g.wheels === 'walk'
-          ? { near: 9, side: 0, front: 0, eye: 1.65 }
+          ? { near: 9, side: 0, tilt: 15, lift: 0, front: 0, eye: 1.65 }
           : {
-              near: g.wheels === 'auto' ? 10 : 13,
-              side: 14,
+              near: g.wheels === 'auto' ? 16 : 20,
+              side: 12,
+              tilt: 13,
+              lift: 2.2,
+              under: g.wheels === 'auto' ? 12 : 14,
               front: 0.6,
               eye: g.wheels === 'auto' ? 1.5 : 1.25,
             },
         dt,
       );
     } else {
-      if (this.puppet && this.puppet.kind !== 'metro' && this.puppet.kind !== 'walk')
+      if (this.puppet?.kind === 'metro') {
+        const pose = this.puppetPose(this.puppet);
+        if (!pose.underground) env.uOpen.value.set(pose.y + 4, 0);
+      } else if (this.puppet && this.puppet.kind !== 'walk') {
         this.moveWheels(this.puppet.kind, this.puppetPose(this.puppet), 2);
+        env.uOpen.value.set(1e6, 6);
+      }
       if (this.flying) {
         const f = this.flying;
         const t = Math.min(1, (performance.now() - f.at) / f.for);
@@ -636,10 +812,12 @@ export class City {
       shot = this.smoothShot;
       this.metro.sign(null);
     }
+    const wish = ride ? this.view === 'beside' : Boolean(led) || this.clear;
+    this.cleared += (Number(wish) - this.cleared) * (1 - Math.exp(-dt * 3.2));
     if (shot) {
       this.smoothShot = shot;
       this.place(shot);
-    }
+    } else env.uClear.value = 0;
     this.compose(ride?.kind === 'metro' && ride.underground, hour, dt);
     this.onFrame({
       time,
@@ -650,6 +828,28 @@ export class City {
       shot: this.smoothShot,
       sun: sun.altitude,
     });
+  }
+
+  /** Along the planned way: slower in bends and near the end. */
+  private cruise(g: Going, left: number, dt: number): Pose {
+    const top = (g.wheels === 'walk' ? 1.5 : g.wheels === 'auto' ? 9 : 12) * this.clock.rate;
+    const a = g.path.point(g.metre, { x: 0, y: 0, z: 0 });
+    const b = g.path.point(g.metre + 12, { x: 0, y: 0, z: 0 });
+    const c = g.path.point(g.metre + 26, { x: 0, y: 0, z: 0 });
+    const bend = Math.abs(
+      ((Math.atan2(c.x - b.x, c.z - b.z) - Math.atan2(b.x - a.x, b.z - a.z) + Math.PI * 3) %
+        (Math.PI * 2)) -
+        Math.PI,
+    );
+    const wish = Math.min(top * (1 - Math.min(0.72, bend * 0.9)), Math.max(0, left * 0.6));
+    g.speed += (wish - g.speed) * (1 - Math.exp(-dt * 1.4));
+    g.metre = Math.min(g.path.length, g.metre + g.speed * dt);
+    const pose = this.puppetPose({ kind: g.wheels, path: g.path, metre: g.metre });
+    // Keep left.
+    const side = g.wheels === 'walk' ? 4.4 : 2;
+    pose.x += pose.dz * side;
+    pose.z -= pose.dx * side;
+    return pose;
   }
 
   private roadAt(g: Going) {
@@ -670,6 +870,8 @@ export class City {
             ? o.visible || o !== this.metro.under
             : false;
     this.sky.visible = !under;
+    this.rain.visible = !under && env.uRain.value > 0.02 && e.y - ground < 1500;
+    env.uDeep.value = Number(under);
     for (const o of [
       this.terrain.group,
       this.roads.group,
@@ -700,6 +902,8 @@ export class City {
         height,
         dt * Math.min(3, this.clock.rate),
         hour,
+        e,
+        this.own,
       );
       this.landmarks.next(this.look.x, this.look.z);
       if (this.buses) this.buses.update(cityTime(this.ms), camera);

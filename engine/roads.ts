@@ -37,6 +37,17 @@ interface Stretch {
   points: Point[];
 }
 
+/** The closest point on the middle of a road, and the way the road runs there. */
+export interface Surface extends Point {
+  dx: number;
+  dy: number;
+  dz: number;
+  /** Metres from the middle, and half the width. */
+  off: number;
+  half: number;
+  name: string;
+}
+
 export interface Drive {
   points: Point[];
   metres: number;
@@ -260,7 +271,7 @@ export class Roads {
           vec3 c = street ? vec3(.33, .315, .30) : vec3(.20, .205, .215);
           if (runway) c = vec3(.20, .192, .18);
           if (rail) c = vec3(.30, .25, .22);
-          c *= .9 + n * .2;
+          c *= (.9 + n * .2) * mix(1., grit(vW.xz * 1.3, far), .38);
           float w = fwidth(vUv.y);
           float edge = smoothstep(vHalf, vHalf - max(w * 1.5, .15), abs(vUv.y));
           if (!street && !rail) {
@@ -277,12 +288,19 @@ export class Roads {
           }
           // From high up a road is a thin line, so it is drawn darker to stay readable.
           if (!rail && !runway) c *= mix(1., .5, smoothstep(1200., 5000., far));
+          c *= 1. - .42 * uRain;
           c = lit(c, vec3(0, 1, 0), vW, 1.);
+          // Wet roads shine.
+          if (uRain > .01) {
+            vec3 v = normalize(cameraPosition - vW);
+            float ripple = noise2(vW.xz * 1.3 + uTime) * .25;
+            c = mix(c, mix(uHaze, uZenith, clamp(v.y + ripple, 0., 1.)), uRain * (.06 + .6 * pow(1. - max(v.y, 0.), 4.)) * (.7 + ripple));
+          }
           // Street lamps: pools of light close by, glowing lines from far away.
           if (uNight > .01 && !rail) {
             float big = street ? .35 : vKind < 3.5 ? 1. : .62;
             float pool = pow(.5 + .5 * cos(vUv.x / 28. * 6.2832), 3.);
-            vec3 lamp = mix(vec3(1., .53, .2), vec3(1., .78, .5), step(.5, hash1(floor(vKind) + 3.)));
+            vec3 lamp = mix(vec3(1., .53, .2), vec3(1., .78, .5), step(.5, hash1(floor(vKind + .5) + 3.)));
             c += lamp * uNight * big * mix(mix(.42, .9, smoothstep(600., 5000., far)), mix(.14, .6, pool), near);
           }
           gl_FragColor = vec4(air(c, vW), edge * mix(vCover, 1., .25) * (street ? smoothstep(5200., 2600., far) : 1.));
@@ -309,14 +327,72 @@ export class Roads {
     };
     lines(small.sx!, small.sz!, small.sn!, 2.6, 10);
     lines(small.rx!, small.rz!, small.rn!, 1.9, 11);
-    for (const [x0, z0, x1, z1] of runways as [number, number, number, number][]) {
+    for (const [x0, z0, x1, z1, half] of runways as [number, number, number, number, number?][]) {
       const points = Array.from({ length: 21 }, (_, i) => {
         const [x, z] = [x0 + ((x1 - x0) * i) / 20, z0 + ((z1 - z0) * i) / 20];
         return { x, y: terrain.height(x, z) + 0.3, z };
       });
-      list.push({ points, half: Math.hypot(x1 - x0, z1 - z0) > 2500 ? 26 : 13, kind: 12 });
+      list.push({
+        points,
+        half: half ?? (Math.hypot(x1 - x0, z1 - z0) > 2500 ? 26 : 13),
+        kind: 12,
+      });
     }
     this.group.add(ribbons(list, material, 3));
+  }
+
+  private grid: Map<string, [stretch: number, part: number][]> | null = null;
+
+  /** The road under a point, or the closest one within reach. `y` keeps a car on its own level of a flyover. */
+  surface(x: number, z: number, y: number): Surface | null {
+    const size = 60;
+    if (!this.grid) {
+      this.grid = new Map();
+      for (const [i, s] of this.stretches.entries())
+        for (let k = 0; k + 1 < s.points.length; k += 1) {
+          const [p, q] = [s.points[k]!, s.points[k + 1]!];
+          const n = Math.ceil(Math.hypot(q.x - p.x, q.z - p.z) / 30) || 1;
+          let last = '';
+          for (let j = 0; j <= n; j += 1) {
+            const key = `${Math.floor((p.x + ((q.x - p.x) * j) / n) / size)},${Math.floor((p.z + ((q.z - p.z) * j) / n) / size)}`;
+            if (key === last) continue;
+            last = key;
+            const cell = this.grid.get(key);
+            if (cell) cell.push([i, k]);
+            else this.grid.set(key, [[i, k]]);
+          }
+        }
+    }
+    let best: Surface | null = null;
+    let score = Infinity;
+    const [cx, cz] = [Math.floor(x / size), Math.floor(z / size)];
+    for (let i = cx - 1; i <= cx + 1; i += 1)
+      for (let j = cz - 1; j <= cz + 1; j += 1)
+        for (const [n, k] of this.grid.get(`${i},${j}`) ?? []) {
+          const s = this.stretches[n]!;
+          const [p, q] = [s.points[k]!, s.points[k + 1]!];
+          const [dx, dz] = [q.x - p.x, q.z - p.z];
+          const l = Math.hypot(dx, dz) || 1;
+          const t = Math.min(1, Math.max(0, ((x - p.x) * dx + (z - p.z) * dz) / (l * l)));
+          const [px, pz, py] = [p.x + dx * t, p.z + dz * t, p.y + (q.y - p.y) * t];
+          const off = Math.hypot(x - px, z - pz);
+          const rank = Math.max(0, off - s.half + 1) + off * 0.02 + Math.abs(py - y) * 2;
+          if (rank < score) {
+            score = rank;
+            best = {
+              x: px,
+              y: py,
+              z: pz,
+              dx: dx / l,
+              dz: dz / l,
+              dy: (q.y - p.y) / l,
+              off,
+              half: s.half,
+              name: s.name,
+            };
+          }
+        }
+    return best;
   }
 
   /** The junction closest to a place, leaving out dead slip roads. */

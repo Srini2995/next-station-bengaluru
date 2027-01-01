@@ -13,6 +13,8 @@ export interface Shot {
 }
 
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+export const smoothstep = (a: number, b: number, v: number) =>
+  settle(Math.min(1, Math.max(0, (v - a) / (b - a))));
 const arc = (a: number, b: number, t: number) => a + (((((b - a) % 360) + 540) % 360) - 180) * t;
 
 /** Between two shots. Distance changes by ratio, so that flying out and in feels even. */

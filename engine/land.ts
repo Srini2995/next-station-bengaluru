@@ -53,6 +53,8 @@ export async function makeLand(terrain: Terrain, signal: AbortSignal) {
           float n = noise2(vW.xz * .013) * .6 + noise2(vW.xz * .06) * .4, f = noise2(vW.xz * .9);
           vec3 c = mix(vec3(.105, .185, .05), vec3(.22, .29, .10), n) * (.82 + f * .36);
           c = mix(c, vec3(.42, .28, .17), smoothstep(.66, .86, noise2(vW.xz * .024 + 4.)) * .5);
+          float far = distance(vW, cameraPosition);
+          c = mix(c, vec3(.34, .31, .13), smoothstep(.52, .8, noise2(vW.xz * .5)) * .45 * smoothstep(300., 60., far)) * grit(vW.xz, far);
           gl_FragColor = vec4(air(lit(c, vec3(0, 1, 0), vW, 1.), vW), 1.);
         }`,
     }),

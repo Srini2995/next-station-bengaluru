@@ -39,7 +39,7 @@ export default function About() {
           </p>
         </header>
 
-        <section>
+        <section id="real">
           <h2>What is real</h2>
           <ul className="plainlist">
             <li>
@@ -66,6 +66,11 @@ export default function About() {
               the clock, and so are the shadows.
             </li>
             <li>
+              <b>The weather is the weather now.</b> Your browser asks{' '}
+              <a href="https://open-meteo.com/">Open-Meteo</a> for the temperature, cloud and rain
+              over the middle of the city. When the clock shows the real time, so does the sky.
+            </li>
+            <li>
               <b>The trees flower in their own months.</b> In January it’s the pink trumpets.
             </li>
           </ul>
@@ -79,16 +84,22 @@ export default function About() {
               the size of the plot. Colours, windows, water tanks and shop boards are made up.
             </li>
             <li>
-              About thirty landmarks are modelled by hand, in code, from photos and plans. They have
-              the right size and place, but not every detail.
+              About fifty landmarks are modelled by hand, in code, from photos and plans. They have
+              the right size and place, but not every detail. Which way some of the smaller temples
+              face is a guess. So are the houses inside Devanahalli Fort and the planes at
+              Yelahanka: the real ones are not on the map.
             </li>
             <li>
               Street trees are planted by a rule along real streets, because nobody has mapped them
               all. Trees in parks stand inside the real parks, but not one by one.
             </li>
             <li>
-              Cars, autos and people on the roads are there for company. They don’t show real
+              Cars, autos, scooters and goods carriers are there for company. They don’t show real
               traffic.
+            </li>
+            <li>
+              When you follow something, or look at a place, the houses in front of it go down into
+              the ground so that you can see it. They come back up behind you.
             </li>
             <li>
               Travel times by road and on foot are estimates. Auto fares follow the meter rates of
@@ -133,6 +144,10 @@ export default function About() {
             <li>
               Heights: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> on
               AWS, from SRTM data courtesy of the U.S. Geological Survey.
+            </li>
+            <li>
+              Weather: <a href="https://open-meteo.com/">Open-Meteo</a>,{' '}
+              <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
             </li>
             <li>
               Type: <a href="https://github.com/EkType/Anek">Anek</a> by Ek Type and{' '}

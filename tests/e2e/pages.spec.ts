@@ -46,7 +46,7 @@ test('every page has its own title, description, address and share picture', asy
 }) => {
   const map = await (await request.get('/sitemap.xml')).text();
   const paths = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
-  expect(paths).toHaveLength(5 + 60 + 88);
+  expect(paths).toHaveLength(5 + 100 + 88);
   const titles = new Set<string>();
   const images = new Set<string>();
   for (const path of paths) {

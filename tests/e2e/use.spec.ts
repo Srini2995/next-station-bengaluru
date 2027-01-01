@@ -1,3 +1,4 @@
+import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { withoutCity } from './helpers';
 
@@ -13,6 +14,30 @@ test('the journey starts, and its strip map follows along', async ({ page, isMob
   const stop = isMobile ? 'Hebbal' : 'Lalbagh';
   await page.locator('.strip a', { hasText: stop }).click();
   await expect(page.locator('.strip [aria-current=step]')).toHaveText(stop);
+});
+
+test('any place can be picked inside the journey', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'All places', exact: true }).click();
+  const panel = page.getByRole('complementary', { name: 'Places' });
+  await expect(panel.getByRole('heading', { name: '100 places' })).toBeVisible();
+  await expect(panel.getByRole('listitem')).toHaveCount(100);
+  const { violations } = await new AxeBuilder({ page }).include('.visit').analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+  await panel.getByRole('searchbox').fill('karaga');
+  await panel.getByRole('button', { name: /Dharmaraya/ }).click();
+  await expect(panel.getByRole('heading', { name: /Dharmaraya Swamy Temple/ })).toBeVisible();
+  await expect(page).toHaveURL(/see=dharmaraya-temple/);
+  const card = await new AxeBuilder({ page }).include('.visit').analyze();
+  expect(card.violations.map((v) => v.id)).toEqual([]);
+  await panel.getByRole('button', { name: 'Kote Venkataramana Temple' }).click();
+  await expect(panel.getByRole('heading', { name: /Kote Venkataramana/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Back to the trip' }).first().click();
+  await expect(panel).toBeHidden();
+  await expect(page).not.toHaveURL(/see=/);
+  // A link straight to a place.
+  await page.goto('/?see=lalbagh');
+  await expect(panel.getByRole('heading', { name: /Lalbagh/ })).toBeVisible();
 });
 
 test('search finds places by their other names, with the keyboard', async ({ page }) => {

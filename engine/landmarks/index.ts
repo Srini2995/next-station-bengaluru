@@ -3,8 +3,29 @@ import places from '@/content/landmarks.json';
 import type { BufferGeometry } from 'three';
 import { Solid, solidMaterial, solidShadow } from '../solid';
 import type { Terrain } from '../terrain';
+import { holyTrinity, infantJesus, stAndrews, stMarks } from './churches';
 import { basilica, bigBanyan, glassHouse, krMarket } from './gardens';
 import { airport, chinnaswamy, kanteerava, planetarium, ubCity, worldTradeCenter } from './modern';
+import {
+  airBase,
+  chowdiahHall,
+  devanahalliFort,
+  dharmaraya,
+  doddaGanesha,
+  ghatiSubramanya,
+  jamiaMasjid,
+  kalakshetra,
+  koteVenkataramana,
+  lokBhavan,
+  lotusHall,
+  mahaBodhi,
+  mayoHall,
+  militaryMemorial,
+  ragigudda,
+  ranganathaswamy,
+  shivoham,
+  terminal,
+} from './more';
 import {
   bangalorePalace,
   bangaloreFort,
@@ -51,15 +72,37 @@ const models: Record<string, () => BufferGeometry> = {
   'kempegowda-tower-gavipura': kempegowdaTower,
   'statue-of-prosperity': kempegowdaStatue,
   airport,
-  kanteerava,
+  'kanteerava-stadium': kanteerava,
   'big-banyan': bigBanyan,
   'nandi-hills': yogaNandeeshwara,
   'bhoga-nandeeshwara': bhogaNandeeshwara,
+  'chowdiah-hall': chowdiahHall,
+  'jamia-masjid': jamiaMasjid,
+  'st-marks-cathedral': stMarks,
+  'holy-trinity-church': holyTrinity,
+  'st-andrews-church': stAndrews,
+  'infant-jesus-church': infantJesus,
+  'dharmaraya-temple': dharmaraya,
+  'kote-venkataramana': koteVenkataramana,
+  ranganathaswamy,
+  ragigudda,
+  'ghati-subramanya': ghatiSubramanya,
+  'dodda-ganesha': doddaGanesha,
+  shivoham,
+  'maha-bodhi': mahaBodhi,
+  'art-of-living': lotusHall,
+  'mayo-hall': mayoHall,
+  'lok-bhavan': lokBhavan,
+  smvt: terminal,
+  'ravindra-kalakshetra': kalakshetra,
+  'devanahalli-fort': devanahalliFort,
+  'military-memorial': militaryMemorial,
+  'yelahanka-air-base': airBase,
 };
 
 /** These have a level floor, so they stand on the highest corner, on a base that hides the slope. */
 const LEVEL = new Set([
-  'kanteerava',
+  'kanteerava-stadium',
   'chinnaswamy-stadium',
   'nandi-hills',
   'bhoga-nandeeshwara',
@@ -100,7 +143,7 @@ export class Landmarks {
       const level = LEVEL.has(place!.id);
       const ground = level ? Math.max(...heights) : low;
       mesh.position.set(px, ground - 0.1, pz);
-      if (level && !place!.id.endsWith('a') && !place!.id.endsWith('stadium')) {
+      if (level && !place!.id.endsWith('stadium')) {
         const drop = ground - low + 3;
         const [w, d] = place!.size as [number, number];
         const base = new Mesh(

@@ -6,6 +6,7 @@
 | Metro lines and timetable      | [Vonter/bmrcl-gtfs](https://github.com/Vonter/bmrcl-gtfs)           | ODbL          | 5 December 2026                  |
 | Bus routes and timetable       | [Vonter/bmtc-gtfs](https://github.com/Vonter/bmtc-gtfs)             | ODbL          | 4 December 2026                  |
 | Heights                        | [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), SRTM | open          | 2000, in 90 m steps              |
+| Weather                        | [Open-Meteo](https://open-meteo.com/), asked by the browser         | CC BY 4.0     | now, every 15 minutes            |
 | Photos                         | Wikimedia Commons                                                   | various       | see `content/photos.json`        |
 | Facts about places             | Wikipedia, Karnataka Tourism and official pages                     | our own words | the source is named on each page |
 

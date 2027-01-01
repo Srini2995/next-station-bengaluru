@@ -228,7 +228,7 @@ export function solidMaterial(extra: Record<string, IUniform> = {}) {
         float on = smoothstep(.25, .7, uNight);
         o = mix(o, c * 1.9 + vec3(.06, .035, .01), vInk.a * on);
         // Landmarks are lit from below at night.
-        o += c * vec3(1., .78, .5) * on * (1. - vInk.a) * .2 * smoothstep(40., 0., vY) * (1. - abs(n.y));
+        o += c * vec3(1., .74, .44) * on * (1. - vInk.a) * (.16 + .5 * exp(-max(vY, 0.) * .05)) * (1. - abs(n.y) * .72);
         gl_FragColor = vec4(air(o, vW), 1.);
       }`,
   });

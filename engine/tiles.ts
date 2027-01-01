@@ -8,7 +8,7 @@ const QUARTER = Math.PI / 2 / 255;
 
 const place = /* glsl */ `
   attribute vec4 aPos; attribute vec4 aDim;
-  varying vec3 vW, vN; varying vec2 vUv; varying float vSeed, vTall, vWide;
+  varying vec3 vW, vN; varying vec2 vUv; flat varying float vSeed, vTall, vWide;
   vec3 stand(vec3 p, out float ground) {
     float c = cos(aDim.z), s = sin(aDim.z);
     ground = aPos.y;
@@ -21,7 +21,7 @@ const buildingVertex = /* glsl */ `
   ${place}
   void main() {
     float h = aPos.w * rise();
-    vec3 p = vec3(position.x * aDim.x, position.y < .5 ? -3. : h, position.z * aDim.y);
+    vec3 p = vec3(position.x * aDim.x, position.y < .5 ? -7. : h, position.z * aDim.y);
     float ground;
     vec3 w = stand(p, ground);
     vW = (modelMatrix * vec4(w.x, w.y + ground, w.z, 1.)).xyz;
@@ -36,7 +36,7 @@ const buildingVertex = /* glsl */ `
 
 const buildingFragment = /* glsl */ `
   ${LIGHT}
-  varying vec3 vW, vN; varying vec2 vUv; varying float vSeed, vTall, vWide;
+  varying vec3 vW, vN; varying vec2 vUv; flat varying float vSeed, vTall, vWide;
 
   // House paint, mixed from the colours you see from any flyover: lime wash, peach, mint, sky, butter, rose.
   vec3 paint(float k) {
@@ -73,7 +73,8 @@ const buildingFragment = /* glsl */ `
       float w = fwidth(vUv.x) + .001;
       c *= 1. - .22 * smoothstep(.55 + w, .5, e) * smoothstep(.0, .1, e) * smoothstep(1400., 400., far);
       c *= .9 + .2 * noise2(vUv * .9 + vSeed * 50.);
-      glow = vec3(1., .74, .45) * .012;
+      // A bulb on the terrace.
+      glow = vec3(1., .74, .45) * (.008 + .5 * step(.86, s1) * step(length(vUv - (vec2(s2, s3) - .5) * vWide * .5), 1.1 + far * .0012));
     } else {
       bool office = vTall > 23. && s1 > .3;
       float fh = office ? 3.7 : 3.2, cw = office ? 1.7 + s2 * 1.5 : 2.5 + s2 * 1.4;
@@ -81,7 +82,7 @@ const buildingFragment = /* glsl */ `
       vec2 id = floor(cell), f = fract(cell);
       vec2 w = fwidth(cell) + 1e-4;
       float clear_ = smoothstep(.55, .16, max(w.x, w.y));
-      vec3 wall = paint(s1) * (.82 + .3 * s3);
+      vec3 wall = paint(s1) * (.70 + .34 * s3);
       // A second colour on the parapet and bands, as most houses have.
       vec3 trim = paint(fract(s1 * 3.7 + .31)) * .9;
       vec3 glass = mix(vec3(.10, .125, .14), uSky * .5 + uHaze * .16, .38 + .3 * s2);
@@ -118,7 +119,12 @@ const buildingFragment = /* glsl */ `
       }
       float on = step(1. - awake, hash2(id * 1.7 + vSeed * 7.));
       vec3 bulb = mix(vec3(1., .66, .33), vec3(.82, .92, 1.), step(.62, hash2(id + 3. + vSeed))) * (.5 + .7 * hash2(id + 9.));
-      glow += mix(vec3(1., .72, .42) * awake * average * .62, bulb * on * win, clear_);
+      // Too far to see single windows: neighbouring ones join into bigger lights, so that towers still sparkle.
+      float join = exp2(ceil(max(0., log2(max(w.x, w.y) * 2.6))));
+      vec2 far2 = floor(cell / join);
+      float some = step(1. - awake * .62, hash2(far2 * 1.7 + vSeed * 7.));
+      vec3 away = mix(vec3(1., .66, .33), vec3(.82, .92, 1.), step(.66, hash2(far2 + 3. + vSeed))) * (.35 + .9 * hash2(far2 + 9.)) * some * mix(.45, .8, average);
+      glow += mix(away + vec3(1., .7, .4) * awake * average * .07, bulb * on * win, clear_);
       ao = mix(.52, 1., smoothstep(0., 7., vUv.y));
     }
     vec3 o = lit(c, n, vW, ao) + glow * uNight * 1.35;
@@ -129,7 +135,7 @@ const buildingFragment = /* glsl */ `
 function roofThings() {
   const parts: [BufferGeometry, number][] = [
     [new BoxGeometry(2.7, 2.7, 3.1).translate(0, 1.35, 0), 0],
-    [new CylinderGeometry(0.72, 0.78, 1.35, 8).translate(0.1, 3.4, 0.5), 1],
+    [new CylinderGeometry(0.72, 0.78, 1.35, 7).translate(0.1, 3.4, 0.5), 1],
     [new BoxGeometry(1.5, 0.9, 1.5).translate(-2.6, 0.45, 0.6), 2],
   ];
   const p: number[] = [];
@@ -137,9 +143,16 @@ function roofThings() {
   const k: number[] = [];
   for (const [g, kind] of parts) {
     const flat = g.toNonIndexed();
-    p.push(...flat.getAttribute('position').array);
-    n.push(...flat.getAttribute('normal').array);
-    for (let i = 0; i < flat.getAttribute('position').count; i += 1) k.push(kind);
+    const [position, normal] = [flat.getAttribute('position').array, flat.getAttribute('normal').array];
+    for (let i = 0; i < position.length; i += 9) {
+      // Nobody sees the underside.
+      if (normal[i + 1]! < -0.9) continue;
+      for (let j = i; j < i + 9; j += 1) {
+        p.push(position[j]!);
+        n.push(normal[j]!);
+      }
+      k.push(kind, kind, kind);
+    }
   }
   return { p: new Float32Array(p), n: new Float32Array(n), k: new Float32Array(k) };
 }
@@ -155,7 +168,7 @@ const TREE_COLOURS = /* glsl */ `
   // How much of the crown is in flower this month.
   float bloom(float k, float m) {
     #define NEAR(a, w) max(0., 1. - min(abs(m - a), 12. - abs(m - a)) / w)
-    if (k > 1.5 && k < 2.5) return NEAR(2.7, 2.5);
+    if (k > 1.5 && k < 2.5) return NEAR(1.7, 3.2);
     if (k > 2.5 && k < 3.5) return NEAR(3.2, 1.8);
     if (k > 3.5 && k < 4.5) return NEAR(4.9, 1.7);
     if (k > 4.5 && k < 5.5) return NEAR(4.3, 2.1) * .8;
@@ -175,7 +188,7 @@ function treeMaterial() {
     vertexShader: /* glsl */ `
       uniform float uTime, uBorn, uMonth;
       attribute vec4 aPos; attribute vec2 aKind; attribute float aBark;
-      varying vec3 vW, vN; varying vec3 vC; varying float vUp;
+      varying vec3 vW, vN; varying float vUp; flat varying vec3 vC, vPetal; flat varying float vBloom;
       ${TREE_COLOURS}
       void main() {
         float s = fract(aPos.x * 3.77 + aPos.z * 1.31), k = aKind.x;
@@ -195,22 +208,32 @@ function treeMaterial() {
         vec3 nn = normal; nn.xz = mat2(cos(a), sin(a), -sin(a), cos(a)) * nn.xz;
         vN = nn; vUp = aBark < .5 ? normal.y : 0.;
         float b = bloom(k, uMonth) * smoothstep(.05, .5, fract(s * 13.7) + .25);
-        float spot = hash(position.xz * 3.1 + s * 9. + position.y);
-        vC = aBark > .5 ? vec3(.20, .155, .115) : mix(leaf(k, fract(s * 7.1)), petal(k), step(spot, b * 1.05) * .94);
+        vC = aBark > .5 ? vec3(.20, .155, .115) : leaf(k, fract(s * 7.1));
+        vPetal = petal(k); vBloom = aBark > .5 ? 0. : b;
         gl_Position = projectionMatrix * viewMatrix * vec4(vW, 1.);
-      }`.replace('varying vec3 vC;', 'varying vec3 vC; float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }'),
+      }`,
     fragmentShader: /* glsl */ `
       ${LIGHT}
-      varying vec3 vW, vN; varying vec3 vC; varying float vUp;
+      varying vec3 vW, vN; varying float vUp; flat varying vec3 vC, vPetal; flat varying float vBloom;
       void main() {
         float far = distance(vW, cameraPosition);
-        float leafy = noise2(vW.xz * 2.6 + vW.y * 1.9) * .55 + noise2(vW.xy * 6.3 + vW.z * 4.1) * .45;
+        #ifdef LEAFY
+          // Ragged edges: the crown thins out where it turns away.
+          float rim = dot(normalize(vN), normalize(cameraPosition - vW));
+          float gap = noise2(vW.xz * 3.1 + vW.y * 2.3) * .6 + noise2(vW.zy * 7.3 + vW.x * 3.) * .4;
+          if (length(vN) > .5 && vUp != 0. && rim < gap * .62 - .06) discard;
+        #endif
+        vec2 p = vW.xz + vec2(vW.y * .83, -vW.y * .71);
+        float clump = noise2(p * 1.35), leafy = clump * .5 + noise2(p * 4.3 + 7.) * .5;
         vec3 n = normalize(vN + (leafy - .5) * .9 * smoothstep(900., 100., far));
-        vec3 c = vC * (.72 + leafy * .6);
+        // Flowers come in clusters, and cover the crown when the month is right.
+        vec3 c = mix(vC, vPetal, smoothstep(.1, -.06, noise2(p * 2.1 + 31.) * .6 + clump * .4 - vBloom * 1.02) * .92 * step(.01, vBloom));
+        vec3 own = c;
+        c *= .74 + leafy * .55;
         // Light through the leaves.
         float through = pow(max(dot(normalize(vW - cameraPosition), uSun), 0.), 3.) * .35;
-        vec3 o = lit(c, n, vW, mix(.5, 1.1, vUp * .5 + .5)) + vC * uSunCol * through * (1. - uNight);
-        o += vC * vec3(1., .7, .4) * uNight * .05;
+        vec3 o = lit(c, n, vW, mix(.5, 1.1, vUp * .5 + .5)) + own * uSunCol * through * (1. - uNight);
+        o += own * vec3(1., .7, .4) * uNight * .05;
         gl_FragColor = vec4(air(o, vW), 1.);
       }`,
   });
@@ -220,9 +243,14 @@ function treeShape(detail: 0 | 1 | 2) {
   const p: number[] = [];
   const n: number[] = [];
   const b: number[] = [];
-  const blobs = detail === 2 ? [[0, 6.4, 0, 3.1], [2, 5.5, 0.9, 2.3], [-1.6, 5.8, 1.5, 2.2], [0.2, 5.3, -2.1, 2.35]] : [[0, 6, 0, 3.7]];
+  const blobs =
+    detail === 2
+      ? [[0, 6.5, 0, 2.9], [2.1, 5.5, 0.9, 2.2], [-1.7, 5.8, 1.6, 2.1], [0.2, 5.2, -2.2, 2.25]]
+      : detail === 1
+        ? [[0.4, 6.4, 0.3, 3], [1.9, 5.5, 0.6, 2.4], [-1.5, 5.6, -0.6, 2.7]]
+        : [[0, 6, 0, 3.7]];
   for (const [x, y, z, r] of blobs as [number, number, number, number][]) {
-    const g = new IcosahedronGeometry(1, detail === 0 ? 0 : 1);
+    const g = new IcosahedronGeometry(1, detail === 2 ? 1 : 0);
     const a = g.getAttribute('position').array;
     for (let i = 0; i < a.length; i += 3) {
       const [vx, vy, vz] = [a[i]!, a[i + 1]!, a[i + 2]!];
@@ -234,7 +262,7 @@ function treeShape(detail: 0 | 1 | 2) {
     }
   }
   if (detail > 0) {
-    const g = new CylinderGeometry(0.16, 0.32, 5, 5, 1, true).translate(0, 2.5, 0).toNonIndexed();
+    const g = new CylinderGeometry(0.16, 0.32, 5, detail === 2 ? 5 : 3, 1, true).translate(0, 2.5, 0).toNonIndexed();
     p.push(...g.getAttribute('position').array);
     n.push(...g.getAttribute('normal').array);
     for (let i = 0; i < g.getAttribute('position').count; i += 1) b.push(1);
@@ -250,10 +278,8 @@ interface Tile {
   group: Group;
   x: number;
   z: number;
-  houses: InstancedBufferGeometry | null;
-  roofs: Mesh | null;
-  trees: [near: Mesh, far: Mesh] | null;
-  counts: [houses: number, trees: number];
+  houses: { x: number; z: number; walls: InstancedBufferGeometry; roofs: Mesh; count: number }[];
+  trees: { x: number; z: number; mesh: Mesh; shapes: InstancedBufferGeometry[]; near: ShaderMaterial; far: ShaderMaterial; count: number }[];
 }
 
 export interface Detail {
@@ -282,6 +308,8 @@ export class Tiles {
   private readonly tree = treeMaterial();
   private readonly thing: ShaderMaterial;
   detail: Detail = { reach: 5200, density: 1, trees: 1 };
+  /** A place the camera will soon reach: its squares are fetched ahead of time. */
+  ahead: { x: number; z: number } | null = null;
   /** Called when a square appears, so that the shadow is redrawn. */
   onChange = () => {};
 
@@ -307,7 +335,7 @@ export class Tiles {
       uniforms,
       vertexShader: /* glsl */ `
         uniform float uTime, uBorn;
-        attribute float aPart; varying float vPart;
+        attribute float aPart; flat varying float vPart;
         ${place}
         void main() {
           float fits = step(7., min(aDim.x, aDim.y)) * step(aPos.w, 40.) * step(.12, fract(aDim.w * 5.7));
@@ -324,7 +352,7 @@ export class Tiles {
         }`,
       fragmentShader: /* glsl */ `
         ${LIGHT}
-        varying vec3 vW, vN; varying vec2 vUv; varying float vSeed, vTall, vWide, vPart;
+        varying vec3 vW, vN; varying vec2 vUv; flat varying float vSeed, vTall, vWide, vPart;
         void main() {
           float k = fract(vSeed * 61.3);
           vec3 c = vPart < .5 ? vec3(.68, .64, .58) * (.8 + .4 * k) : vPart < 1.5 ? (k < .55 ? vec3(.045, .045, .05) : k < .8 ? vec3(.10, .24, .48) : vec3(.78, .78, .76)) : vec3(.5, .5, .5);
@@ -387,65 +415,73 @@ export class Tiles {
       };
       const [bx, bz] = [two(arrays.bx!), two(arrays.bz!)];
       const { bw, bd, ba, bh, ts, tk } = arrays as Record<string, Uint8Array>;
-      const n = bw!.length;
-      // Biggest first, so that drawing fewer of them keeps the ones that matter.
-      const order = Array.from({ length: n }, (_, k) => k).toSorted((a, b) => bw![b]! + bd![b]! + bh![b]! * 2 - (bw![a]! + bd![a]! + bh![a]! * 2));
       const group = new Group();
       group.position.set(ox, 0, oz);
-      const tile: Tile = { group, x: ox + this.size / 2, z: oz + this.size / 2, houses: null, roofs: null, trees: null, counts: [n, ts!.length] };
+      const tile: Tile = { group, x: ox + this.size / 2, z: oz + this.size / 2, houses: [], trees: [] };
       const born = { value: env.uTime.value };
-      const own = (m: ShaderMaterial) => {
+      const own = (m: ShaderMaterial, defines?: Record<string, string>) => {
         const c = m.clone();
         c.uniforms = { ...m.uniforms, uBorn: born };
+        if (defines) c.defines = defines;
         return c;
       };
-      const sphere = new Sphere(new Vector3(this.size / 2, 920, this.size / 2), this.size * 0.8);
-      if (n > 0) {
-        const g = this.instances(n, (k) => {
+      const [wall, shade, thing] = [own(this.house), own(this.shadow), own(this.thing)];
+      const [near, far, treeShade] = [own(this.tree, { LEAFY: '' }), own(this.tree), own(this.treeShadow)];
+      /** Sorts things into smaller squares, so that only what is in view and close is drawn in full. */
+      const split = (n: number, parts: number, x: (k: number) => number, z: (k: number) => number) => {
+        const cells = Array.from({ length: parts * parts }, () => [] as number[]);
+        const at = (v: number) => Math.min(parts - 1, Math.max(0, Math.floor((v / this.size) * parts)));
+        for (let k = 0; k < n; k += 1) cells[at(z(k)) * parts + at(x(k))]!.push(k);
+        const step = this.size / parts;
+        return cells.map((list, c) => ({ list, x: ((c % parts) + 0.5) * step, z: (Math.floor(c / parts) + 0.5) * step, r: step * 0.78 })).filter((c) => c.list.length > 0);
+      };
+      for (const cell of split(bw!.length, 2, bx, bz)) {
+        // Biggest first, so that drawing fewer of them keeps the ones that matter.
+        const order = cell.list.toSorted((a, b) => bw![b]! + bd![b]! + bh![b]! * 2 - (bw![a]! + bd![a]! + bh![a]! * 2));
+        const g = this.instances(order.length, (k) => {
           const o = order[k]!;
           return [bx(o), bz(o), bw![o]!, bd![o]!, ba![o]!, bh![o]!];
         }, ox, oz);
-        g.boundingSphere = sphere;
-        const mesh = new Mesh(g, own(this.house));
-        mesh.userData.shadow = own(this.shadow);
-        group.add(mesh);
-        tile.houses = g;
+        g.boundingSphere = new Sphere(new Vector3(cell.x, this.terrain.height(cell.x + ox, cell.z + oz) + 10, cell.z), cell.r);
+        const mesh = new Mesh(g, wall);
+        mesh.userData.shadow = shade;
         const t = new InstancedBufferGeometry();
         t.setAttribute('position', new BufferAttribute(this.things.p, 3));
         t.setAttribute('normal', new BufferAttribute(this.things.n, 3));
         t.setAttribute('aPart', new BufferAttribute(this.things.k, 1));
         t.setAttribute('aPos', g.getAttribute('aPos'));
         t.setAttribute('aDim', g.getAttribute('aDim'));
-        t.instanceCount = n;
-        t.boundingSphere = sphere;
-        tile.roofs = new Mesh(t, own(this.thing));
-        group.add(tile.roofs);
+        t.instanceCount = order.length;
+        t.boundingSphere = g.boundingSphere;
+        const roofs = new Mesh(t, thing);
+        group.add(mesh, roofs);
+        tile.houses.push({ x: cell.x + ox, z: cell.z + oz, walls: g, roofs, count: order.length });
       }
-      const m = ts!.length;
-      if (m > 0) {
-        const [tx, tz] = [two(arrays.tx!), two(arrays.tz!)];
+      const [tx, tz] = [two(arrays.tx!), two(arrays.tz!)];
+      for (const cell of split(ts!.length, 4, tx, tz)) {
+        const m = cell.list.length;
         const pos = new Float32Array(m * 4);
         const kind = new Float32Array(m * 2);
-        for (let k = 0; k < m; k += 1) {
-          pos.set([tx(k), this.terrain.height(tx(k) + ox, tz(k) + oz), tz(k), ts![k]! / 100], k * 4);
-          kind[k * 2] = tk![k]!;
+        for (const [i, k] of cell.list.entries()) {
+          pos.set([tx(k), this.terrain.height(tx(k) + ox, tz(k) + oz), tz(k), ts![k]! / 100], i * 4);
+          kind[i * 2] = tk![k]!;
         }
         const aPos = new InstancedBufferAttribute(pos, 4);
         const aKind = new InstancedBufferAttribute(kind, 2);
-        const make = (shape: BufferGeometry) => {
+        const sphere = new Sphere(new Vector3(cell.x, this.terrain.height(cell.x + ox, cell.z + oz) + 8, cell.z), cell.r);
+        const shapes = this.treeGeometry.map((shape) => {
           const g = new InstancedBufferGeometry();
           for (const name of ['position', 'normal', 'aBark']) g.setAttribute(name, shape.getAttribute(name));
           g.setAttribute('aPos', aPos);
           g.setAttribute('aKind', aKind);
           g.instanceCount = m;
           g.boundingSphere = sphere;
-          const mesh = new Mesh(g, own(this.tree));
-          group.add(mesh);
-          return mesh;
-        };
-        const near = make(this.treeGeometry[2]);
-        near.userData.shadow = own(this.treeShadow);
-        tile.trees = [near, make(this.treeGeometry[0])];
+          return g;
+        });
+        const mesh = new Mesh(shapes[0]!, far);
+        mesh.userData.shadow = treeShade;
+        group.add(mesh);
+        tile.trees.push({ x: cell.x + ox, z: cell.z + oz, mesh, shapes, near, far, count: m });
       }
       this.live.set(key, tile);
       this.group.add(group);
@@ -467,14 +503,21 @@ export class Tiles {
 
   private close(key: string, tile: Tile) {
     this.group.remove(tile.group);
+    const materials = new Set<ShaderMaterial>();
+    const drop = (g: BufferGeometry, mesh: Mesh) => {
+      for (const name of ['aPos', 'aDim', 'aKind']) g.deleteAttribute(name);
+      g.dispose();
+      materials.add(mesh.material as ShaderMaterial);
+      if (mesh.userData.shadow) materials.add(mesh.userData.shadow as ShaderMaterial);
+    };
     tile.group.traverse((o) => {
-      if (!('isMesh' in o)) return;
-      const mesh = o as Mesh;
-      for (const name of ['aPos', 'aDim', 'aKind']) mesh.geometry.deleteAttribute(name);
-      mesh.geometry.dispose();
-      (mesh.material as ShaderMaterial).dispose();
-      (mesh.userData.shadow as ShaderMaterial | undefined)?.dispose();
+      if ('isMesh' in o) drop((o as Mesh).geometry, o as Mesh);
     });
+    for (const t of tile.trees) {
+      for (const g of t.shapes) drop(g, t.mesh);
+      materials.add(t.near).add(t.far);
+    }
+    for (const m of materials) m.dispose();
     this.live.delete(key);
     const [i, j] = key.split('_').map(Number) as [number, number];
     this.mark(i, j, false);
@@ -492,7 +535,7 @@ export class Tiles {
 
   /** Loads what is near the point the camera looks at, drops what is far, and thins out the distance. */
   update(camera: Camera, lookX: number, lookZ: number) {
-    const { reach, density } = this.detail;
+    const { reach, density, trees } = this.detail;
     const e = camera.position;
     const up = Math.max(0, e.y - this.terrain.height(e.x, e.z));
     // From high up the separate houses can't be told apart, so the big ones and the painted ground are enough.
@@ -502,24 +545,36 @@ export class Tiles {
       const [i, j] = key.split('_').map(Number) as [number, number];
       const [x, z] = [(i + 0.5) * this.size, (j + 0.5) * this.size];
       const d = Math.min(Math.hypot(x - e.x, z - e.z), Math.hypot(x - lookX, z - lookZ) * 1.05);
+      const soon = this.ahead ? Math.hypot(x - this.ahead.x, z - this.ahead.z) : Infinity;
       const tile = this.live.get(key);
       if (tile) {
-        if (d > reach * 1.5 + this.size) {
+        // From very high up every square is drawn the same way, so that none stands out.
+        if (tile.group.visible !== up < 9500) {
+          tile.group.visible = up < 9500;
+          this.mark(i, j, tile.group.visible);
+        }
+        if (Math.min(d, soon) > reach * 1.5 + this.size) {
           this.close(key, tile);
           continue;
         }
-        const eye = Math.hypot(x - e.x, z - e.z, up);
-        const k = eye < 2400 ? 1 : eye < 4200 ? 0.72 : eye < 7000 ? 0.45 : 0.28;
-        if (tile.houses) tile.houses.instanceCount = Math.ceil(tile.counts[0] * Math.min(1, k * density));
-        if (tile.roofs) tile.roofs.visible = eye < 2300 && up < 1300;
-        if (tile.trees) {
-          const close = eye < 2100 && up < 900;
-          tile.trees[0].visible = close;
-          tile.trees[1].visible = !close && eye < 9000;
-          const g = (close ? tile.trees[0] : tile.trees[1]).geometry as InstancedBufferGeometry;
-          g.instanceCount = Math.ceil(tile.counts[1] * this.detail.trees * (eye < 5000 ? 1 : 0.6));
+        for (const h of tile.houses) {
+          const eye = Math.hypot(h.x - e.x, h.z - e.z, up);
+          const k = eye < 2200 ? 1 : eye < 3600 ? 0.75 : eye < 6000 ? 0.48 : 0.3;
+          h.walls.instanceCount = Math.ceil(h.count * Math.min(1, k * density));
+          h.roofs.visible = eye < 1500;
+          (h.roofs.geometry as InstancedBufferGeometry).instanceCount = eye < 900 ? h.count : Math.ceil(h.count * 0.5);
         }
-      } else if (tile === undefined && d < wanted) missing.push([d, key]);
+        for (const t of tile.trees) {
+          const eye = Math.max(0, Math.hypot(t.x - e.x, t.z - e.z, up) - 300) * (1.5 - trees * 0.5);
+          const shape = t.shapes[eye < 260 ? 2 : eye < 900 ? 1 : 0]!;
+          if (t.mesh.geometry !== shape) {
+            t.mesh.geometry = shape;
+            t.mesh.material = shape === t.shapes[2] ? t.near : t.far;
+          }
+          t.mesh.visible = eye < 8500;
+          shape.instanceCount = Math.ceil(t.count * trees * (eye < 3000 ? 1 : 0.6));
+        }
+      } else if (tile === undefined && (d < wanted || soon < 2600)) missing.push([Math.min(d < wanted ? d : Infinity, soon + 4000), key]);
     }
     missing.sort((a, b) => a[0] - b[0]);
     for (const [, key] of missing.slice(0, Math.max(0, 4 - this.loading))) {

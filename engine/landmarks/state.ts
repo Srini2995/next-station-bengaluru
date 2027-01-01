@@ -88,7 +88,7 @@ export function vikasaSoudha() {
 /** Attara Kacheri, the High Court: two floors of Pompeian red with white trim and rows of Ionic columns. */
 export function highCourt() {
   const s = new Solid();
-  const red = '#a93a2b';
+  const red = '#86453a';
   const white = '#eee4d4';
   const [w, d, h] = [262, 42, 13.5];
   const block = (x: number, ww: number, dd: number, hh: number) => {
@@ -114,7 +114,7 @@ export function highCourt() {
 /** The State Central Library (Seshadri Iyer Memorial Hall): bright red, white trim, a round front porch. */
 export function centralLibrary() {
   const s = new Solid();
-  const red = '#b5332a';
+  const red = '#8d473b';
   const white = '#f0e6d6';
   const roof = (x: number, z: number, w: number, d: number, y: number) => s.ink('#8f4a35').gable(x, y, z, w + 1.6, 3.6, d + 1.6, Math.min(w, d) * 0.45);
   s.ink('#c9bba6').box(0, 0, 0, 44, 1, 30);

@@ -1,7 +1,7 @@
 import { Group, Mesh } from 'three';
 import places from '@/content/landmarks.json';
 import type { BufferGeometry } from 'three';
-import { solidMaterial, solidShadow } from '../solid';
+import { Solid, solidMaterial, solidShadow } from '../solid';
 import type { Terrain } from '../terrain';
 import { basilica, bigBanyan, glassHouse, krMarket } from './gardens';
 import { airport, chinnaswamy, kanteerava, planetarium, ubCity, worldTradeCenter } from './modern';
@@ -43,6 +43,9 @@ const models: Record<string, () => BufferGeometry> = {
   'bhoga-nandeeshwara': bhogaNandeeshwara,
 };
 
+/** These have a level floor, so they stand on the highest corner, on a base that hides the slope. */
+const LEVEL = new Set(['kanteerava', 'chinnaswamy-stadium', 'nandi-hills', 'bhoga-nandeeshwara', 'someshwara-temple', 'begur-temple', 'bull-temple']);
+
 /** Models drawn by hand in code, each on its real spot, at its real size and turned the right way. */
 export class Landmarks {
   readonly group = new Group();
@@ -64,8 +67,18 @@ export class Landmarks {
       const [px, pz] = place!.at as [number, number];
       // Stand on the lowest corner, so that nothing floats on a slope.
       const r = Math.min(40, Math.max(...place!.size) / 2);
-      const ground = Math.min(...[[0, 0], [r, r], [-r, r], [r, -r], [-r, -r]].map(([a, b]) => this.terrain.height(px + a!, pz + b!)));
+      const heights = [[0, 0], [r, r], [-r, r], [r, -r], [-r, -r]].map(([a, b]) => this.terrain.height(px + a!, pz + b!));
+      const low = Math.min(...heights);
+      const level = LEVEL.has(place!.id);
+      const ground = level ? Math.max(...heights) : low;
       mesh.position.set(px, ground - 0.1, pz);
+      if (level && !place!.id.endsWith('a') && !place!.id.endsWith('stadium')) {
+        const drop = ground - low + 3;
+        const [w, d] = place!.size as [number, number];
+        const base = new Mesh(new Solid().ink('#9b917f').box(0, -drop, 0, w + 3, drop + 0.05, d + 3).geometry(), this.material);
+        base.userData.shadow = solidShadow;
+        mesh.add(base);
+      }
       mesh.rotation.y = (-place!.turn * Math.PI) / 180;
       mesh.userData.shadow = solidShadow;
       mesh.name = place!.id;

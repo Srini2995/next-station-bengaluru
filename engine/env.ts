@@ -94,12 +94,12 @@ interface Mood {
 /** What the light looks like at each height of the sun, in degrees. Colours are picked by eye from photos of the city. */
 const moods: readonly Mood[] = [
   { at: -14, sun: '#8fa6d8', power: 0.16, sky: '#1b2b4a', bounce: '#1a1a24', haze: '#18233c', glow: '#1c2740', zenith: '#060b19', night: 1 },
-  { at: -6, sun: '#9a9fd0', power: 0.2, sky: '#33456e', bounce: '#2a2530', haze: '#56557c', glow: '#a86f78', zenith: '#141f42', night: 0.9 },
-  { at: -1, sun: '#ff9d6b', power: 0.5, sky: '#6d79a6', bounce: '#4b3d42', haze: '#d3919b', glow: '#ffab70', zenith: '#3a4f86', night: 0.5 },
+  { at: -6, sun: '#9a9fd0', power: 0.2, sky: '#33456e', bounce: '#2a2530', haze: '#6b5c80', glow: '#c27a72', zenith: '#16224a', night: 0.9 },
+  { at: -1, sun: '#ff9d6b', power: 0.5, sky: '#6d79a6', bounce: '#4b3d42', haze: '#e0a08c', glow: '#ffb070', zenith: '#3f4f8c', night: 0.5 },
   { at: 4, sun: '#ffae66', power: 2.3, sky: '#8796bb', bounce: '#6b5646', haze: '#efc3a4', glow: '#ffcf8c', zenith: '#5378b4', night: 0.1 },
-  { at: 14, sun: '#ffd9a6', power: 3, sky: '#92abc8', bounce: '#77685a', haze: '#dfdcd2', glow: '#fff0cf', zenith: '#4d86c6', night: 0 },
-  { at: 40, sun: '#fff1da', power: 3.25, sky: '#94b2cf', bounce: '#7d7263', haze: '#d3e1e8', glow: '#fbf6e8', zenith: '#3b7fc9', night: 0 },
-  { at: 90, sun: '#fff8ec', power: 3.3, sky: '#9ab8d2', bounce: '#82786a', haze: '#d6e4ea', glow: '#ffffff', zenith: '#3478c6', night: 0 },
+  { at: 14, sun: '#ffd9a6', power: 2.65, sky: '#92abc8', bounce: '#77685a', haze: '#d3d9da', glow: '#fff0cf', zenith: '#3f7cc0', night: 0 },
+  { at: 40, sun: '#fff1da', power: 2.7, sky: '#94b2cf', bounce: '#7d7263', haze: '#c3d9e6', glow: '#fbf6e8', zenith: '#2f74c2', night: 0 },
+  { at: 90, sun: '#fff8ec', power: 2.75, sky: '#9ab8d2', bounce: '#82786a', haze: '#d6e4ea', glow: '#ffffff', zenith: '#3478c6', night: 0 },
 ];
 
 const a = new Color();

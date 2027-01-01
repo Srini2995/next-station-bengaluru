@@ -23,7 +23,7 @@ export function makeSky() {
         vec3 d = normalize(vD);
         float up = max(d.y, 0.);
         float s = max(dot(d, uSun), 0.);
-        vec3 c = mix(uHaze, uZenith, pow(smoothstep(-.02, .75, d.y), .62));
+        vec3 c = mix(uHaze, uZenith, pow(smoothstep(-.03, .52, d.y), .72));
         float day = 1. - uNight;
         c = mix(c, uGlow, (pow(s, 5.) * .55 + pow(s, 60.) * .5) * day * (1. - up * .35));
         c += uSunCol * smoothstep(.99988, .99996, s) * 6. * day;

@@ -104,8 +104,8 @@ export class Terrain {
           // Fields: patches of crop, fallow and the red soil of the Deccan.
           vec2 cell = floor(vW.xz / 150. + n * 1.3);
           float plot = hash2(cell);
-          vec3 soil = mix(vec3(.42, .20, .11), vec3(.50, .33, .19), n);
-          vec3 crop = mix(vec3(.17, .25, .07), vec3(.33, .35, .13), plot);
+          vec3 soil = mix(vec3(.36, .18, .105), vec3(.45, .31, .19), n);
+          vec3 crop = mix(vec3(.13, .20, .065), vec3(.27, .285, .125), plot);
           vec3 land = mix(soil, crop, smoothstep(.22, .5, plot * .55 + n * .55));
           // Inside the city, open ground is mostly grass and dust, not ploughed red earth.
           float inner = smoothstep(15000., 8000., length(vW.xz - vec2(0., 800.)));
@@ -115,7 +115,7 @@ export class Terrain {
           // Seen from high up, single houses are gone and their roofs make the colour.
           float high = smoothstep(3500., 11000., far);
           float speck = noise2(vW.xz * .028) * .55 + noise2(vW.xz * .071) * .45;
-          vec3 roofs = mix(vec3(.27, .245, .23), vec3(.74, .68, .62), smoothstep(.3, .75, speck));
+          vec3 roofs = mix(vec3(.17, .165, .165), vec3(.56, .53, .50), smoothstep(.3, .75, speck));
           town = mix(town, mix(town, roofs, .8), high);
           float b = smoothstep(.05, .34, m.r + (n - .5) * .1);
           vec3 c = mix(land, town, b);
@@ -126,9 +126,13 @@ export class Terrain {
           vec3 N = normalize(vN);
           // Slopes are gentle here, so their light is pushed a little, as on a printed map.
           N = normalize(vec3(N.x * 2.2, N.y, N.z * 2.2));
+          // Seen through kilometres of air the ground would look washed out. This gives it back its depth.
+          c = mix(c, c * mix(vec3(.66), c * 2.6, .35), high);
           c = lit(c, N, vW, 1.);
           float lamps = uNight * smoothstep(.06, .5, m.r);
-          c += vec3(1., .62, .30) * lamps * (.010 + high * .07 * smoothstep(.35, .9, speck));
+          // Night from above: streets show as embers, a few of them bright.
+          float ember = pow(noise2(vW.xz * .021) * noise2(vW.xz * .057 + 3.) * 1.9, 3.);
+          c += mix(vec3(1., .55, .22), vec3(1., .82, .6), step(.6, hash2(floor(vW.xz / 400.)))) * lamps * (.012 + high * (.03 + ember * .5));
           gl_FragColor = vec4(air(c, vW), 1.);
         }`,
     });

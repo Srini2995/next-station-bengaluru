@@ -25,7 +25,7 @@ export function chinnaswamy() {
       s.ink('#b9b4a8').quad([a[0], y - 1.6, a[1]], [a[0], y, a[1]], [b[0], y, b[1]], [b[0], y - 1.6, b[1]]);
     }
     const [e, f] = [at(i, 105), at(i + 1, 105)];
-    s.ink('#d6d0c3').quad([e[0], 0, e[1]], [f[0], 0, f[1]], [f[0], 17, f[1]], [e[0], 17, e[1]]).quad([f[0], 0, f[1]], [e[0], 0, e[1]], [e[0], 17, e[1]], [f[0], 17, f[1]]);
+    s.ink('#d6d0c3').quad([e[0], -7, e[1]], [f[0], -7, f[1]], [f[0], 17, f[1]], [e[0], 17, e[1]]).quad([f[0], 0, f[1]], [e[0], 0, e[1]], [e[0], 17, e[1]], [f[0], 17, f[1]]);
     if (i % 2) {
       const [p, q] = [at(i + 0.15, 105.3), at(i + 0.85, 105.3)];
       for (const y of [2.5, 7.5, 12.5]) s.ink('#4b5557', 0.5).quad([q[0], y, q[1]], [p[0], y, p[1]], [p[0], y + 3, p[1]], [q[0], y + 3, q[1]]);
@@ -128,7 +128,7 @@ export function kanteerava() {
       const y = 2 + t * 2;
       s.ink(i % 5 ? '#c9c4b8' : '#4a74a8').quad([a[0], y, a[1]], [d[0], y, d[1]], [c[0], y, c[1]], [b[0], y, b[1]]).ink('#aaa598').quad([a[0], y - 2, a[1]], [a[0], y, a[1]], [b[0], y, b[1]], [b[0], y - 2, b[1]]);
     }
-    s.ink('#bdb7aa').quad([outer[i]![0], 0, outer[i]![1]], [outer[j]![0], 0, outer[j]![1]], [outer[j]![0], 11, outer[j]![1]], [outer[i]![0], 11, outer[i]![1]]);
+    s.ink('#bdb7aa').quad([outer[i]![0], -9, outer[i]![1]], [outer[j]![0], -9, outer[j]![1]], [outer[j]![0], 11, outer[j]![1]], [outer[i]![0], 11, outer[i]![1]]);
   }
   for (const [x, z] of [[-76, -76], [76, -76], [-76, 76], [76, 76]] as const) s.ink('#9aa09e').cylinder(x, 0, z, 0.9, 38, 8, 0.5).ink('#fffbe8', 1).box(x, 38, z, 7, 5, 1);
   s.at(-263, 0, 93, 10, () => s.ink('#c9c2b2').lathe(0, 0, 0, [[50, 0], [50, 12], [52, 12], [52, 14]], 32, false).ink('#8fa0a8').dome(0, 14, 0, 50, 17, 36, 8).ink('#dfe3e0').cylinder(0, 30.4, 0, 7, 2, 18), [1, 1, 0.84]);

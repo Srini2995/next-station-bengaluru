@@ -7,6 +7,7 @@ import { env, setSun } from './env';
 import { makeLand } from './land';
 import { Landmarks } from './landmarks';
 import { Metro, type Pose } from './metro';
+import { makeMist } from './mist';
 import { Roads, type Drive } from './roads';
 import { Shadows } from './shadow';
 import { flight, lerp, type Shot } from './shot';
@@ -63,6 +64,7 @@ export class City {
   private landmarks!: Landmarks;
   private readonly shadows = new Shadows();
   private readonly sky = makeSky();
+  private readonly mist = makeMist();
   private readonly stop = new AbortController();
   private frame = 0;
   private last = 0;
@@ -110,7 +112,7 @@ export class City {
       this.stage.scene.add(m);
       return m;
     };
-    this.wheels = { car: vehicle(car(), '#c8322b'), auto: vehicle(auto(), '#15803f'), bus: vehicle(bus(), '#2d6cb3') };
+    this.wheels = { car: vehicle(car(), '#b23a31'), auto: vehicle(auto(), '#15803f'), bus: vehicle(bus(), '#2d6cb3') };
     canvas.addEventListener('webglcontextlost', this.lost);
   }
 
@@ -134,7 +136,7 @@ export class City {
     this.traffic = new Traffic(roads);
     this.landmarks = new Landmarks(this.terrain);
     this.applyLevel();
-    this.stage.scene.add(this.sky, this.terrain.group, land, roads.group, this.tiles.group, metro.group, metro.under, this.traffic.group, this.landmarks.group);
+    this.stage.scene.add(this.sky, this.terrain.group, land, roads.group, this.tiles.group, metro.group, metro.under, this.traffic.group, this.landmarks.group, this.mist.mesh);
     metro.under.visible = false;
     this.resize();
     this.ready = true;
@@ -324,9 +326,9 @@ export class City {
     const side = this.view === 'window';
     const ahead = side ? 8 : size.front;
     const out = side ? 1.72 : 0;
-    camera.position.set(p.x + p.dx * ahead + p.dz * out, p.y + p.dy * ahead + size.eye, p.z + p.dz * ahead - p.dx * out);
+    camera.position.set(p.x + p.dx * ahead + p.dz * out, p.y + p.dy * ahead + size.eye + (side && size.near > 50 ? 0.5 : 0), p.z + p.dz * ahead - p.dx * out);
     const yaw = ((heading + (side ? -90 : 0) + g.turn) * Math.PI) / 180;
-    const pitch = ((-(side ? 3 : 2) - g.tilt) * Math.PI) / 180;
+    const pitch = ((-(side ? 1 : 2) - g.tilt) * Math.PI) / 180;
     this.look.set(camera.position.x + Math.sin(yaw) * Math.cos(pitch), camera.position.y + Math.sin(pitch) + (side ? 0 : p.dy), camera.position.z - Math.cos(yaw) * Math.cos(pitch));
     camera.up.set(0, 1, 0);
     camera.lookAt(this.look);
@@ -378,8 +380,6 @@ export class City {
     if (train) {
       const w = this.metro.where(train);
       const pose = this.metro.pose(train.line, w.metre, w.dir);
-      const before = this.metro.where({ ...train, elapsed: train.elapsed });
-      void before;
       ride = { kind: 'metro', key: train.key, line: train.line, station: w.from, next: w.next, to: w.to, stopped: train.stopped, speed: 0, underground: pose.underground };
       shot = this.rideCamera(pose, { near: 74, side: 52, front: 66.4, eye: 2.55 }, dt);
       const near = train.along < 0.4 || !w.next ? w.from : w.next;
@@ -455,12 +455,14 @@ export class City {
     for (const o of [this.terrain.group, this.roads.group, this.tiles.group, this.traffic.group, this.landmarks.group]) o.visible = !under;
     // Trains live in the same group as the viaducts, and they run below ground as well.
     this.metro.group.visible = true;
+    this.mist.update(hour, env.uMonth.value, this.look.x, this.look.z);
+    if (under) this.mist.mesh.visible = false;
     const height = Math.max(2, e.y - ground);
     camera.near = under ? 0.3 : Math.min(60, Math.max(0.4, height * 0.03));
     camera.far = under ? 900 : 42_000 + height * 6;
     // Haze closes in near the ground and opens up from above.
-    env.uFog.value = 1 / (15_000 + Math.min(40_000, height * 3.4));
-    this.stage.soften = under ? 0 : Math.min(0.85, Math.max(0, (height - 120) / 900)) * Math.min(1, 9000 / Math.max(9000, height));
+    env.uFog.value = 1 / (17_000 + Math.min(52_000, height * 4.6));
+    this.stage.soften = under ? 0 : Math.min(0.5, Math.max(0, (height - 160) / 1600)) * Math.min(1, 5000 / Math.max(5000, height));
     this.metro.showLines(under ? 0 : Math.min(1, Math.max(0, (height - 700) / 1500)));
     if (!under) {
       this.tiles.update(camera, this.look.x, this.look.z);

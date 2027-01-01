@@ -86,11 +86,15 @@ export class Stage {
             c /= w;
           } else c = texture2D(uT, vT).rgb;
           c += (texture2D(uB0, vT).rgb * .5 + texture2D(uB1, vT).rgb * .85) * uBloom * mix(.16, .62, uNight);
-          c = curve(c * 1.62) / curve(vec3(5.4));
-          c = mix(c, c * c * (3. - 2. * c), .34);
+          // The curve is applied to brightness first and only partly to each colour, so strong paint stays itself.
+          float b0 = max(dot(c, vec3(.2126, .7152, .0722)), 1e-4);
+          vec3 whole = c * (curve(vec3(b0 * 1.62)).r / curve(vec3(5.4)).r) / b0;
+          c = mix(whole, curve(c * 1.62) / curve(vec3(5.4)), .62);
+          c = clamp(c, 0., 1.);
+          c = mix(c, c * c * (3. - 2. * c), .42);
           // Warm highlights, cool shadows.
           float l = dot(c, vec3(.2126, .7152, .0722));
-          c = mix(vec3(l), c, 1.24);
+          c = mix(vec3(l), c, 1.1);
           c += (vec3(.016, .006, -.016) * smoothstep(.35, .95, l) + vec3(-.008, .0, .014) * smoothstep(.4, .0, l)) * (1. - uNight * .5);
           c *= 1. - dot(p, p) * .42;
           c = pow(max(c, 0.), vec3(1. / 2.2));

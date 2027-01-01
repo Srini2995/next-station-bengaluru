@@ -6,7 +6,8 @@ import collections, json, math
 import numpy as np
 import mapbox_earcut as earcut
 from scipy.ndimage import gaussian_filter
-from shapely.geometry import Polygon
+from shapely.geometry import LineString, Polygon
+from shapely.ops import unary_union
 from shapely.validation import make_valid
 from common import RAW, KX, KY, LAT0, LON0, osm, pack, to_xz, undelta
 
@@ -134,7 +135,20 @@ def split(a):
 
 wx, wz = split(wv)
 gx_, gz_ = split(gv)
-pack('land.bin', {'wx': wx, 'wz': wz, 'wi': np.diff(np.r_[0, wi.astype(np.int64)]).astype('<i4'), 'gx': gx_, 'gz': gz_, 'gi': np.diff(np.r_[0, gi.astype(np.int64)]).astype('<i4')})
+# The airport's aprons, and its taxiways as wide paths.
+paved = []
+for kind, name, width, line, outer in json.load(open(f'{RAW}/osm/airport.json')):
+    for ring in ([line] if line else outer):
+        pts = [to_xz(a / 1e5, b / 1e5) for a, b in ring]
+        if kind == 'apron' and len(pts) > 3:
+            paved.append(Polygon(pts).buffer(0))
+        elif kind == 'taxiway' and len(pts) > 1:
+            paved.append(LineString(pts).buffer(12, cap_style=2))
+paved = unary_union(paved).simplify(1.5)
+av, ai = mesh([p for p in getattr(paved, 'geoms', [paved]) if p.area > 400], 220)
+print('apron', len(av), 'points')
+ax, az = split(av)
+pack('land.bin', {'ax': ax, 'az': az, 'ai': np.diff(np.r_[0, ai.astype(np.int64)]).astype('<i4'), 'wx': wx, 'wz': wz, 'wi': np.diff(np.r_[0, wi.astype(np.int64)]).astype('<i4'), 'gx': gx_, 'gz': gz_, 'gi': np.diff(np.r_[0, gi.astype(np.int64)]).astype('<i4')})
 import pickle
 pickle.dump({'water': [(n, s) for n, s, _ in water], 'green': [(n, s) for n, s, _ in green]}, open(f'{RAW}/areas.pkl', 'wb'))
 

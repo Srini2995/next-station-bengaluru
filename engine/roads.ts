@@ -232,7 +232,7 @@ export class Roads {
           bool runway = vKind > 11.5;
           bool street = vKind > 9.5 && vKind < 10.5;
           vec3 c = street ? vec3(.33, .315, .30) : vec3(.20, .205, .215);
-          if (runway) c = vec3(.24, .245, .25);
+          if (runway) c = vec3(.20, .192, .18);
           if (rail) c = vec3(.30, .25, .22);
           c *= .9 + n * .2;
           float w = fwidth(vUv.y);
@@ -249,13 +249,15 @@ export class Roads {
             c = mix(c, vec3(.17, .13, .11), tie * near * .7);
             c = mix(c, vec3(.62, .6, .58), r * near);
           }
+          // From high up a road is a thin line, so it is drawn darker to stay readable.
+          if (!rail && !runway) c *= mix(1., .5, smoothstep(1200., 5000., far));
           c = lit(c, vec3(0, 1, 0), vW, 1.);
           // Street lamps: pools of light close by, glowing lines from far away.
           if (uNight > .01 && !rail) {
             float big = street ? .35 : vKind < 3.5 ? 1. : .62;
             float pool = pow(.5 + .5 * cos(vUv.x / 28. * 6.2832), 3.);
-            vec3 lamp = mix(vec3(1., .67, .34), vec3(1., .84, .62), step(.5, hash1(floor(vKind) + 3.)));
-            c += lamp * uNight * big * mix(.34, mix(.16, .5, pool), near);
+            vec3 lamp = mix(vec3(1., .53, .2), vec3(1., .78, .5), step(.5, hash1(floor(vKind) + 3.)));
+            c += lamp * uNight * big * mix(mix(.42, .9, smoothstep(600., 5000., far)), mix(.14, .6, pool), near);
           }
           gl_FragColor = vec4(air(c, vW), edge * mix(vCover, 1., .25) * (street ? smoothstep(5200., 2600., far) : 1.));
         }`,

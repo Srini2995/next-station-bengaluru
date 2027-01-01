@@ -7,6 +7,7 @@ placed by rule along real streets, because nobody has mapped them all.
 import glob, gzip, json, math, os, pickle
 import numpy as np
 from PIL import Image, ImageDraw
+from shapely.geometry import Polygon
 from common import KX, KY, LAT0, LON0, RAW, ROOT, osm, pack, to_xz, undelta
 
 rng = np.random.default_rng(1537)
@@ -39,10 +40,30 @@ print(f'{n:,} buildings, {(known > 0).sum():,} with a known height; built area {
 # Drawn by hand in the site, so the plain box has to go: x, z, radius.
 HAND = json.load(open(f'{ROOT}/content/landmarks.json'))
 keep = np.ones(n, bool)
+def corners(cx, cz, a, b, turn):
+    c, s = math.cos(turn), math.sin(turn)
+    return Polygon([(cx + u * c + v * s, cz - u * s + v * c) for u, v in ((-a / 2, -b / 2), (a / 2, -b / 2), (a / 2, b / 2), (-a / 2, b / 2))])
+
+
 for m in HAND:
     for cx, cz, rad in m.get('clear', []):
         keep &= np.hypot(x - cx, z - cz) > rad
+    (mx, mz), me = m['at'], corners(*m['at'], *m['size'], math.radians(m['turn']))
+    for i in np.where(keep & (np.hypot(x - mx, z - mz) < max(m['size']) / 2 + np.hypot(w, d) / 2))[0]:
+        if corners(x[i], z[i], w[i], d[i], ang[i]).intersection(me).area > 40:
+            keep[i] = False
 print('taken out for landmarks:', int((~keep).sum()))
+# Stations below the ground are on the map as buildings. Stations above it are drawn by the site itself.
+stops = np.array([to_xz(s['lat'], s['lon']) for s in json.load(open(f'{ROOT}/content/metro.json'))['stations']]) if 'lat' in json.load(open(f'{ROOT}/content/metro.json'))['stations'][0] else np.array([s['at'] for s in json.load(open(f'{ROOT}/content/metro.json'))['stations']])
+gone = 0
+for la0, lo0, la1, lo1, kind, below in json.load(open(f'{RAW}/osm/notbuilt.json')):
+    (ax, az), (bx_, bz_) = to_xz(la1, lo0), to_xz(la0, lo1)
+    cx, cz = (ax + bx_) / 2, (az + bz_) / 2
+    if not below and not (kind == 1 and np.hypot(stops[:, 0] - cx, stops[:, 1] - cz).min() < 110):
+        continue
+    hit = keep & (np.hypot(x - cx, z - cz) < 9 + .06 * math.hypot(bx_ - ax, bz_ - az)) & (np.hypot(B['w'], B['d']) / 10 > .55 * math.hypot(bx_ - ax, bz_ - az))
+    gone += int(hit.sum()); keep &= ~hit
+print('stations taken out:', gone)
 
 lands = pickle.load(open(f'{RAW}/areas.pkl', 'rb'))
 
@@ -122,10 +143,10 @@ def avenue(pts, half):
         i = np.clip(np.searchsorted(s, q) - 1, 0, len(L) - 1)
         nx, nz = -seg[i, 1] / np.maximum(L[i], 1e-6), seg[i, 0] / np.maximum(L[i], 1e-6)
         px = np.interp(q, s, p[:, 0]) + nx * side * (half + 2.2); pz = np.interp(q, s, p[:, 1]) + nz * side * (half + 2.2)
-        chance = np.full(len(q), .2)
+        chance = np.full(len(q), .34)
         for cx, cz, rad in LEAFY:
-            chance = np.where(np.hypot(px - cx, pz - cz) < rad, .6, chance)
-        ok = (rng.random(len(q)) < chance) & (np.hypot(px, pz - 800) < 11500)
+            chance = np.where(np.hypot(px - cx, pz - cz) < rad, .78, chance)
+        ok = (rng.random(len(q)) < chance) & (np.hypot(px, pz - 800) < 13000)
         plant(px[ok], pz[ok], STREET, (.65, 1.2))
 
 

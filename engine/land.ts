@@ -72,9 +72,9 @@ export async function makeLand(terrain: Terrain, signal: AbortSignal) {
         void main() {
           vec3 v = normalize(cameraPosition - vW);
           float far = distance(vW, cameraPosition);
-          vec2 p = vW.xz * .09 + uTime * vec2(.11, .07), q = vW.xz * .23 - uTime * vec2(.09, .13);
-          float calm = 1. / (1. + far * .0012);
-          vec3 n = normalize(vec3((noise2(p) - noise2(p + vec2(.7, 0))) * .34 * calm + (noise2(q) - .5) * .05 * calm, 1., (noise2(p) - noise2(p + vec2(0, .7))) * .34 * calm + (noise2(q + 5.) - .5) * .05 * calm));
+          vec2 p = vW.xz * .17 + vec2(noise2(vW.xz * .05) * 3., 0.) + uTime * vec2(.16, .11), q = vW.zx * .46 - uTime * vec2(.19, .23);
+          float calm = exp(-far * .0016);
+          vec3 n = normalize(vec3((noise2(p) - noise2(p + vec2(.7, 0))) * .16 * calm + (noise2(q) - .5) * .05 * calm, 1., (noise2(p) - noise2(p + vec2(0, .7))) * .16 * calm + (noise2(q + 5.) - .5) * .05 * calm));
           float fres = .04 + .96 * pow(1. - max(dot(n, v), 0.), 4.5);
           vec3 r = reflect(-v, n);
           vec3 sky = mix(uHaze, uZenith, pow(clamp(r.y, 0., 1.), .55));
@@ -88,7 +88,27 @@ export async function makeLand(terrain: Terrain, signal: AbortSignal) {
     }),
   );
   water.renderOrder = 2;
+  const paved = new Mesh(
+    flat(line('ax'), line('az'), index('ai'), terrain, 0.15),
+    new ShaderMaterial({
+      uniforms: env,
+      side: DoubleSide,
+      depthWrite: false,
+      defines: { LEVEL: '1.5' },
+      vertexShader,
+      fragmentShader: /* glsl */ `
+        ${LIGHT}
+        varying vec3 vW;
+        void main() {
+          vec2 slab = abs(fract(vW.xz / 15.) - .5);
+          float joint = smoothstep(.49, .5, max(slab.x, slab.y)) * smoothstep(900., 200., distance(vW, cameraPosition));
+          vec3 c = vec3(.34, .335, .32) * (.86 + .2 * noise2(vW.xz * .05) + .1 * noise2(vW.xz * .7)) * (1. - joint * .25);
+          gl_FragColor = vec4(air(lit(c, vec3(0, 1, 0), vW, 1.) + vec3(1., .8, .55) * uNight * .05, vW), 1.);
+        }`,
+    }),
+  );
+  paved.renderOrder = 2;
   const group = new Group();
-  group.add(green, water);
+  group.add(green, water, paved);
   return group;
 }

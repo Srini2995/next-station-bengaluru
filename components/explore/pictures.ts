@@ -57,7 +57,7 @@ const views: View[] = [
     shot: { x: 260, z: 760, up: 0, distance: 3400, turn: -24, tilt: 31 },
     hour: 16.7,
     lift: 0,
-    name: '60 places',
+    name: `${places.length} places`,
     kn: 'ಊರು ಸುತ್ತೋಣ',
     photo: 'kr-market',
   },
@@ -78,6 +78,7 @@ const views: View[] = [
 
 export function expose(city: City) {
   city.instant = true;
+  city.clear = true;
   Object.assign(globalThis, {
     city,
     cityViews: () => views,

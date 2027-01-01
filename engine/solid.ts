@@ -22,6 +22,10 @@ export class Solid {
   private readonly stack: Matrix4[] = [new Matrix4()];
   private rgb: [number, number, number] = [200, 200, 200];
   private glow = 0;
+  private gloss = 0;
+  private readonly g: number[] = [];
+  private readonly w: number[] = [];
+  private axle: readonly [number, number] = [0, 0];
   private readonly tint = new Color();
 
   /** Sets the colour of what follows. Glow is how bright it is at night, from 0 to 1. */
@@ -33,6 +37,18 @@ export class Solid {
       this.rgb = [hex >> 16, (hex >> 8) & 255, hex & 255];
     }
     this.glow = Math.round(glow * 255);
+    return this;
+  }
+
+  /** How shiny what follows is: 0 is cloth or stone, 0.3 brushed steel, 0.6 car paint, 1 glass. */
+  shine(k: number) {
+    this.gloss = Math.round(k * 255);
+    return this;
+  }
+
+  /** What follows turns with a wheel of radius `r`, whose middle is at `z`. Radius 0 ends it. */
+  wheel(z: number, r: number) {
+    this.axle = [z, r];
     return this;
   }
 
@@ -54,6 +70,8 @@ export class Solid {
     this.v.set(...q).applyMatrix4(this.stack.at(-1)!);
     this.p.push(this.v.x, this.v.y, this.v.z);
     this.c.push(...this.rgb, this.glow);
+    this.g.push(this.gloss);
+    this.w.push(...this.axle);
   }
 
   tri(a: V3, b: V3, c: V3, smooth?: readonly [V3, V3, V3]) {
@@ -274,6 +292,75 @@ export class Solid {
     return this;
   }
 
+  /**
+   * A skin over a row of rings, for car bodies and coaches. Edges sharper than `crease` degrees stay sharp,
+   * everything else looks rounded. `ink` sets the colour of each patch, or returns false to leave a hole.
+   */
+  skin(
+    rings: readonly (readonly V3[])[],
+    ink: (span: number, side: number) => boolean | void,
+    crease = 38,
+  ) {
+    const [n, m] = [rings.length - 1, rings[0]!.length - 1];
+    const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    const middle = rings.map((r) => {
+      const c = [0, 0, 0];
+      for (const q of r) for (let i = 0; i < 3; i += 1) c[i]! += q[i]! / r.length;
+      return c as unknown as V3;
+    });
+    const face: V3[][] = [];
+    const flip: boolean[][] = [];
+    for (let i = 0; i < n; i += 1) {
+      face.push([]);
+      flip.push([]);
+      for (let k = 0; k < m; k += 1) {
+        const [a, b, c, d] = [
+          rings[i]![k]!,
+          rings[i]![k + 1]!,
+          rings[i + 1]![k + 1]!,
+          rings[i + 1]![k]!,
+        ];
+        const [u, v] = [sub(c, a), sub(d, b)];
+        const q: V3 = [
+          u[1] * v[2] - u[2] * v[1],
+          u[2] * v[0] - u[0] * v[2],
+          u[0] * v[1] - u[1] * v[0],
+        ];
+        const l = Math.hypot(...q) || 1;
+        const o = [0, 1, 2].map(
+          (j) => (a[j]! + b[j]! + c[j]! + d[j]!) / 4 - (middle[i]![j]! + middle[i + 1]![j]!) / 2,
+        );
+        // Always outwards, whichever way the rings run.
+        const turn = q[0] * o[0]! + q[1] * o[1]! + q[2] * o[2]! < 0;
+        const t = (turn ? -1 : 1) / l;
+        face[i]!.push([q[0] * t, q[1] * t, q[2] * t]);
+        flip[i]!.push(turn);
+      }
+    }
+    const sharp = Math.cos((crease * Math.PI) / 180);
+    const normal = (i: number, k: number, own: V3): V3 => {
+      const sum = [0, 0, 0];
+      for (const a of [i - 1, i])
+        for (const b of [k - 1, k]) {
+          const f = face[a]?.[b];
+          if (f && f[0] * own[0] + f[1] * own[1] + f[2] * own[2] > sharp)
+            for (let j = 0; j < 3; j += 1) sum[j]! += f[j]!;
+        }
+      return sum as unknown as V3;
+    };
+    for (let i = 0; i < n; i += 1)
+      for (let k = 0; k < m; k += 1) {
+        if (ink(i, k) === false) continue;
+        const own = face[i]![k]!;
+        const corner = (a: number, b: number) => [rings[a]![b]!, normal(a, b, own)] as const;
+        const c = [corner(i, k), corner(i, k + 1), corner(i + 1, k + 1), corner(i + 1, k)];
+        if (flip[i]![k]) c.reverse();
+        this.tri(c[0]![0], c[1]![0], c[2]![0], [c[0]![1], c[1]![1], c[2]![1]]);
+        this.tri(c[0]![0], c[2]![0], c[3]![0], [c[0]![1], c[2]![1], c[3]![1]]);
+      }
+    return this;
+  }
+
   geometry() {
     const g = new BufferGeometry();
     g.setAttribute('position', new BufferAttribute(new Float32Array(this.p), 3));
@@ -281,6 +368,10 @@ export class Solid {
     for (let i = 0; i < n.length; i += 1) n[i] = Math.round(this.n[i]! * 127);
     g.setAttribute('normal', new BufferAttribute(n, 3, true));
     g.setAttribute('aInk', new BufferAttribute(new Uint8Array(this.c), 4, true));
+    if (this.w.some((k) => k !== 0))
+      g.setAttribute('aWheel', new BufferAttribute(new Float32Array(this.w), 2));
+    if (this.g.some((k) => k > 0))
+      g.setAttribute('aGloss', new BufferAttribute(new Uint8Array(this.g), 1, true));
     g.computeBoundingSphere();
     return g;
   }
@@ -294,9 +385,10 @@ const place = /* glsl */ `
   #endif`;
 
 /** The material for everything made with Solid. */
-export function solidMaterial(extra: Record<string, IUniform> = {}) {
+export function solidMaterial(extra: Record<string, IUniform> = {}, opens = false) {
   return new ShaderMaterial({
     uniforms: { ...env, ...extra },
+    defines: opens ? { OPENS: '' } : {},
     vertexShader: /* glsl */ `
       attribute vec4 aInk;
       varying vec3 vW, vN; varying vec4 vInk; varying float vY;
@@ -312,7 +404,21 @@ export function solidMaterial(extra: Record<string, IUniform> = {}) {
     fragmentShader: /* glsl */ `
       ${LIGHT}
       varying vec3 vW, vN; varying vec4 vInk; varying float vY;
+      #ifdef OPENS
+        uniform vec3 uEye; uniform vec4 uMark; uniform vec2 uOpen; uniform float uClear;
+        // Station roofs over the ride, and decks between the camera and the ride, are left out.
+        float opening() {
+          float a = smoothstep(210., 150., distance(vW.xz, uMark.xz)) * smoothstep(uOpen.x, uOpen.x + .5, vW.y);
+          vec3 d = uMark.xyz - uEye; float len = max(length(d), 1.); d /= len;
+          float along = dot(vW - uEye, d), off = length(vW - uEye - d * along);
+          float b = uOpen.y > 0. ? smoothstep(uOpen.y, uOpen.y * .75, off) * smoothstep(len - 3., len - 6., along) : 0.;
+          return max(a, b) * uClear;
+        }
+      #endif
       void main() {
+        #ifdef OPENS
+          if (uClear > .01 && opening() > hash2(gl_FragCoord.xy) * .98 + .01) discard;
+        #endif
         vec3 c = pow(vInk.rgb, vec3(2.2));
         float far = distance(vW, cameraPosition);
         // A little grain up close, so flat colours don't look like plastic.
@@ -324,6 +430,70 @@ export function solidMaterial(extra: Record<string, IUniform> = {}) {
         o = mix(o, c * 1.9 + vec3(.06, .035, .01), vInk.a * on);
         // Landmarks are lit from below at night.
         o += c * vec3(1., .74, .44) * on * (1. - vInk.a) * (.16 + .5 * exp(-max(vY, 0.) * .05)) * (1. - abs(n.y) * .72);
+        gl_FragColor = vec4(air(o, vW), 1.);
+      }`,
+  });
+}
+
+/**
+ * Paint, steel and glass: everything that drives. They mirror the sky, the sun and a hint of the street,
+ * and their windows are lit from inside at night.
+ */
+export function paintMaterial(roll: IUniform<number> = { value: 0 }) {
+  return new ShaderMaterial({
+    uniforms: { ...env, uRoll: roll },
+    vertexShader: /* glsl */ `
+      uniform float uRoll;
+      attribute vec4 aInk; attribute float aGloss; attribute vec2 aWheel;
+      varying vec3 vW, vN; varying vec4 vInk; varying float vY; flat varying float vGloss;
+      void main() {
+        ${place}
+        vec3 p = position, q = normal;
+        if (aWheel.y > 0.) {
+          float a = uRoll / aWheel.y, c = cos(a), s = sin(a);
+          mat2 t = mat2(c, -s, s, c);
+          p.yz = t * (p.yz - aWheel.yx) + aWheel.yx; q.yz = t * q.yz;
+        }
+        vec4 w = M * vec4(p, 1.);
+        vW = w.xyz; vN = normalize(mat3(M) * q); vInk = aInk; vY = position.y; vGloss = aGloss;
+        #ifdef USE_INSTANCING_COLOR
+          if (aInk.r > .99 && aInk.g < .01 && aInk.b > .99) vInk.rgb = instanceColor;
+        #endif
+        gl_Position = projectionMatrix * viewMatrix * w;
+      }`,
+    fragmentShader: /* glsl */ `
+      ${LIGHT}
+      uniform float uDeep;
+      varying vec3 vW, vN; varying vec4 vInk; varying float vY; flat varying float vGloss;
+      vec3 around_(vec3 r) {
+        // Sky above, road below, and the dark uneven edge of houses and trees in between.
+        float edge = .05 + .13 * noise2(vec2(atan(r.x, r.z) * 4. + vW.x * .02, vW.z * .02));
+        vec3 sky = mix(uHaze * .92, uZenith, smoothstep(.02, .75, r.y));
+        vec3 low = mix(uBounce * .42, (uBounce + uSky) * .40, smoothstep(-.02, .06, r.y));
+        return mix(mix(low, sky, smoothstep(edge - .03, edge + .03, r.y)), vec3(.055, .05, .045) + vec3(.5, .46, .38) * smoothstep(.35, .9, r.y) * step(.5, fract(vW.z * .1 + vW.x * .1)), uDeep);
+      }
+      void main() {
+        vec3 c = pow(vInk.rgb, vec3(2.2));
+        vec3 n = normalize(vN), v = normalize(cameraPosition - vW);
+        if (dot(n, v) < 0.) n = -n;
+        vec3 r = reflect(-v, n);
+        float glass = step(.9, vGloss), steel = step(.2, vGloss) * step(vGloss, .45), paint = step(.45, vGloss) * (1. - glass);
+        float sun = max(dot(n, uSun), 0.);
+        float clear_ = sun > 0. || vGloss > .1 ? shade(vW, n) : 0.;
+        float ao = mix(.5, 1., smoothstep(0., .8, vY));
+        vec3 o = c * (uSunCol * sun * clear_ + mix(uBounce, uSky, n.y * .5 + .5) * ao) * (1. - .25 * steel);
+        float f = pow(1. - max(dot(n, v), 0.), 5.);
+        float mirror = glass * (.24 + .7 * f) + paint * (.045 + .55 * f) + steel * (.26 + .4 * f);
+        o = mix(o, around_(r) * mix(vec3(1.), c * 1.35 + .1, steel), mirror * ao);
+        // The sun itself: a small hard spot on glass and paint, a long soft one on steel.
+        float h = max(dot(r, uSun), 0.);
+        o += uSunCol * clear_ * (pow(h, 900.) * 9. * (glass + paint) + pow(h, 60.) * .22 * paint + pow(h, 24.) * .30 * steel) * (1. - uNight);
+        float on = max(smoothstep(.2, .65, uNight), uDeep);
+        // Lamps are as bright as their colour. Windows with a glow show a lit, pale inside.
+        vec3 lamp = glass > .5 ? vec3(1., .90, .72) * (.42 + .3 * smoothstep(1.2, 3., vY)) : c * 2.6 + .05 * vInk.rgb;
+        o = mix(o, lamp, vInk.a * on * (glass > .5 ? .8 : 1.));
+        o += c * vInk.a * (1. - glass) * .5 * (1. - on);
+        o += c * vec3(1., .76, .5) * on * (1. - vInk.a) * .10;
         gl_FragColor = vec4(air(o, vW), 1.);
       }`,
   });

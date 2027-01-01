@@ -1,8 +1,9 @@
 'use client';
 import type { Route } from 'next';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Board } from '@/components/ui/board';
+import { Icon } from '@/components/ui/icons';
 import { Photo } from '@/components/ui/photo';
 import { Labels, type Label } from '@/components/world/labels';
 import { calm, useStatus, world } from '@/components/world/store';
@@ -11,7 +12,13 @@ import { flight } from '@/engine/shot';
 import { cityTime, clockText } from '@/lib/clock';
 import { lineById } from '@/lib/metro';
 import { Live } from './live';
+import { steer } from './steer';
 import type { Spot } from './tour';
+import type { Stay } from './visit';
+
+/** The list of places is fetched when somebody opens it. */
+const load = () => import('./visit');
+const Visit = lazy(() => load().then((m) => ({ default: m.Visit })));
 
 const ids: readonly SceneId[] = ['arrival', ...scenes.map((s) => s.id)];
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -31,14 +38,59 @@ const labels: Partial<Record<SceneId, Label[]>> = {
   night: [{ id: 'vs2', x: 1, z: -1, up: 54, name: 'Vidhana Soudha', kn: 'ವಿಧಾನಸೌಧ' }],
 };
 
-export function Journey() {
+/** `count` is how many places there are on the site. */
+export function Journey({ count }: { count: number }) {
   const root = useRef<HTMLDivElement>(null);
   const clock = useRef<HTMLSpanElement>(null);
   const status = useStatus();
   const [now, setNow] = useState(0);
   const onNow = useRef(0);
+  /** The list of places, or one place, is open over the trip. */
+  const [open, setOpen] = useState(false);
+  const [stay, setStay] = useState<Stay | null>(null);
+  const where = useRef<{ stay: Stay | null; y: number }>({ stay: null, y: 0 });
+  const opener = useRef<HTMLButtonElement>(null);
+
+  const move = async (id: string | null) => {
+    const next = id ? (await load()).stayAt(id) : null;
+    where.current = { stay: next, y: scrollY };
+    setStay(next);
+    const url = new URL(location.href);
+    url.searchParams.delete('see');
+    if (next) url.searchParams.set('see', next.id);
+    history.replaceState(null, '', url);
+  };
+  const visit = (id: string | null) => {
+    setOpen(true);
+    void move(id);
+  };
+  const back = () => {
+    setOpen(false);
+    void move(null);
+    opener.current?.focus({ preventScroll: true });
+  };
+  const acts = useRef({ visit, back });
+  useEffect(() => {
+    acts.current = { visit, back };
+  });
 
   useEffect(() => world.show(), []);
+
+  // A link can open the page at one place: /?see=lalbagh
+  useEffect(() => {
+    const id = new URLSearchParams(location.search).get('see');
+    if (id) acts.current.visit(id);
+  }, []);
+
+  // Scrolling on means going on with the trip.
+  useEffect(() => {
+    if (!stay) return;
+    const read = () => {
+      if (Math.abs(scrollY - where.current.y) > innerHeight * 0.3) acts.current.back();
+    };
+    addEventListener('scroll', read, { passive: true });
+    return () => removeEventListener('scroll', read);
+  }, [stay]);
 
   // The strip map follows the scroll even when the 3D city is off.
   useEffect(() => {
@@ -61,6 +113,17 @@ export function Journey() {
     const city = world.city;
     if (status !== 'ready' || !city) return;
     const sections = [...root.current!.querySelectorAll<HTMLElement>('[data-scene]')];
+    const hands = steer(root.current!, {
+      visiting: () => where.current.stay !== null,
+      close: () => acts.current.back(),
+      stop: (step) => {
+        const at = where.current.stay;
+        if (at) return void load().then((m) => acts.current.visit(m.beside(at.id, step)));
+        const next = sections[onNow.current + step];
+        if (onNow.current + step === 0) scrollTo({ top: 0 });
+        else next?.scrollIntoView();
+      },
+    });
     let edges: [top: number, bottom: number][] = [];
     let stop = false;
     let small = false;
@@ -91,18 +154,34 @@ export function Journey() {
         return { i: 0, t: 0, way: 0 };
       };
       let y = scrollY;
-      let jump: { from: typeof city.shot; seconds: number; at: number } | null = null;
+      let jump: { from: typeof city.shot; seconds: number; at: number; for: number } | null = null;
       let seconds = cityTime(Date.now()).seconds;
       let ahead = -1;
       let shown = '';
+      let staying: Stay | null = null;
+      let since = 0;
+      let calmAt = scrollY;
       city.leave();
       city.setTime(null);
       city.director = (dt) => {
         const live = cityTime(Date.now()).seconds;
         const goal = scrollY;
+        const guest = where.current.stay;
+        if (guest !== staying) {
+          // Off to a place, or back to the trip.
+          staying = guest;
+          since = performance.now();
+          hands.still();
+          jump = { from: { ...city.shot }, seconds, at: since, for: still ? 1 : 3400 };
+          city.expect(guest?.shot ?? null);
+          ahead = -1;
+        } else if (Math.abs(goal - calmAt) > 60) {
+          calmAt = goal;
+          hands.still();
+        }
         if (Math.abs(goal - y) > innerHeight * 2.6) {
           // A tap on the strip map: fly straight there, without all the stops on the way.
-          jump = { from: { ...city.shot }, seconds, at: performance.now() };
+          if (!guest) jump = { from: { ...city.shot }, seconds, at: performance.now(), for: 2600 };
           y = goal;
         } else y += (goal - y) * (1 - Math.exp(-dt * 6.5));
         let spot = spotAt(y);
@@ -112,24 +191,37 @@ export function Journey() {
             t: Math.round(spot.t * 2) / 2,
             way: 0,
           };
-        const led = tour.at(spot, live);
+        const led = guest
+          ? {
+              // Around the place, slowly.
+              shot: {
+                ...guest.shot,
+                turn: guest.shot.turn + (still ? 0 : (performance.now() - since) * 0.0011),
+              },
+              seconds: guest.hour * 3600,
+              puppet: null,
+              buses: 0,
+              shift: { x: 0, y: 0 },
+            }
+          : tour.at(spot, live);
         // Room for the big name at the top of the first screen, and for the cards after it.
-        const first = spot.i === 0 ? 1 - spot.way : 0;
+        const first = !guest && spot.i === 0 ? 1 - spot.way : 0;
         led.shift = small
           ? { x: 0, y: 0.13 - first * 0.2 }
           : { x: 0.13 * (1 - first), y: -0.2 * first };
         if (jump && !still) {
-          const k = clamp((performance.now() - jump.at) / 2600);
+          const k = clamp((performance.now() - jump.at) / jump.for);
           led.shot = flight(jump.from, led.shot, k);
           led.seconds = jump.seconds + (led.seconds - jump.seconds) * k;
           if (k >= 1) jump = null;
         }
         seconds = led.seconds;
+        led.shot = hands.bend(led.shot, dt);
         const coming = Math.min(
           tour.scenes.length - 1,
           spot.i + (spot.t > 0.35 || spot.way > 0 ? 1 : 0),
         );
-        if (coming !== ahead) {
+        if (coming !== ahead && !guest) {
           ahead = coming;
           city.expect(tour.scenes[coming]!.at);
           if (coming >= 7) void city.wakeBuses();
@@ -144,6 +236,7 @@ export function Journey() {
     });
     return () => {
       stop = true;
+      hands.off();
       watch.disconnect();
       city.director = null;
       city.setPuppet(null);
@@ -156,8 +249,17 @@ export function Journey() {
   }, [status]);
 
   return (
-    <div ref={root} className="journey">
-      {labels[ids[now]!] ? <Labels key={now} items={labels[ids[now]!]!} /> : null}
+    <div ref={root} className="journey" data-open={open || undefined}>
+      {stay ? (
+        <Labels key={stay.id} items={[stay.pin]} />
+      ) : labels[ids[now]!] ? (
+        <Labels key={now} items={labels[ids[now]!]!} />
+      ) : null}
+      {open ? (
+        <Suspense fallback={null}>
+          <Visit at={stay?.id ?? null} onGo={visit} onClose={back} />
+        </Suspense>
+      ) : null}
 
       <section id="arrival" data-scene className="hero">
         <h1>
@@ -168,14 +270,23 @@ export function Journey() {
         </h1>
         <div className="hero-side">
           <Live />
-          <p>
-            A day in the city, from sunrise over the hills to the last lights. Scroll to travel, or
-            take the map and go where you like.
-          </p>
+          <div className="hero-say">
+            <p>
+              A day in the city, from sunrise over the hills to the last lights. Scroll to travel
+              and drag to look around, or pick any place and fly there.
+            </p>
+            <p className="hero-keys">
+              <kbd>Up</kbd> forward, <kbd>Down</kbd> back, <kbd>Left</kbd> and <kbd>Right</kbd> from
+              stop to stop.
+            </p>
+          </div>
           <p className="hero-do">
             <a className="button" href="#nandi">
               Start the day
             </a>
+            <button type="button" className="button" data-quiet onClick={() => visit(null)}>
+              All {count} places
+            </button>
             <Link className="button" data-quiet href="/explore">
               Open the map
             </Link>
@@ -212,7 +323,7 @@ export function Journey() {
                       <Link className="button" href="/explore">
                         Open the map
                       </Link>
-                      <Link href="/places">See all 60 places</Link>
+                      <Link href="/places">See all {count} places</Link>
                       <Link href="/metro">See all 88 stations</Link>
                     </p>
                   )}
@@ -244,6 +355,16 @@ export function Journey() {
             </li>
           ))}
         </ol>
+        <button
+          ref={opener}
+          type="button"
+          className="strip-all"
+          aria-expanded={open}
+          onClick={() => (open ? back() : visit(null))}
+        >
+          <Icon name={open ? 'close' : 'list'} size={20} />
+          <span>{open ? 'Back to the trip' : 'All places'}</span>
+        </button>
       </nav>
     </div>
   );

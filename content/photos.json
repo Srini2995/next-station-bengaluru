@@ -7,7 +7,11 @@
     "w": 1920,
     "h": 1280,
     "colour": "#3c3027",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "bangalore-palace": {
     "by": "YathinKumar11",
@@ -17,7 +21,11 @@
     "w": 1920,
     "h": 1297,
     "colour": "#918781",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "tipu-palace": {
     "by": "Shrishailctalukar",
@@ -27,7 +35,11 @@
     "w": 1920,
     "h": 1080,
     "colour": "#898a72",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "bangalore-fort": {
     "by": "Indrajit Roy",
@@ -37,7 +49,11 @@
     "w": 1920,
     "h": 1272,
     "colour": "#6e7470",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "kempegowda-tower": {
     "by": "Yercaud-elango",
@@ -47,7 +63,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#7b899a",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "high-court": {
     "by": "Muhammad Mahdi Karim/ Augustus Binu",
@@ -57,7 +77,11 @@
     "w": 1920,
     "h": 811,
     "colour": "#a7755e",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "st-marys-basilica": {
     "by": "Photopank",
@@ -67,7 +91,11 @@
     "w": 1920,
     "h": 2880,
     "colour": "#7c8c97",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "kr-market": {
     "by": "Advay m",
@@ -77,7 +105,11 @@
     "w": 1920,
     "h": 1357,
     "colour": "#634a26",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "government-museum": {
     "by": "PP Yoonus",
@@ -87,7 +119,11 @@
     "w": 1600,
     "h": 1200,
     "colour": "#988a69",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "bull-temple": {
     "by": "Sankalp Varshney",
@@ -97,7 +133,11 @@
     "w": 1920,
     "h": 2560,
     "colour": "#91827d",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "gavi-gangadhareshwara": {
     "by": "Pavithrah",
@@ -107,7 +147,10 @@
     "w": 1024,
     "h": 768,
     "colour": "#858584",
-    "sizes": [480, 960]
+    "sizes": [
+      480,
+      960
+    ]
   },
   "someshwara-temple": {
     "by": "Vineeta190",
@@ -117,7 +160,10 @@
     "w": 1179,
     "h": 1562,
     "colour": "#758498",
-    "sizes": [480, 960]
+    "sizes": [
+      480,
+      960
+    ]
   },
   "iskcon-temple": {
     "by": "Svpdasa",
@@ -127,7 +173,11 @@
     "w": 1920,
     "h": 1327,
     "colour": "#232020",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "kadu-malleshwara": {
     "by": "Mythic Society Inscriptions 3D Scanning Project",
@@ -137,7 +187,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#645b58",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "begur-temple": {
     "by": "Dineshkannambadi",
@@ -147,7 +201,11 @@
     "w": 1920,
     "h": 1280,
     "colour": "#9d8e7d",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "cubbon-park": {
     "by": "Gausanchennai",
@@ -157,7 +215,11 @@
     "w": 1920,
     "h": 1078,
     "colour": "#6c7b6b",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "lalbagh": {
     "by": "Kprateek88",
@@ -167,7 +229,11 @@
     "w": 1600,
     "h": 1200,
     "colour": "#aaa89e",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "lalbagh-rock": {
     "by": "Yercaud-elango",
@@ -177,7 +243,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#8a8e91",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "bannerghatta": {
     "by": "Unni.hariharan",
@@ -187,7 +257,11 @@
     "w": 1920,
     "h": 1229,
     "colour": "#4e361a",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "halasuru-lake": {
     "by": "Harvinder Chandigarh",
@@ -197,7 +271,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#849195",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "hebbal-lake": {
     "by": "कोल्हापुरी",
@@ -207,7 +285,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#62787b",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "sankey-tank": {
     "by": "Ramakrishna Reddy y",
@@ -217,7 +299,11 @@
     "w": 1920,
     "h": 1280,
     "colour": "#bab9b3",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "jakkur-lake": {
     "by": "Gpkp",
@@ -227,7 +313,11 @@
     "w": 1920,
     "h": 1446,
     "colour": "#6b6a61",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "visvesvaraya-museum": {
     "by": "Gpkp",
@@ -237,7 +327,11 @@
     "w": 1920,
     "h": 1446,
     "colour": "#777976",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "map-museum": {
     "by": "Gpkp",
@@ -247,7 +341,11 @@
     "w": 1920,
     "h": 1446,
     "colour": "#707269",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "chitrakala-parishath": {
     "by": "Rajesh_dangi (talk) (Uploads)",
@@ -257,7 +355,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#685c51",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "hal-museum": {
     "by": "Rameshng",
@@ -267,7 +369,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#484a38",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "planetarium": {
     "by": "Gpkp",
@@ -277,7 +383,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#6f6869",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "science-gallery": {
     "by": "Gpkp",
@@ -287,7 +397,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#83878b",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "ngma": {
     "by": "Rameshng",
@@ -297,7 +411,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#61605b",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "mg-road": {
     "by": "Gpkp",
@@ -307,7 +425,11 @@
     "w": 1920,
     "h": 1475,
     "colour": "#7f7d7c",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "church-street": {
     "by": "T. R. Shankar Raman",
@@ -317,7 +439,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#687562",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "commercial-street": {
     "by": "oatsy40",
@@ -327,7 +453,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#6d7c8d",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "gandhi-bazaar": {
     "by": "LittleT889",
@@ -337,7 +467,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#5e5c5d",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "mtr": {
     "by": "Gpkp",
@@ -347,7 +481,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#6b6367",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "vidyarthi-bhavan": {
     "by": "User:Sarvagnya",
@@ -357,7 +495,11 @@
     "w": 1600,
     "h": 1200,
     "colour": "#a0a1a1",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "koshys": {
     "by": "Atr hugo",
@@ -367,7 +509,11 @@
     "w": 1920,
     "h": 1434,
     "colour": "#73695f",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "chinnaswamy-stadium": {
     "by": "Aniket Suryavanshi from Solapur, India",
@@ -377,7 +523,11 @@
     "w": 1920,
     "h": 1038,
     "colour": "#6e7264",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "ub-city": {
     "by": "Gpkp",
@@ -387,7 +537,11 @@
     "w": 1920,
     "h": 1446,
     "colour": "#787876",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "ranga-shankara": {
     "by": "Gpkp",
@@ -397,7 +551,11 @@
     "w": 1920,
     "h": 1446,
     "colour": "#76756e",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "iisc": {
     "by": "Sayantan Mondal",
@@ -407,7 +565,11 @@
     "w": 1920,
     "h": 1280,
     "colour": "#495862",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "electronic-city": {
     "by": "Ashwin Kumar from Bangalore, India",
@@ -417,7 +579,11 @@
     "w": 1920,
     "h": 1082,
     "colour": "#7c8681",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "itpl": {
     "by": "PageImp",
@@ -427,7 +593,11 @@
     "w": 1920,
     "h": 1402,
     "colour": "#576265",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "nandi-hills": {
     "by": "Sudheer Battula",
@@ -437,7 +607,11 @@
     "w": 1920,
     "h": 1280,
     "colour": "#7a5232",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "airport": {
     "by": "Sameer2905",
@@ -447,7 +621,11 @@
     "w": 1920,
     "h": 1080,
     "colour": "#838e9a",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "wonderla": {
     "by": "Nikhil B",
@@ -457,7 +635,11 @@
     "w": 1920,
     "h": 1114,
     "colour": "#879bbf",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "big-banyan": {
     "by": "T. R. Shankar Raman",
@@ -467,7 +649,11 @@
     "w": 1920,
     "h": 673,
     "colour": "#8e8c80",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "nrityagram": {
     "by": "Tim Schapker",
@@ -477,7 +663,11 @@
     "w": 1800,
     "h": 1200,
     "colour": "#666b56",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "bhoga-nandeeshwara": {
     "by": "Bikashrd",
@@ -487,7 +677,11 @@
     "w": 1920,
     "h": 1278,
     "colour": "#56646a",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "world-trade-center": {
     "by": "Gpkp",
@@ -497,7 +691,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#778288",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "freedom-park": {
     "by": "Diham",
@@ -507,7 +705,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#738fa0",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "russell-market": {
     "by": "User:prashanthns",
@@ -517,7 +719,11 @@
     "w": 1536,
     "h": 2048,
     "colour": "#766156",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "central-library": {
     "by": "Yercaud-elango",
@@ -527,7 +733,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#7d7062",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "vv-puram": {
     "by": "Basavaraj M",
@@ -537,7 +747,11 @@
     "w": 1920,
     "h": 1280,
     "colour": "#534546",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "turahalli-forest": {
     "by": "Shashank Bhagat",
@@ -547,7 +761,10 @@
     "w": 1024,
     "h": 683,
     "colour": "#97918d",
-    "sizes": [480, 960]
+    "sizes": [
+      480,
+      960
+    ]
   },
   "indiranagar": {
     "by": "Indiranagar Seller",
@@ -557,7 +774,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#34231c",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "city-railway-station": {
     "by": "Kamer9408",
@@ -567,7 +788,11 @@
     "w": 1920,
     "h": 1440,
     "colour": "#8c898a",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   },
   "town-hall": {
     "by": "Harvinder Chandigarh",
@@ -577,6 +802,541 @@
     "w": 1920,
     "h": 1440,
     "colour": "#969a99",
-    "sizes": [480, 960, 1600]
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "vikasa-soudha": {
+    "by": "iMahesh",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vikasa_Soudha_(Bengaluru)_-_Complete_neo-Dravidian_facade_with_columned_entrance_porticos_and_corner_pavilions.jpg",
+    "w": 1920,
+    "h": 1280,
+    "colour": "#aba692",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "mayo-hall": {
+    "by": "LittleT889",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mayo_Hall,_Bengaluru_2.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#64574c",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "kanteerava-stadium": {
+    "by": "KshitizBathwal / Skyscape Photography",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sree_Kanteerava_Stadium.jpg",
+    "w": 1920,
+    "h": 1081,
+    "colour": "#48483b",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "military-memorial": {
+    "by": "Gpkp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:National_Military_Memorial_and_Indira_Gandhi_Musical_Fountain_15.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#69664d",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "cantonment-station": {
+    "by": "Pranchiyettan",
+    "licence": "CC BY-SA 2.5 in",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5/in/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:GKN_Bangalore_Cantonment_Railway_Station_DSC_0732.JPG",
+    "w": 1920,
+    "h": 1280,
+    "colour": "#495558",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "smvt": {
+    "by": "Santosh4118",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:SMVT_Bengaluru.jpg",
+    "w": 1920,
+    "h": 1080,
+    "colour": "#403d43",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "kempegowda-bus-station": {
+    "by": "Hayathkhan.h",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kempegowda_Bus_Station_(Majestic)_2014.jpg",
+    "w": 1920,
+    "h": 1280,
+    "colour": "#9ca0a9",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "dharmaraya-temple": {
+    "by": "Thigala4u",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Shri_Dharmaraya_Swamy_Temple.JPG",
+    "w": 1920,
+    "h": 1280,
+    "colour": "#7f808a",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "kote-venkataramana": {
+    "by": "Mike Prince from Bangalore, India",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kote_Venkataramana_Temple_from_Tipu_Sultan%27s_Summer_Palace_(16414501489).jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#817a65",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "dodda-ganesha": {
+    "by": "ANKAN",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Shree_Dodda_Ganapathi_Temple.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#6d635e",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "ragigudda": {
+    "by": "Gpkp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ragigudda_temple,_Bangalore_(2025)_01.jpg",
+    "w": 1920,
+    "h": 1446,
+    "colour": "#635b58",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "shivoham": {
+    "by": "Indianhilbilly",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bangalore_Shiva.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#787d81",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "st-marks-cathedral": {
+    "by": "India Post",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:St._Marks_Cathedral,_Bangalore._(Old_Postcard_Re-print),_India_Post_(2014).jpg",
+    "w": 1500,
+    "h": 894,
+    "colour": "#9f896c",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "holy-trinity-church": {
+    "by": "TuckDB Postcards",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Trinity_Church,_Bangalore.jpg",
+    "w": 1650,
+    "h": 1034,
+    "colour": "#c0b59e",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "st-andrews-church": {
+    "by": "MilaJac",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:St_Andrews_Presbyterian_Church_Bangalore.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#6b6460",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "infant-jesus-church": {
+    "by": "Johnchacks",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:InfantJesus_Church_Blr2.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#46515a",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "jamia-masjid": {
+    "by": "Harvinder Chandigarh",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jama_Masjid_Bangalore_01.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#747b82",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "maha-bodhi": {
+    "by": "Nvvchar",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_stupa_at_entrance_to_Buddha_Vihar,_Bangalore.jpg",
+    "w": 1544,
+    "h": 1024,
+    "colour": "#746b50",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "bugle-rock": {
+    "by": "Krishna",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BugleRockPark.jpg",
+    "w": 1024,
+    "h": 768,
+    "colour": "#8d8979",
+    "sizes": [
+      480,
+      960
+    ]
+  },
+  "bellandur-lake": {
+    "by": "Ashwin Kumar",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bellandur_Lake_on_a_foggy_wintery_morning.jpg",
+    "w": 1920,
+    "h": 1272,
+    "colour": "#909490",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "agara-lake": {
+    "by": "SukantaBhowmik",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunset_AgaraLake_Bangalore.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#877364",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "madiwala-lake": {
+    "by": "Sanjeevengineer",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Madiwala_Lake_West_Side.jpg",
+    "w": 1920,
+    "h": 885,
+    "colour": "#798ba1",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "kaikondrahalli-lake": {
+    "by": "Sharanya ravii",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kaikondrahalli_Lake.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#8b7e6f",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "puttenahalli-lake": {
+    "by": "SlowPhoton",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Puttenahalli_Lake,_JP_Nagar,_Bangalore.jpg",
+    "w": 1920,
+    "h": 1080,
+    "colour": "#7b7f7e",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "hesaraghatta": {
+    "by": "Planemad",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hesaraghatta_dry_lakebed.jpg",
+    "w": 1920,
+    "h": 1280,
+    "colour": "#879069",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "chowdiah-hall": {
+    "by": "Akshai Srinivasan at en.wikipedia",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Chowdiah_Memorial_Hall.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#857f74",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "ravindra-kalakshetra": {
+    "by": "Hari Prasad Nadig",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ravindra_Kalakshetra.jpg",
+    "w": 1360,
+    "h": 2048,
+    "colour": "#a2a1a4",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "ctr": {
+    "by": "Harikrishnan N",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ghee_Masala_Dosa_-_CTR_Shri_Sagar,_Bangalore_-_Karnataka_-_PXL4702.jpg",
+    "w": 1920,
+    "h": 2560,
+    "colour": "#95887b",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "malleshwaram": {
+    "by": "Annapoornima koppad",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Malleswaram_vegetable_market,_Bangalore.jpg",
+    "w": 1920,
+    "h": 1080,
+    "colour": "#767169",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "brigade-road": {
+    "by": "Wilhelm Tell DCCXLVI",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Brigade_Road_facing_MG_Road.jpg",
+    "w": 1920,
+    "h": 1280,
+    "colour": "#4e5a71",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "chickpet": {
+    "by": "Athulvis",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chickpet_3.jpg",
+    "w": 1920,
+    "h": 1440,
+    "colour": "#847775",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "jayanagar": {
+    "by": "Gpkp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Basavanna_Park,_Jayanagar,_Bangalore_(2024).jpg",
+    "w": 1920,
+    "h": 1446,
+    "colour": "#5b5450",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "koramangala": {
+    "by": "Ashwin Kumar from Bangalore, India",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Forum_on_Sunday_Evening_(5320214130).jpg",
+    "w": 1920,
+    "h": 1272,
+    "colour": "#4c412f",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "raman-institute": {
+    "by": "Raman Research Institute",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Raman_Research_Institute,_C.V._Raman_Avenue,_Sadashivanagar,_Bengaluru,_India_(2020).jpg",
+    "w": 1920,
+    "h": 1280,
+    "colour": "#8d9878",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "yelahanka-air-base": {
+    "by": "Government of India",
+    "licence": "GODL-India",
+    "licenceUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "page": "https://commons.wikimedia.org/wiki/File:Surya_Kiran_Aero_India_2025.jpg",
+    "w": 1920,
+    "h": 1162,
+    "colour": "#6a87b3",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "devanahalli-fort": {
+    "by": "Hitha Nanjappa",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Devanahalli_Fort_entrance,_Devanahalli,_Bengaluru,_Karnataka,_India_(2006).jpg",
+    "w": 1920,
+    "h": 1443,
+    "colour": "#a8aca3",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "ghati-subramanya": {
+    "by": "Pramath",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ghati_Subramanya_Temple_-_panoramio.jpg",
+    "w": 1920,
+    "h": 1280,
+    "colour": "#868d9b",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "art-of-living": {
+    "by": "Socialconnectblr",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vishalakshmi_Mantap.jpg",
+    "w": 1920,
+    "h": 1280,
+    "colour": "#aa743f",
+    "sizes": [
+      480,
+      960,
+      1600
+    ]
   }
 }

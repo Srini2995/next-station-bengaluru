@@ -21,6 +21,7 @@ export function keep(s: Shot): Shot {
 /**
  * Moves the camera like a map: drag to move, right-drag or two fingers to turn,
  * wheel or pinch to come closer. During a ride, dragging looks around instead.
+ * The up key always goes forward. In a car, an auto or on foot the arrow keys drive.
  */
 export function attachControls(
   el: HTMLElement,
@@ -151,7 +152,8 @@ export function attachControls(
       Number(has('ArrowRight', 'd')) - Number(has('ArrowLeft', 'a')),
       Number(has('ArrowDown', 's')) - Number(has('ArrowUp', 'w')),
     ];
-    if (x || y) {
+    if (city.drives) city.press(-y, x);
+    else if (x || y) {
       if (city.riding) turn(x * v * 0.5, y * v * 0.3);
       else pan(-x * v, -y * v);
     }
@@ -182,12 +184,17 @@ export function attachControls(
     '=',
     '+',
   ]);
+  /** Keys work anywhere on the page, except where someone types or moves a slider. */
+  const typing = (t: EventTarget | null) =>
+    t instanceof Element && t.closest('input, textarea, select, [contenteditable]') !== null;
   const onKey = (e: KeyboardEvent) => {
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if (e.type === 'keyup') {
       held.delete(key);
+      if (held.size === 0 && city.drives) city.press(0, 0);
       return;
     }
+    if (typing(e.target)) return;
     if (e.ctrlKey || e.metaKey || e.altKey || !KEYS.has(key)) return;
     e.preventDefault();
     held.add(key);
@@ -196,7 +203,10 @@ export function attachControls(
       raf = requestAnimationFrame(step);
     }
   };
-  const letGo = () => held.clear();
+  const letGo = () => {
+    held.clear();
+    if (city.drives) city.press(0, 0);
+  };
 
   el.addEventListener('pointerdown', onDown);
   el.addEventListener('pointermove', onPointer);
@@ -204,9 +214,9 @@ export function attachControls(
   el.addEventListener('pointercancel', onUp);
   el.addEventListener('wheel', onWheel, { passive: false });
   el.addEventListener('contextmenu', onMenu);
-  el.addEventListener('keydown', onKey);
-  el.addEventListener('keyup', onKey);
-  el.addEventListener('blur', letGo);
+  addEventListener('keydown', onKey);
+  addEventListener('keyup', onKey);
+  addEventListener('blur', letGo);
   return {
     zoom,
     turn,
@@ -218,9 +228,9 @@ export function attachControls(
       el.removeEventListener('pointercancel', onUp);
       el.removeEventListener('wheel', onWheel);
       el.removeEventListener('contextmenu', onMenu);
-      el.removeEventListener('keydown', onKey);
-      el.removeEventListener('keyup', onKey);
-      el.removeEventListener('blur', letGo);
+      removeEventListener('keydown', onKey);
+      removeEventListener('keyup', onKey);
+      removeEventListener('blur', letGo);
     },
   };
 }

@@ -6,7 +6,7 @@ import { kinds, places, type Kind } from '@/content/places';
 import { absolute } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: '60 places in Bengaluru, and a secret about each',
+  title: `${places.length} places in Bengaluru, and a secret about each`,
   description:
     'Palaces, lakes, temples, markets, museums and dosa. What they are, when they open, how to get there by metro, and one thing even people who live here don’t know.',
   alternates: { canonical: '/places' },

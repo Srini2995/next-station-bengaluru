@@ -52,9 +52,10 @@ export function makeTour(city: City, tall: boolean) {
   const follow = (p: Puppet, side: number, near: number, tilt: number, eye = 2.5): Shot => {
     const pose = city.puppetPose(p);
     const heading = (Math.atan2(pose.dx, -pose.dz) * 180) / Math.PI;
-    const up = pose.y - city.terrain.height(pose.x, pose.z) + eye;
+    const rail = pose.y - city.terrain.height(pose.x, pose.z);
+    const up = rail + eye;
     if (pose.underground)
-      return { x: pose.x, z: pose.z, up, distance: 15, turn: heading + 9, tilt: 4 };
+      return { x: pose.x, z: pose.z, up: rail + 2.5, distance: 15, turn: heading + 9, tilt: 4 };
     return { x: pose.x, z: pose.z, up, distance: near * far, turn: heading + side, tilt };
   };
 
@@ -121,7 +122,7 @@ export function makeTour(city: City, tall: boolean) {
       at: { x: 300, z: -7600 },
       puppet: (t) => (t < 0.72 ? drive(t / 0.72) : drive(1)),
       shot: (t) => {
-        const car = follow(drive(Math.min(1, t / 0.72)), 24, 42, 17, 2);
+        const car = follow(drive(Math.min(1, t / 0.72)), 15, 40, 13, 5.5);
         return t < 0.62
           ? car
           : mix(
@@ -145,7 +146,7 @@ export function makeTour(city: City, tall: boolean) {
       time: [9.15, 9.35],
       at: { x: 1700, z: 400 },
       puppet: purple,
-      shot: (t) => follow(purple(t), 46, 84, 15),
+      shot: (t) => follow(purple(t), 36, 120, 14, 6),
     },
     {
       id: 'market',
@@ -161,7 +162,7 @@ export function makeTour(city: City, tall: boolean) {
           turn: 338 + t * 50,
           tilt: 22,
         });
-        const ride = follow(green(Math.max(0, (t - 0.42) / 0.58)), 50, 84, 15);
+        const ride = follow(green(Math.max(0, (t - 0.42) / 0.58)), 38, 120, 14, 6);
         return t < 0.34 ? market : flight(market, ride, Math.min(1, (t - 0.34) / 0.14));
       },
     },
@@ -200,7 +201,7 @@ export function makeTour(city: City, tall: boolean) {
       time: [19.3, 19.45],
       at: { x: 5400, z: 8200 },
       puppet: yellow,
-      shot: (t) => follow(yellow(t), 42, 92, 13),
+      shot: (t) => follow(yellow(t), 34, 126, 13, 6),
     },
     {
       id: 'night',

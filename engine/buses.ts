@@ -14,9 +14,10 @@ import { DAY, type CityTime } from '@/lib/clock';
 import { load, undelta } from './data';
 import { env, LIGHT } from './env';
 import { ribbons, ribbonVertex, type Point } from './roads';
-import { LINE, Solid, solidMaterial, solidShadow } from './solid';
+import { LINE, paintMaterial, Solid, solidShadow } from './solid';
 import type { Terrain } from './terrain';
 import { bus } from './vehicles';
+import { farBus } from './vehicles-far';
 
 interface Chain {
   /** x and z, one after the other. */
@@ -48,6 +49,7 @@ export interface BusRide {
 }
 
 const NEAR = 260;
+const CLOSE = 40;
 const up = new Vector3(0, 1, 0);
 
 /** Every BMTC route, and every bus that the timetable has on the road at this minute. */
@@ -71,7 +73,9 @@ export class Buses {
   };
   private running: Running[] = [];
   private minute = -1;
+  private readonly close: InstancedMesh;
   private readonly models: InstancedMesh;
+  private readonly roll = { value: 0 };
   private readonly dots: InstancedMesh;
   private readonly glow = { value: 0 };
   /** 0 hides the route lines, 1 lights up the whole network. */
@@ -80,9 +84,13 @@ export class Buses {
   active = false;
 
   private constructor(private readonly terrain: Terrain) {
-    this.models = new InstancedMesh(bus(), solidMaterial(), NEAR);
-    this.models.setColorAt(0, new Color());
-    this.models.userData.shadow = solidShadow;
+    const material = paintMaterial(this.roll);
+    this.close = new InstancedMesh(bus(), material, CLOSE);
+    this.models = new InstancedMesh(farBus(), material, NEAR);
+    for (const m of [this.close, this.models]) {
+      m.setColorAt(0, new Color());
+      m.userData.shadow = solidShadow;
+    }
     this.dots = new InstancedMesh(
       new Solid().ink(LINE).box(0, 0, 0, 1, 1, 1).geometry(),
       new ShaderMaterial({
@@ -106,7 +114,7 @@ export class Buses {
       6000,
     );
     this.dots.setColorAt(0, new Color());
-    for (const m of [this.models, this.dots]) {
+    for (const m of [this.close, this.models, this.dots]) {
       m.instanceMatrix.setUsage(DynamicDrawUsage);
       m.frustumCulled = false;
       m.count = 0;
@@ -170,7 +178,7 @@ export class Buses {
       days: D.m as Uint8Array<ArrayBuffer>,
     };
     b.drawNetwork();
-    b.group.add(b.models, b.dots);
+    b.group.add(b.close, b.models, b.dots);
     return b;
   }
 
@@ -294,6 +302,7 @@ export class Buses {
     this.glow.value = this.show;
     this.group.getObjectByName('routes')!.visible = this.show > 0.01;
     if (!this.active) {
+      this.close.count = 0;
       this.models.count = 0;
       this.dots.count = 0;
       return;
@@ -308,7 +317,8 @@ export class Buses {
     const v = new Vector3();
     const s = new Vector3(1, 1, 1);
     const c = new Color();
-    let [near, far] = [0, 0];
+    let [close, near, far] = [0, 0, 0];
+    this.roll.value = (t.seconds * 7) % 1000;
     for (const r of this.running) {
       const metre = (r.path.length * (t.seconds - r.start)) / r.seconds;
       const p = this.spot(r.path, metre, r.hint);
@@ -317,7 +327,11 @@ export class Buses {
       v.set(p.x, this.terrain.height(p.x, p.z) + 0.3, p.z);
       q.setFromAxisAngle(up, Math.atan2(-p.dx, -p.dz));
       c.set(paint(this.labels[r.route]!)).convertLinearToSRGB();
-      if (d < 1100 && near < NEAR) {
+      if (d < 220 && Math.abs(camera.position.y - v.y) < 220 && close < CLOSE) {
+        this.close.setMatrixAt(close, m.compose(v, q, s));
+        this.close.setColorAt(close, c);
+        close += 1;
+      } else if (d < 1100 && near < NEAR) {
         this.models.setMatrixAt(near, m.compose(v, q, s));
         this.models.setColorAt(near, c);
         near += 1;
@@ -327,9 +341,10 @@ export class Buses {
         far += 1;
       }
     }
+    this.close.count = close;
     this.models.count = near;
     this.dots.count = far;
-    for (const mesh of [this.models, this.dots]) {
+    for (const mesh of [this.close, this.models, this.dots]) {
       mesh.instanceMatrix.needsUpdate = true;
       mesh.instanceColor!.needsUpdate = true;
     }

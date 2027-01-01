@@ -29,10 +29,11 @@ import {
 import type { CityTime } from '@/lib/clock';
 import { env, LIGHT } from './env';
 import { ribbons, ribbonVertex, type Point } from './roads';
-import { LINE, Solid, solidMaterial, solidShadow } from './solid';
+import { LINE, paintMaterial, Solid, solidMaterial, solidShadow } from './solid';
 import type { Terrain } from './terrain';
 import { Path, railPoints, type TrackFile } from './track';
 import { coach } from './vehicles';
+import { farCoach } from './vehicles-far';
 
 const CARS = 6;
 const CAR = 21.9;
@@ -66,16 +67,21 @@ export class Metro {
   /** Tunnels and underground stations, shown only while the camera is down there. */
   readonly under = new Group();
   readonly tracks = new Map<LineId, Track>();
-  private readonly cabs: InstancedMesh;
-  private readonly coaches: InstancedMesh;
-  private readonly solid = solidMaterial();
+  /** End coaches and middle coaches: close up, then far away. */
+  private readonly stock: InstancedMesh[];
+  private readonly solid = solidMaterial({}, true);
   private signs: { mesh: Mesh; station: string } | null = null;
   trains: Train[] = [];
 
   private constructor(private readonly terrain: Terrain) {
-    this.cabs = new InstancedMesh(coach(true), this.solid, MAX_TRAINS * 2);
-    this.coaches = new InstancedMesh(coach(false), this.solid, MAX_TRAINS * 4);
-    for (const m of [this.cabs, this.coaches]) {
+    const paint = paintMaterial();
+    this.stock = [
+      new InstancedMesh(coach(true), paint, MAX_TRAINS * 2),
+      new InstancedMesh(coach(false), paint, MAX_TRAINS * 4),
+      new InstancedMesh(farCoach(true), paint, MAX_TRAINS * 2),
+      new InstancedMesh(farCoach(false), paint, MAX_TRAINS * 4),
+    ];
+    for (const m of this.stock) {
       m.instanceMatrix.setUsage(DynamicDrawUsage);
       m.setColorAt(0, new Color());
       m.frustumCulled = false;
@@ -169,7 +175,7 @@ export class Metro {
     this.add(cap, caps);
     this.buildStations();
     this.buildLines();
-    this.group.add(this.cabs, this.coaches);
+    this.group.add(...this.stock);
   }
 
   /** From high up the lines are drawn in their own colours, as on the map in the train. */
@@ -477,6 +483,7 @@ export class Metro {
   /** Puts every train where the timetable says it is. `extra` adds the train the visitor rides on the home page. */
   update(
     t: CityTime,
+    eye: { x: number; y: number; z: number },
     extra: { line: LineId; metre: number; dir: 1 | -1 } | null = null,
     hide = false,
   ) {
@@ -495,7 +502,7 @@ export class Metro {
     const from = new Vector3(0, 0, -1);
     const dirV = new Vector3();
     const colour = new Color();
-    let [c, k] = [0, 0];
+    const counts = [0, 0, 0, 0];
     for (const { line, metre, dir } of list) {
       const track = this.tracks.get(line)!;
       colour.set(track.color).convertLinearToSRGB();
@@ -514,21 +521,18 @@ export class Metro {
         turn.setFromAxisAngle(new Vector3(1, 0, 0), Math.asin(dirV.y));
         q.multiply(turn);
         const last = i === CARS - 1;
-        if (i === 0 || last) {
-          if (last) q.multiply(turn.setFromAxisAngle(up, Math.PI));
-          this.cabs.setMatrixAt(c, m.compose(pos, q, one));
-          this.cabs.setColorAt(c, colour);
-          c += 1;
-        } else {
-          this.coaches.setMatrixAt(k, m.compose(pos, q, one));
-          this.coaches.setColorAt(k, colour);
-          k += 1;
-        }
+        const end = i === 0 || last;
+        if (last) q.multiply(turn.setFromAxisAngle(up, Math.PI));
+        const far = Math.hypot(pos.x - eye.x, pos.y - eye.y, pos.z - eye.z) > 420;
+        const shape = (end ? 0 : 1) + (far ? 2 : 0);
+        const mesh = this.stock[shape]!;
+        mesh.setMatrixAt(counts[shape]!, m.compose(pos, q, one));
+        mesh.setColorAt(counts[shape]!, colour);
+        counts[shape]! += 1;
       }
     }
-    this.cabs.count = c;
-    this.coaches.count = k;
-    for (const mesh of [this.cabs, this.coaches]) {
+    for (const [i, mesh] of this.stock.entries()) {
+      mesh.count = counts[i]!;
       mesh.instanceMatrix.needsUpdate = true;
       mesh.instanceColor!.needsUpdate = true;
     }

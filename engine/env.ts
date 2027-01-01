@@ -1,4 +1,4 @@
-import { Color, Matrix4, Vector3, type IUniform, type Texture } from 'three';
+import { Color, Matrix4, Vector2, Vector3, Vector4, type IUniform, type Texture } from 'three';
 import type { SunPosition } from '@/lib/sun';
 
 /** Light, air and shadow. One set of values, shared by every material in the city. */
@@ -24,11 +24,25 @@ export const env = {
   uShadowSize: { value: 2048 },
   /** Real pixels for one metre, one metre away. */
   uPixels: { value: 1000 },
+  /** How much of the sky is covered, and how hard it rains. 0 to 1. */
+  uCloud: { value: 0.15 },
+  uRain: { value: 0 },
+  /** 1 inside a tunnel. */
+  uDeep: { value: 0 },
+  /** The line of sight: from the camera to the ground just before what it looks at. */
+  uEye: { value: new Vector3() },
+  uAim: { value: new Vector3() },
+  /** The thing itself, and how wide the clear space around it should be, in metres. */
+  uMark: { value: new Vector4(0, 0, 0, 10) },
+  /** What opens up so that the ride can be seen: station roofs above this height, and decks within this many metres. */
+  uOpen: { value: new Vector2(1e6, 0) },
+  /** 1 when nothing may stand in the line of sight. */
+  uClear: { value: 0 },
 } satisfies Record<string, IUniform>;
 
 export const LIGHT = /* glsl */ `
 uniform vec3 uSun, uSunCol, uSky, uBounce, uHaze, uGlow, uZenith;
-uniform float uNight, uFog, uTime, uHour, uMonth, uShadowOn, uShadowSize, uPixels;
+uniform float uNight, uFog, uTime, uHour, uMonth, uShadowOn, uShadowSize, uPixels, uCloud, uRain;
 uniform sampler2D uShadow;
 uniform mat4 uShadowM;
 
@@ -38,6 +52,25 @@ float noise2(vec2 p) {
   vec2 i = floor(p), f = fract(p);
   f = f * f * (3. - 2. * f);
   return mix(mix(hash2(i), hash2(i + vec2(1, 0)), f.x), mix(hash2(i + vec2(0, 1)), hash2(i + vec2(1, 1)), f.x), f.y);
+}
+
+float hash3(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+float noise3(vec3 p) {
+  vec3 i = floor(p), f = fract(p);
+  f = f * f * (3. - 2. * f);
+  vec2 e = vec2(0, 1);
+  return mix(
+    mix(mix(hash3(i), hash3(i + e.yxx), f.x), mix(hash3(i + e.xyx), hash3(i + e.yyx), f.x), f.y),
+    mix(mix(hash3(i + e.xxy), hash3(i + e.yxy), f.x), mix(hash3(i + e.xyy), hash3(i + e.yyy), f.x), f.y), f.z);
+}
+
+// Grass, grit and dust: detail for ground that is close by.
+float grit(vec2 p, float far) {
+  float a = smoothstep(260., 50., far), b = smoothstep(80., 18., far);
+  float g = 1.;
+  if (a > 0.) g += ((noise2(p * 1.7) - .5) * .30 + (noise2(p * 4.9 + 3.) - .5) * .34) * a;
+  if (b > 0.) g += (noise2(p * 15.) - .5) * .5 * b;
+  return g;
 }
 
 float shade(vec3 wp, vec3 n) {
@@ -78,6 +111,20 @@ vec3 air(vec3 c, vec3 wp) {
   return mix(c, mix(uHaze, uGlow, g * .75), f);
 }
 `;
+
+/** For vertex shaders: how many metres a thing has to go down, so that it does not hide what the camera looks at. */
+export const SIGHT = /* glsl */ `
+  uniform vec3 uEye, uAim; uniform vec4 uMark; uniform float uClear;
+  float duck(vec2 q, float r, float top) {
+    if (uClear < .004) return 0.;
+    vec2 d = uAim.xz - uEye.xz; float len = max(length(d), 1.); d /= len;
+    vec2 v = q - uEye.xz;
+    float along = dot(v, d), off = abs(v.x * d.y - v.y * d.x);
+    float wide = max(8., uMark.w * clamp(along / len, 0., 1.)) + r * .8;
+    float k = (1. - smoothstep(wide, wide + 9., off)) * smoothstep(-r - 9., -r, along) * smoothstep(-2. - r * .5, 4., len - along);
+    float line = mix(uEye.y, uAim.y, clamp((along + r * .7) / len, 0., 1.)) - 1.;
+    return max(0., top - line) * k * uClear;
+  }`;
 
 interface Mood {
   at: number;
@@ -177,6 +224,7 @@ const b = new Color();
 
 /** Sets the light for a position of the sun. At night the key light is a high, dim moon. */
 export function setSun(sun: SunPosition, hour: number, month: number) {
+  const { value: cloud } = env.uCloud;
   const i = Math.max(
     1,
     moods.findIndex((m) => m.at >= sun.altitude),
@@ -192,6 +240,16 @@ export function setSun(sun: SunPosition, hour: number, month: number) {
   mix(env.uGlow.value, p.glow, q.glow);
   mix(env.uZenith.value, p.zenith, q.zenith);
   env.uNight.value = p.night + (q.night - p.night) * t;
+  // Cloud takes strength from the sun and gives some of it back from all sides.
+  const grey = Math.max(0, cloud - 0.2) / 0.8;
+  env.uSunCol.value.multiplyScalar(1 - 0.62 * grey ** 1.6);
+  env.uSky.value.multiplyScalar(1 + 0.3 * grey);
+  const flat = a
+    .copy(env.uHaze.value)
+    .lerp(b.setRGB(0.62, 0.66, 0.7).multiplyScalar(1 - env.uNight.value * 0.9), 0.5);
+  env.uHaze.value.lerp(flat, grey * 0.7);
+  env.uZenith.value.lerp(flat, grey * 0.62);
+  env.uGlow.value.lerp(flat, grey * 0.5);
   env.uHour.value = hour;
   env.uMonth.value = month;
   // Just after sunset the glow still comes from where the sun went down. Later the moon takes over.

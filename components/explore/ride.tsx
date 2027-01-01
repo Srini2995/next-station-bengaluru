@@ -1,5 +1,7 @@
 'use client';
+import { useRef } from 'react';
 import type { Ride, View } from '@/engine/city';
+import { Icon } from '@/components/ui/icons';
 import { lineById, stationById, type LineId } from '@/lib/metro';
 import { kmText } from '@/lib/trip';
 import { Announcer } from './announcer';
@@ -16,12 +18,18 @@ export function RidePanel({
   view,
   onView,
   onLeave,
+  onPress,
+  onHands,
   goal,
 }: {
   ride: Ride;
   view: View;
   onView: (v: View) => void;
   onLeave: () => void;
+  /** Pedals and wheel, from -1 to 1. */
+  onPress: (gas: number, turn: number) => void;
+  /** Takes over the driving, or gives it back. */
+  onHands: (hand: boolean) => void;
   goal?: string | undefined;
 }) {
   const choices = ride.kind === 'metro' || ride.kind === 'bus' ? views : views.slice(0, 2);
@@ -37,6 +45,7 @@ export function RidePanel({
             done={ride.metre / ride.length}
             text={`${kmText(Math.max(0, ride.length - ride.metre))} to the last stop`}
           />
+          <p className="ride-note">A real route, placed by BMTC’s timetable. Not live tracking.</p>
         </>
       ) : null}
       {ride.kind === 'car' || ride.kind === 'auto' || ride.kind === 'walk' ? (
@@ -46,10 +55,30 @@ export function RidePanel({
             {goal ? `to ${goal}` : ''}
           </p>
           <p className="ride-road">{ride.road || 'Side street'}</p>
-          <Progress
-            done={ride.metre / ride.length}
-            text={`${kmText(Math.max(0, ride.length - ride.metre))} to go`}
-          />
+          {ride.hand ? (
+            <p className="ride-speed">
+              <b>{Math.round(ride.speed)}</b> km/h
+              {goal ? <span>{kmText(ride.away)} from the goal</span> : null}
+            </p>
+          ) : (
+            <Progress
+              done={ride.metre / ride.length}
+              text={`${kmText(Math.max(0, ride.length - ride.metre))} to go`}
+            />
+          )}
+          <Pedals onPress={onPress} foot={ride.kind === 'walk'} />
+          <p className="ride-hands">
+            {ride.hand ? (
+              <button type="button" onClick={() => onHands(false)}>
+                {ride.kind === 'walk' ? 'Show me the way again' : 'Let someone else drive'}
+              </button>
+            ) : (
+              <button type="button" onClick={() => onHands(true)}>
+                {ride.kind === 'walk' ? 'Walk by yourself' : 'Drive it yourself'}
+              </button>
+            )}{' '}
+            <span className="keys-only">with the arrow keys</span>
+          </p>
         </>
       ) : null}
       <div className="ride-do">
@@ -67,6 +96,56 @@ export function RidePanel({
         </button>
       </div>
     </section>
+  );
+}
+
+/** Buttons to hold down: the same as the arrow keys. */
+function Pedals({
+  onPress,
+  foot,
+}: {
+  onPress: (gas: number, turn: number) => void;
+  foot: boolean;
+}) {
+  const held = useRef({ gas: 0, turn: 0 });
+  const hold = (gas: number, turn: number) => {
+    const set = (on: number) => {
+      if (gas) held.current.gas = gas * on;
+      if (turn) held.current.turn = turn * on;
+      onPress(held.current.gas, held.current.turn);
+    };
+    return {
+      onPointerDown: (e: React.PointerEvent<HTMLButtonElement>) => {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        set(1);
+      },
+      onPointerUp: () => set(0),
+      onPointerCancel: () => set(0),
+      onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
+      onKeyDown: (e: React.KeyboardEvent) => {
+        if (e.key === ' ' || e.key === 'Enter') set(1);
+      },
+      onKeyUp: (e: React.KeyboardEvent) => {
+        if (e.key === ' ' || e.key === 'Enter') set(0);
+      },
+      onBlur: () => set(0),
+    };
+  };
+  return (
+    <div className="pedals" role="group" aria-label={foot ? 'Walk' : 'Drive'}>
+      <button type="button" aria-label="Left" {...hold(0, -1)}>
+        <Icon name="west" />
+      </button>
+      <button type="button" aria-label="Right" {...hold(0, 1)}>
+        <Icon name="east" />
+      </button>
+      <button type="button" aria-label={foot ? 'Back' : 'Brake, then back'} {...hold(-1, 0)}>
+        <Icon name="south" />
+      </button>
+      <button type="button" aria-label="Forward" data-go="" {...hold(1, 0)}>
+        <Icon name="north" />
+      </button>
+    </div>
   );
 }
 
@@ -105,7 +184,9 @@ function MetroRide({ ride }: { ride: Extract<Ride, { kind: 'metro' }> }) {
         {more > 0 ? <li data-more>{more} more</li> : null}
       </ol>
       <p className="ride-foot">
-        <span>{ride.underground ? 'In the tunnel' : 'Above the road'}</span>
+        <span className="ride-note">
+          {ride.underground ? 'In the tunnel.' : 'Above the road.'} By the timetable, not live.
+        </span>
         {'speechSynthesis' in globalThis ? (
           <Announcer
             next={ride.stopped || !ride.next ? ride.station : ride.next}

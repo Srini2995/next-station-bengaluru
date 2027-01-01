@@ -14,7 +14,8 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self'${isDev ? ' ws:' : ''}`,
+  // The weather comes straight from Open-Meteo.
+  `connect-src 'self' https://api.open-meteo.com${isDev ? ' ws:' : ''}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

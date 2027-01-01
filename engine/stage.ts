@@ -23,6 +23,8 @@ export interface Level {
   samples: number;
   bloom: boolean;
   traffic: number;
+  /** Up to how many metres away vehicles are drawn with every detail. */
+  close: number;
 }
 
 /** From a modest phone to a fast computer. The site moves between these by timing its own frames. */
@@ -35,7 +37,8 @@ export const LEVELS: readonly Level[] = [
     trees: 0.35,
     samples: 0,
     bloom: false,
-    traffic: 70,
+    traffic: 80,
+    close: 45,
   },
   {
     ratio: 1,
@@ -45,7 +48,8 @@ export const LEVELS: readonly Level[] = [
     trees: 0.55,
     samples: 0,
     bloom: true,
-    traffic: 130,
+    traffic: 150,
+    close: 80,
   },
   {
     ratio: 1.25,
@@ -55,7 +59,8 @@ export const LEVELS: readonly Level[] = [
     trees: 0.8,
     samples: 4,
     bloom: true,
-    traffic: 200,
+    traffic: 230,
+    close: 120,
   },
   {
     ratio: 1.5,
@@ -65,7 +70,8 @@ export const LEVELS: readonly Level[] = [
     trees: 1,
     samples: 4,
     bloom: true,
-    traffic: 280,
+    traffic: 310,
+    close: 150,
   },
   {
     ratio: 2,
@@ -75,7 +81,8 @@ export const LEVELS: readonly Level[] = [
     trees: 1,
     samples: 4,
     bloom: true,
-    traffic: 320,
+    traffic: 380,
+    close: 190,
   },
 ];
 

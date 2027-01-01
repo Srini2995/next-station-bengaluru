@@ -17,19 +17,25 @@ import {
   type Camera,
 } from 'three';
 import { hash, load, undelta } from './data';
-import { env, LIGHT } from './env';
+import { env, LIGHT, SIGHT } from './env';
 import type { Terrain } from './terrain';
 
 const WIDTH = (v: number) => 2 ** (v / 28);
 const QUARTER = Math.PI / 2 / 255;
 
 const place = /* glsl */ `
+  ${SIGHT}
   attribute vec4 aPos; attribute vec4 aDim;
   varying vec3 vW, vN; varying vec2 vUv; flat varying float vSeed, vTall, vWide;
   vec3 stand(vec3 p, out float ground) {
     float c = cos(aDim.z), s = sin(aDim.z);
     ground = aPos.y;
     return vec3(aPos.x + p.x * c + p.z * s, p.y, aPos.z - p.x * s + p.z * c);
+  }
+  /** A house in the line of sight goes down into the ground until you can look over it. */
+  float low(float h) {
+    vec2 q = (modelMatrix * vec4(aPos.x, 0., aPos.z, 1.)).xz;
+    return min(duck(q, .5 * length(aDim.xy), aPos.y + h), max(h - .6, 0.));
   }
   float rise() { float t = clamp((uTime - uBorn) * .9 - fract(aDim.w * 7.13) * .9, 0., 1.); return 1. - pow(1. - t, 3.); }`;
 
@@ -41,7 +47,7 @@ const buildingVertex = /* glsl */ `
     vec3 p = vec3(position.x * aDim.x, position.y < .5 ? -7. : h, position.z * aDim.y);
     float ground;
     vec3 w = stand(p, ground);
-    vW = (modelMatrix * vec4(w.x, w.y + ground, w.z, 1.)).xyz;
+    vW = (modelMatrix * vec4(w.x, w.y + ground - low(h), w.z, 1.)).xyz;
     float c = cos(aDim.z), s = sin(aDim.z);
     vN = vec3(normal.x * c + normal.z * s, normal.y, -normal.x * s + normal.z * c);
     vUv = normal.y > .5 ? p.xz : vec2(abs(normal.x) > .5 ? p.z + aDim.y * .5 : p.x + aDim.x * .5, p.y);
@@ -114,6 +120,16 @@ const buildingFragment = /* glsl */ `
       }
       float average = office ? .75 : .17;
       win = mix(average, win, clear_);
+      // Up close: the sky in the panes, a frame and a bar down the middle.
+      float close = smoothstep(260., 90., far) * clear_;
+      if (close > 0.) {
+        vec3 r = reflect(normalize(vW - cameraPosition), n);
+        vec3 seen = mix(uBounce * .35, mix(uHaze, uZenith, smoothstep(0., .7, r.y)), smoothstep(-.02, .12, r.y + .12 * (noise2(vW.xz * .25 + vW.y * .2) - .5)));
+        glass = mix(glass, mix(vec3(.05, .06, .065), seen, .22 + .55 * pow(1. - max(dot(-normalize(vW - cameraPosition), n), 0.), 3.)), close);
+        vec2 b = abs(f - .5);
+        float bar = office ? step(f.y, .24) : max(smoothstep(.015 + w.x, .01, b.x), max(step(.205, b.x), step(.205, b.y)));
+        glass = mix(glass, mix(trim * .5, vec3(.62, .60, .56), step(.5, s3)), bar * close * .85);
+      }
       c = mix(wall, glass, win);
       if (!office) {
         // The concrete shade over each window, and its shadow.
@@ -208,6 +224,7 @@ function treeMaterial() {
     uniforms: { ...env, uBorn: { value: 0 } },
     vertexShader: /* glsl */ `
       uniform float uTime, uBorn, uMonth;
+      ${SIGHT}
       attribute vec4 aPos; attribute vec2 aKind; attribute float aBark;
       varying vec3 vW, vN; varying float vUp; flat varying vec3 vC, vPetal; flat varying float vBloom;
       ${TREE_COLOURS}
@@ -221,6 +238,8 @@ function treeMaterial() {
         float high = k > .5 && k < 1.5 ? .98 : k > 3.5 && k < 4.5 ? .78 : k > 5.5 && k < 6.5 ? 1.35 : 1.05;
         if (aBark < .5) p.xz *= broad;
         p.y *= high;
+        float tall = 8.6 * high * aPos.w * t;
+        t *= 1. - .92 * clamp(duck((modelMatrix * vec4(aPos.x, 0., aPos.z, 1.)).xz, 3.4 * broad * aPos.w, aPos.y + tall) / max(tall, .1), 0., 1.);
         p *= aPos.w * t;
         p.xz = mat2(cos(a), sin(a), -sin(a), cos(a)) * p.xz;
         p.x += sin(uTime * 1.1 + aPos.x) * .012 * max(p.y - 2., 0.);
@@ -241,14 +260,22 @@ function treeMaterial() {
         #ifdef LEAFY
           // Ragged edges: the crown thins out where it turns away.
           float rim = dot(normalize(vN), normalize(cameraPosition - vW));
-          float gap = noise2(vW.xz * 3.1 + vW.y * 2.3) * .6 + noise2(vW.zy * 7.3 + vW.x * 3.) * .4;
-          if (length(vN) > .5 && vUp != 0. && rim < gap * .62 - .06) discard;
+          float gap = noise3(vW * 2.1) * .55 + noise3(vW * 6.7) * .45;
+          if (length(vN) > .5 && vUp != 0. && rim < gap * .66 - .06) discard;
         #endif
-        vec2 p = vW.xz + vec2(vW.y * .83, -vW.y * .71);
-        float clump = noise2(p * 1.35), leafy = clump * .5 + noise2(p * 4.3 + 7.) * .5;
+        #ifdef LEAFY
+          // Clumps of leaves, then single sprays of them up close.
+          vec3 p = vW;
+          float clump = noise3(p * 1.15), leafy = clump * .42 + noise3(p * 3.9 + 7.) * .34 + noise3(p * 11. + 3.) * .24;
+          #define FLOWER noise3(p * 2.1 + 31.)
+        #else
+          vec2 p = vW.xz + vec2(vW.y * .83, -vW.y * .71);
+          float clump = noise2(p * 1.35), leafy = clump * .5 + noise2(p * 4.3 + 7.) * .5;
+          #define FLOWER noise2(p * 2.1 + 31.)
+        #endif
         vec3 n = normalize(vN + (leafy - .5) * .9 * smoothstep(900., 100., far));
         // Flowers come in clusters, and cover the crown when the month is right.
-        vec3 c = mix(vC, vPetal, smoothstep(.1, -.06, noise2(p * 2.1 + 31.) * .6 + clump * .4 - vBloom * 1.02) * .92 * step(.01, vBloom));
+        vec3 c = mix(vC, vPetal, smoothstep(.1, -.06, FLOWER * .6 + clump * .4 - vBloom * 1.02) * .92 * step(.01, vBloom));
         vec3 own = c;
         c *= .74 + leafy * .55;
         // Light through the leaves.
@@ -404,9 +431,11 @@ export class Tiles {
           float side = fract(aDim.w * 29.) < .5 ? -1. : 1.;
           vec3 p = position * fits;
           p.x += side * (aDim.x * .5 - 2.4) * fits; p.z += (fract(aDim.w * 53.) - .5) * (aDim.y - 4.) * fits;
-          p.y = p.y * rise() + aPos.w * rise() - (1. - fits) * 4.;
+          float h = aPos.w * rise(), down = low(h);
+          // Gone as well when the house has gone down all the way.
+          p.y = p.y * rise() * smoothstep(1., 4., h - down) + h - (1. - fits) * 4.;
           float ground; vec3 w = stand(p, ground);
-          vW = (modelMatrix * vec4(w.x, w.y + ground, w.z, 1.)).xyz;
+          vW = (modelMatrix * vec4(w.x, w.y + ground - down, w.z, 1.)).xyz;
           float c = cos(aDim.z), s = sin(aDim.z);
           vN = vec3(normal.x * c + normal.z * s, normal.y, -normal.x * s + normal.z * c);
           vSeed = aDim.w; vPart = aPart; vUv = vec2(0.); vTall = 0.; vWide = 0.;
@@ -686,10 +715,18 @@ export class Tiles {
           h.walls.instanceCount = Math.ceil(h.count * Math.min(1, k * density));
           h.roofs.visible = eye < 1500;
           (h.roofs.geometry as InstancedBufferGeometry).instanceCount =
-            eye < 900 ? h.count : Math.ceil(h.count * 0.5);
+            eye < 900 ? h.walls.instanceCount : Math.ceil(h.walls.instanceCount * 0.5);
         }
         for (const t of tile.trees) {
-          const eye = Math.max(0, Math.hypot(t.x - e.x, t.z - e.z, up) - 300) * (1.5 - trees * 0.5);
+          // To the nearest edge of the square, not to its middle.
+          const half = this.size / 8;
+          const eye =
+            Math.hypot(
+              Math.max(0, Math.abs(t.x - e.x) - half),
+              Math.max(0, Math.abs(t.z - e.z) - half),
+              up,
+            ) *
+            (1.5 - trees * 0.5);
           const shape = t.shapes[eye < 260 ? 2 : eye < 900 ? 1 : 0]!;
           if (t.mesh.geometry !== shape) {
             t.mesh.geometry = shape;

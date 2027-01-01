@@ -137,6 +137,12 @@ export class Terrain {
           // Trees between the houses.
           c = mix(c, wood * 1.15, b * smoothstep(.56, .8, noise2(vW.xz * .019 + 7.)) * .5 * (1. - m.r));
           c *= .9 + fine * .2 * (1. - high);
+          float close = smoothstep(300., 60., far);
+          // Dry grass and bare earth between the green, and worn paving between houses.
+          c = mix(c, mix(vec3(.37, .31, .17), vec3(.15, .22, .06), smoothstep(.3, .62, noise2(vW.xz * .7) * .6 + fine * .4)), close * .5 * (1. - b));
+          vec2 slab = abs(fract(vW.xz / 1.4 + .5 * step(1., mod(vW.zx / 1.4, 2.))) - .5);
+          c *= 1. - .10 * b * close * smoothstep(.47, .5, max(slab.x, slab.y));
+          c *= grit(vW.xz, far);
           vec3 N = normalize(vN);
           // Slopes are gentle here, so their light is pushed a little, as on a printed map.
           N = normalize(vec3(N.x * 2.2, N.y, N.z * 2.2));

@@ -1,6 +1,15 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "react", "nextjs", "jsx-a11y", "import", "unicorn", "oxc", "vitest"],
+  "plugins": [
+    "typescript",
+    "react",
+    "nextjs",
+    "jsx-a11y",
+    "import",
+    "unicorn",
+    "oxc",
+    "vitest"
+  ],
   "categories": {
     "correctness": "error",
     "suspicious": "error",
@@ -21,21 +30,45 @@
     "eqeqeq": "error",
     "jsx-a11y/prefer-tag-over-role": "off",
     "jsx-a11y/control-has-associated-label": "off",
-    "unicorn/consistent-function-scoping": "off"
+    "unicorn/consistent-function-scoping": "off",
+    "oxc/no-map-spread": "off"
   },
   "overrides": [
     {
-      "files": ["scripts/**"],
+      "files": [
+        "scripts/**"
+      ],
       "rules": {
         "no-console": "off"
       }
     },
     {
-      "files": ["components/json-ld.tsx"],
+      "files": [
+        "components/ui/json-ld.tsx"
+      ],
       "rules": {
         "react/no-danger": "off"
       }
+    },
+    {
+      "files": [
+        "tests/**"
+      ],
+      "rules": {
+        "vitest/valid-expect": [
+          "error",
+          {
+            "maxArgs": 2
+          }
+        ]
+      }
     }
   ],
-  "ignorePatterns": [".next", "node_modules", "playwright-report", "test-results", "next-env.d.ts"]
+  "ignorePatterns": [
+    ".next",
+    "node_modules",
+    "playwright-report",
+    "test-results",
+    "next-env.d.ts"
+  ]
 }

@@ -104,6 +104,8 @@ export class City {
   paused = false;
   /** Takes over the camera and the clock. */
   director: ((dt: number) => Led | null) | null = null;
+  /** Turns slowly around what it looks at, in degrees a second, while nothing else moves the camera. */
+  spin = 0;
   /** Moves the middle of the picture, as a share of its size, to leave room for text. */
   readonly shift = { x: 0, y: 0 };
 
@@ -461,6 +463,7 @@ export class City {
           f.done?.();
         }
       } else {
+        this.target.turn += this.spin * dt;
         const k = 1 - Math.exp(-dt * 9);
         const [s, t] = [this.smoothShot, this.target];
         const turn = ((((t.turn - s.turn) % 360) + 540) % 360) - 180;
@@ -499,7 +502,7 @@ export class City {
     camera.far = under ? 900 : 42_000 + height * 6;
     // Haze closes in near the ground and opens up from above.
     env.uFog.value = 1 / (17_000 + Math.min(52_000, height * 4.6));
-    this.stage.soften = under ? 0 : Math.min(0.5, Math.max(0, (height - 160) / 1600)) * Math.min(1, 5000 / Math.max(5000, height));
+    this.stage.soften = under ? 0 : Math.min(0.34, Math.max(0, (height - 160) / 2200)) * Math.min(1, 5000 / Math.max(5000, height));
     this.metro.showLines(under ? 0 : Math.min(1, Math.max(0, (height - 700) / 1500)));
     if (!under) {
       this.tiles.update(camera, this.look.x, this.look.z);

@@ -74,6 +74,7 @@ export const world = {
       set('ready');
     } catch (error) {
       set('off');
+      // oxlint-disable-next-line no-console
       if (process.env.NODE_ENV === 'development') console.error(error);
     }
   },

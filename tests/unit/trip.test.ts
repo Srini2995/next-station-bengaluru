@@ -55,8 +55,8 @@ describe('places', () => {
       expect(p.sources.length, p.id).toBeGreaterThan(0);
       expect(p.line.length, p.id).toBeLessThan(150);
       expect(/[\u0C80-\u0CFF]/.test(p.kn), p.id).toBe(true);
-      // Hours and prices need an official page behind them.
-      if (p.hours || p.cost) expect(p.official, p.id).toBeDefined();
     }
+    // Hours and prices need an official page behind them.
+    expect(places.filter((p) => (p.hours || p.cost) && !p.official)).toEqual([]);
   });
 });

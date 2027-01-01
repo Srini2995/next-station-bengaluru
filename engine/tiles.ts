@@ -463,9 +463,9 @@ export class Tiles {
         const m = cell.list.length;
         const pos = new Float32Array(m * 4);
         const kind = new Float32Array(m * 2);
-        for (const [i, k] of cell.list.entries()) {
-          pos.set([tx(k), this.terrain.height(tx(k) + ox, tz(k) + oz), tz(k), ts![k]! / 100], i * 4);
-          kind[i * 2] = tk![k]!;
+        for (const [n, k] of cell.list.entries()) {
+          pos.set([tx(k), this.terrain.height(tx(k) + ox, tz(k) + oz), tz(k), ts![k]! / 100], n * 4);
+          kind[n * 2] = tk![k]!;
         }
         const aPos = new InstancedBufferAttribute(pos, 4);
         const aKind = new InstancedBufferAttribute(kind, 2);

@@ -1,4 +1,4 @@
-import { Color, Matrix4, Texture, Vector3, type IUniform } from 'three';
+import { Color, Matrix4, Vector3, type IUniform, type Texture } from 'three';
 import type { SunPosition } from '@/lib/sun';
 
 /** Light, air and shadow. One set of values, shared by every material in the city. */

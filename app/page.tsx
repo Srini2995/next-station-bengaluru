@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Footer } from '@/components/chrome/footer';
+import { JsonLd } from '@/components/ui/json-ld';
 import { Journey } from '@/components/journey/journey';
+import { Still } from '@/components/world/still';
 import { absolute, site } from '@/lib/site';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
@@ -19,11 +21,12 @@ const data = {
 export default function Home() {
   return (
     <>
-      <main id="main">
+      <main id="main" className="home">
+        <Still id="home" eager />
         <Journey />
       </main>
       <Footer />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
+      <JsonLd data={data} />
     </>
   );
 }

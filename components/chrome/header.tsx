@@ -2,7 +2,7 @@
 import type { Route } from 'next';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 
 const links = [
   { href: '/', name: 'Journey' },
@@ -15,13 +15,13 @@ const links = [
 export function Header() {
   const path = usePathname();
   const menu = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    if (menu.current) menu.current.open = false;
-  }, [path]);
   const here = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+  const close = () => {
+    if (menu.current) menu.current.open = false;
+  };
   const list = links.map(({ href, name }) => (
     <li key={href}>
-      <Link href={href as Route} aria-current={here(href) ? 'page' : undefined}>
+      <Link href={href as Route} aria-current={here(href) ? 'page' : undefined} onClick={close}>
         {name}
       </Link>
     </li>

@@ -63,10 +63,12 @@ describe('the metro', () => {
   it('keeps every train on its line, moving forward', () => {
     const noon = trainsAt(at('2027-01-01T12:00:00'));
     const later = new Map(trainsAt(at('2027-01-01T12:00:20')).map((t) => [t.key, t]));
-    for (const train of noon) {
-      expect(train.at).toBeLessThan(patterns[train.pattern]!.stops.length);
-      const next = later.get(train.key);
-      if (next) expect(next.at + next.along).toBeGreaterThanOrEqual(train.at + train.along);
+    for (const train of noon) expect(train.at).toBeLessThan(patterns[train.pattern]!.stops.length);
+    const both = noon.filter((t) => later.has(t.key));
+    expect(both.length).toBeGreaterThan(20);
+    for (const train of both) {
+      const next = later.get(train.key)!;
+      expect(next.at + next.along).toBeGreaterThanOrEqual(train.at + train.along);
     }
   });
 

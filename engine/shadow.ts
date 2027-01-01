@@ -1,4 +1,4 @@
-import { DepthTexture, type Material, type Mesh, NearestFilter, type Object3D, OrthographicCamera, Scene, UnsignedIntType, Vector3, WebGLRenderTarget, type WebGLRenderer } from 'three';
+import { DepthTexture, type Material, type Mesh, NearestFilter, type Object3D, OrthographicCamera, type Scene, UnsignedIntType, Vector3, WebGLRenderTarget, type WebGLRenderer } from 'three';
 import { env } from './env';
 
 /** Meshes say which material draws their shadow in `userData.shadow`. */

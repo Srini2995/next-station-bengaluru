@@ -396,7 +396,7 @@
   }
   @media (max-width: 46rem) {
     .hero h1 {
-      font-size: clamp(3.1rem, 18.5vw, 7rem);
+      font-size: clamp(2.6rem, 16.4vw, 7rem);
     }
     .stop-body {
       gap: 0.6rem;

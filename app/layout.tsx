@@ -6,6 +6,7 @@ import { CityCanvas } from '@/components/world/canvas';
 import { site } from '@/lib/site';
 import '@/styles/base.css';
 import '@/styles/city.css';
+import '@/styles/explore.css';
 import '@/styles/pages.css';
 
 const latin = localFont({ src: './fonts/anek-latin.woff2', weight: '400 700', declarations: [{ prop: 'font-stretch', value: '80% 125%' }], variable: '--latin', display: 'swap', adjustFontFallback: 'Arial' });

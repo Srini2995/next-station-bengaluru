@@ -1,0 +1,58 @@
+# Takes the still pictures and the share images with the real engine, on eight machines at once.
+# They end up on a branch called "pictures". Started by hand, or by a push to "pictures-request".
+name: Pictures
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [pictures-request]
+
+permissions:
+  contents: write
+
+jobs:
+  take:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci && npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          rm -rf public/stills public/share
+          npx next start -p 3300 &
+          sleep 5
+          node scripts/pictures.mjs
+        env:
+          SHARD: ${{ matrix.shard }}/8
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pictures-${{ matrix.shard }}
+          path: |
+            public/stills
+            public/share
+  save:
+    needs: take
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: taken
+          pattern: pictures-*
+          merge-multiple: true
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan pictures
+          git rm -rfq --cached .
+          git add -f taken
+          git commit -qm "Pictures"
+          git push -f origin pictures

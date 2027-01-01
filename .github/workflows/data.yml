@@ -3,8 +3,6 @@ name: Data
 
 on:
   workflow_dispatch:
-  push:
-    branches: [data-request]
 
 permissions:
   contents: write
